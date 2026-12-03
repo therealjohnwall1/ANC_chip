@@ -150,7 +150,10 @@ def run(args):
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     except (ImportError, ValueError):
         pass
-    source_checksums = {str(path.relative_to(ROOT)): sha256(path) for path in SOURCES + [HERE / "run.py"]}
+    source_checksums = {
+        str(path.relative_to(ROOT)): sha256(path)
+        for path in SOURCES + [HERE / "run.py", CAMP / "reference.py"]
+    }
     source_content_hash = hashlib.sha256(
         json.dumps(source_checksums, sort_keys=True).encode()).hexdigest()
     report = dict(schema_version=1, status="running",
@@ -207,7 +210,7 @@ def run(args):
         code, fail = execute(cmd, build / "build.log", args.build_timeout)
         report.setdefault("builds", []).append(
             dict(taps=taps, status="pass" if code == 0 else "fail",
-                 returncode=code, error=fail))
+                 returncode=code, error=fail, log_sha256=sha256(build / "build.log")))
         (out / "results.json").write_text(json.dumps(report, indent=2) + "\n")
         if code == 0:
             binaries[taps] = build / "obj_dir/spi_sim"
