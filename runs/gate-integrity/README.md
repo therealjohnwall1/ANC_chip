@@ -37,8 +37,12 @@ than the committed files; RTL source hashes match.
 | 50-tap full seeded | 3,574 comparisons reported, `%Fatal` after PASS | 3,574 comparisons reported | **Provisional** — superseded by corrected pass |
 | 32-tap original prime expectation | Fails at first prime status read | Nonzero exit; mismatch details not retained | **Expected-status bug, fixed upstream** |
 | 32-tap existing 8,192 golden stream | PASS marker reported, `%Fatal` after PASS | Not run | **Provisional, partial** — superseded by corrected pass |
-| 100-tap gate simulation | — | Running | **Pending** |
+| 100-tap gate simulation | — | Interrupted during migration; not run to completion | **Not run — fresh rerun required** |
 | 40/60/70/80/90-tap quicks | — | Not run | **Pending** |
+
+The historical "Running" label for the 100-tap case was left over from a job
+that was stopped during workspace migration. No verdict, partial pass, or
+in-flight evidence should be inferred from it.
 
 `report-taps32-quick-infra-warning.json` is a corrected-run artifact that the
 podman storage warning turned into `fail` (both simulations were otherwise clean
