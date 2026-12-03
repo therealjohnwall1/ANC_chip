@@ -1,4 +1,6 @@
 # Rebuildable bulk intermediates; retain compact logs/manifests/reports.
 **/work/
 **/build/
+**/.build/
+**/obj_dir/
 **/__pycache__/
