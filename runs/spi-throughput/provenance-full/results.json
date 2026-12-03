@@ -1,0 +1,572 @@
+{
+  "builds": [
+    {
+      "error": null,
+      "returncode": 0,
+      "status": "pass",
+      "taps": 32
+    },
+    {
+      "error": null,
+      "returncode": 0,
+      "status": "pass",
+      "taps": 40
+    },
+    {
+      "error": null,
+      "returncode": 0,
+      "status": "pass",
+      "taps": 50
+    },
+    {
+      "error": null,
+      "returncode": 0,
+      "status": "pass",
+      "taps": 60
+    },
+    {
+      "error": null,
+      "returncode": 0,
+      "status": "pass",
+      "taps": 70
+    },
+    {
+      "error": null,
+      "returncode": 0,
+      "status": "pass",
+      "taps": 80
+    }
+  ],
+  "clock_hz": 25000000,
+  "environment": {
+    "oracle_build": "g++ g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261203-bbb60a4"
+  },
+  "interface": "full SPI closed-loop: X write + 4x Y read + E write; error from actually-read Y (NOT observation-only X/E)",
+  "oracle": "pass: C++ oracle agrees on all 8 budgets",
+  "pass_fail": "fail",
+  "protocol_minimum_cycles": 576,
+  "results": [
+    {
+      "arithmetic_errors": 0,
+      "arithmetic_verified": true,
+      "artifact_sha256": {
+        "shat.mem": "ae94f9cfa33edc45e9e6cea4e0761a190d343691895209582d8a0fa81faea9db",
+        "simulation.log": "466abcdd8207990d5e0ec9e6a0d1f2db11605fb720172472bad0de1faa9ce4e4",
+        "stim.txt": "cdb49bf880506001f1fbb2074200b4792b338c99c303f1083c5f8ad50e302a52",
+        "trace.csv": "0b6aa713833d69470b0add8911e7fb1546c38395cd5d4f68d45899120d7de9b7",
+        "trace.csv.w": "047dd9962b0a4832c450df9be98f364edc8b92209e4a7f2ae5e74a41efa16c96"
+      },
+      "command": "/work/runs/spi-throughput/provenance-full/.build/t32/obj_dir/spi_sim +rate=16000 +samples=256 +expected_taps=32 +stim=/work/runs/spi-throughput/provenance-full/r16000_t32/stim.txt +shat=/work/runs/spi-throughput/provenance-full/r16000_t32/shat.mem +trace=/work/runs/spi-throughput/provenance-full/r16000_t32/trace.csv",
+      "deadline_misses": 0,
+      "errors": 0,
+      "first_errors": [],
+      "frames_per_sample": 13.0,
+      "max_latency": 1300,
+      "min_slot_cycles": 1562,
+      "pass_fail": "pass",
+      "protocol_minimum_cycles": 576,
+      "rate_hz": 16000,
+      "reason": "full-Y closed loop bit-exact; max 1300 cycles vs 1562-cycle budget, 13.0 frames/sample",
+      "returncode": 0,
+      "samples": 256,
+      "status": "pass",
+      "taps": 32,
+      "throughput_eligible": true,
+      "wall_seconds": 0.8748235590001059
+    },
+    {
+      "arithmetic_errors": 0,
+      "arithmetic_verified": true,
+      "artifact_sha256": {
+        "shat.mem": "a6718c6ae6dc834a640b0be564557d87cacd84e10a4b003fbeb126a3aa77ac30",
+        "simulation.log": "c2f57bcd82bebf729990bee6a843ce0a1881854c91f62da6d987bb0603e58043",
+        "stim.txt": "3ccce2cfc1f09feebef46812b351708056c9534d1e9da48cb6971f2d4a5cb847",
+        "trace.csv": "559721761e9a60c8f42e482e71a5692e011624f42e4469a3c660201f3bb13053",
+        "trace.csv.w": "85ec3110f0f23499941ea84f8609c2b3642c8c661773306fd772ed8f2202b87f"
+      },
+      "command": "/work/runs/spi-throughput/provenance-full/.build/t40/obj_dir/spi_sim +rate=20000 +samples=256 +expected_taps=40 +stim=/work/runs/spi-throughput/provenance-full/r20000_t40/stim.txt +shat=/work/runs/spi-throughput/provenance-full/r20000_t40/shat.mem +trace=/work/runs/spi-throughput/provenance-full/r20000_t40/trace.csv",
+      "deadline_misses": 256,
+      "errors": 256,
+      "first_errors": [
+        {
+          "actual": 1300,
+          "expected": "< 1250",
+          "field": "deadline",
+          "sample": 0
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1250",
+          "field": "deadline",
+          "sample": 1
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1250",
+          "field": "deadline",
+          "sample": 2
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1250",
+          "field": "deadline",
+          "sample": 3
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1250",
+          "field": "deadline",
+          "sample": 4
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1250",
+          "field": "deadline",
+          "sample": 5
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1250",
+          "field": "deadline",
+          "sample": 6
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1250",
+          "field": "deadline",
+          "sample": 7
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1250",
+          "field": "deadline",
+          "sample": 8
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1250",
+          "field": "deadline",
+          "sample": 9
+        }
+      ],
+      "frames_per_sample": 13.0,
+      "max_latency": 1300,
+      "min_slot_cycles": 1250,
+      "pass_fail": "fail",
+      "protocol_minimum_cycles": 576,
+      "rate_hz": 20000,
+      "reason": "arithmetic_errors=0 deadline_misses=256/256; max 1300 cycles vs 1250-cycle budget",
+      "returncode": 0,
+      "samples": 256,
+      "status": "fail",
+      "taps": 40,
+      "throughput_eligible": false,
+      "wall_seconds": 0.7364591690002271
+    },
+    {
+      "arithmetic_errors": 0,
+      "arithmetic_verified": true,
+      "artifact_sha256": {
+        "shat.mem": "e7e26337037931e765719a177e1519a50f70c6457869e245513f6f0caad716d5",
+        "simulation.log": "d82cc0e5573368718a38ef8b2c5f2c20eb66b3213a9a5a04701b17039c99bfeb",
+        "stim.txt": "524d385c362d9e7ab35abd780bce662fe720ff3a016a17eea29eb9d6c9413d17",
+        "trace.csv": "d70d872193f10c4928ada5e476ca86114966ab556dd3f4c0991b0b2b02bd2ca0",
+        "trace.csv.w": "6bf9604e178b23dc17597def726e23f018265866dd3c761c1c8bd180f93813cb"
+      },
+      "command": "/work/runs/spi-throughput/provenance-full/.build/t50/obj_dir/spi_sim +rate=25000 +samples=256 +expected_taps=50 +stim=/work/runs/spi-throughput/provenance-full/r25000_t50/stim.txt +shat=/work/runs/spi-throughput/provenance-full/r25000_t50/shat.mem +trace=/work/runs/spi-throughput/provenance-full/r25000_t50/trace.csv",
+      "deadline_misses": 256,
+      "errors": 256,
+      "first_errors": [
+        {
+          "actual": 1300,
+          "expected": "< 1000",
+          "field": "deadline",
+          "sample": 0
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1000",
+          "field": "deadline",
+          "sample": 1
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1000",
+          "field": "deadline",
+          "sample": 2
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1000",
+          "field": "deadline",
+          "sample": 3
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1000",
+          "field": "deadline",
+          "sample": 4
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1000",
+          "field": "deadline",
+          "sample": 5
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1000",
+          "field": "deadline",
+          "sample": 6
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1000",
+          "field": "deadline",
+          "sample": 7
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1000",
+          "field": "deadline",
+          "sample": 8
+        },
+        {
+          "actual": 1300,
+          "expected": "< 1000",
+          "field": "deadline",
+          "sample": 9
+        }
+      ],
+      "frames_per_sample": 13.0,
+      "max_latency": 1300,
+      "min_slot_cycles": 1000,
+      "pass_fail": "fail",
+      "protocol_minimum_cycles": 576,
+      "rate_hz": 25000,
+      "reason": "arithmetic_errors=0 deadline_misses=256/256; max 1300 cycles vs 1000-cycle budget",
+      "returncode": 0,
+      "samples": 256,
+      "status": "fail",
+      "taps": 50,
+      "throughput_eligible": false,
+      "wall_seconds": 1.2396806309998283
+    },
+    {
+      "arithmetic_errors": 0,
+      "arithmetic_verified": true,
+      "artifact_sha256": {
+        "shat.mem": "fdf48a6003017f11355728366e3835007f3d8c8a26161f2272a06bcfcef8352f",
+        "simulation.log": "65077b11afd0bd284c1f5dc74a090b37a3cdb76577da61e42c8527a4603a854c",
+        "stim.txt": "aeba277618e318ac3c2ddf4cfb923e330edcef0d1c6b969c26e50ee1cd6bb4be",
+        "trace.csv": "691b16c4b1489a2af791533e6434a1e1823d9b99d71855c38c7089e5921f5144",
+        "trace.csv.w": "29bf4c11040169bc440439818201ea29bc743a8479cfa1e89d7805e0a0289dc0"
+      },
+      "command": "/work/runs/spi-throughput/provenance-full/.build/t60/obj_dir/spi_sim +rate=30000 +samples=256 +expected_taps=60 +stim=/work/runs/spi-throughput/provenance-full/r30000_t60/stim.txt +shat=/work/runs/spi-throughput/provenance-full/r30000_t60/shat.mem +trace=/work/runs/spi-throughput/provenance-full/r30000_t60/trace.csv",
+      "deadline_misses": 256,
+      "errors": 256,
+      "first_errors": [
+        {
+          "actual": 1400,
+          "expected": "< 833",
+          "field": "deadline",
+          "sample": 0
+        },
+        {
+          "actual": 1400,
+          "expected": "< 833",
+          "field": "deadline",
+          "sample": 1
+        },
+        {
+          "actual": 1400,
+          "expected": "< 834",
+          "field": "deadline",
+          "sample": 2
+        },
+        {
+          "actual": 1400,
+          "expected": "< 833",
+          "field": "deadline",
+          "sample": 3
+        },
+        {
+          "actual": 1400,
+          "expected": "< 833",
+          "field": "deadline",
+          "sample": 4
+        },
+        {
+          "actual": 1400,
+          "expected": "< 834",
+          "field": "deadline",
+          "sample": 5
+        },
+        {
+          "actual": 1400,
+          "expected": "< 833",
+          "field": "deadline",
+          "sample": 6
+        },
+        {
+          "actual": 1400,
+          "expected": "< 833",
+          "field": "deadline",
+          "sample": 7
+        },
+        {
+          "actual": 1400,
+          "expected": "< 834",
+          "field": "deadline",
+          "sample": 8
+        },
+        {
+          "actual": 1400,
+          "expected": "< 833",
+          "field": "deadline",
+          "sample": 9
+        }
+      ],
+      "frames_per_sample": 14.0,
+      "max_latency": 1400,
+      "min_slot_cycles": 833,
+      "pass_fail": "fail",
+      "protocol_minimum_cycles": 576,
+      "rate_hz": 30000,
+      "reason": "arithmetic_errors=0 deadline_misses=256/256; max 1400 cycles vs 833-cycle budget",
+      "returncode": 0,
+      "samples": 256,
+      "status": "fail",
+      "taps": 60,
+      "throughput_eligible": false,
+      "wall_seconds": 1.0343968370007133
+    },
+    {
+      "arithmetic_errors": 0,
+      "arithmetic_verified": true,
+      "artifact_sha256": {
+        "shat.mem": "66072712c6598db795d036bf4d64c2742d3b5fa0ad3aea92fa715dab117e17f9",
+        "simulation.log": "6ad74f1bdff4d7162ca499452d47638a5130dfe1b9e85da71d71009443a4873a",
+        "stim.txt": "e3333be8a0fd2115ebfad13bdff467c74dd5f074a5109667917e6b5ac0628ddd",
+        "trace.csv": "15d0a17f2444881bdc741f482191f4676be83305952dfaf947f895c04d00b236",
+        "trace.csv.w": "b0bb3918d5809af18230a8698a15162aebc2f1220c77110e9bebfb79e6ad9ee3"
+      },
+      "command": "/work/runs/spi-throughput/provenance-full/.build/t70/obj_dir/spi_sim +rate=35000 +samples=256 +expected_taps=70 +stim=/work/runs/spi-throughput/provenance-full/r35000_t70/stim.txt +shat=/work/runs/spi-throughput/provenance-full/r35000_t70/shat.mem +trace=/work/runs/spi-throughput/provenance-full/r35000_t70/trace.csv",
+      "deadline_misses": 256,
+      "errors": 256,
+      "first_errors": [
+        {
+          "actual": 1400,
+          "expected": "< 714",
+          "field": "deadline",
+          "sample": 0
+        },
+        {
+          "actual": 1400,
+          "expected": "< 714",
+          "field": "deadline",
+          "sample": 1
+        },
+        {
+          "actual": 1400,
+          "expected": "< 714",
+          "field": "deadline",
+          "sample": 2
+        },
+        {
+          "actual": 1400,
+          "expected": "< 715",
+          "field": "deadline",
+          "sample": 3
+        },
+        {
+          "actual": 1400,
+          "expected": "< 714",
+          "field": "deadline",
+          "sample": 4
+        },
+        {
+          "actual": 1400,
+          "expected": "< 714",
+          "field": "deadline",
+          "sample": 5
+        },
+        {
+          "actual": 1400,
+          "expected": "< 715",
+          "field": "deadline",
+          "sample": 6
+        },
+        {
+          "actual": 1400,
+          "expected": "< 714",
+          "field": "deadline",
+          "sample": 7
+        },
+        {
+          "actual": 1400,
+          "expected": "< 714",
+          "field": "deadline",
+          "sample": 8
+        },
+        {
+          "actual": 1400,
+          "expected": "< 714",
+          "field": "deadline",
+          "sample": 9
+        }
+      ],
+      "frames_per_sample": 14.0,
+      "max_latency": 1400,
+      "min_slot_cycles": 714,
+      "pass_fail": "fail",
+      "protocol_minimum_cycles": 576,
+      "rate_hz": 35000,
+      "reason": "arithmetic_errors=0 deadline_misses=256/256; max 1400 cycles vs 714-cycle budget",
+      "returncode": 0,
+      "samples": 256,
+      "status": "fail",
+      "taps": 70,
+      "throughput_eligible": false,
+      "wall_seconds": 0.8818630140003734
+    },
+    {
+      "arithmetic_errors": 0,
+      "arithmetic_verified": true,
+      "artifact_sha256": {
+        "shat.mem": "d8486a639426f7d1f0728fead5718eda601d14d27a30e1c14da4a6216d95d667",
+        "simulation.log": "e323fc3a100397c27026f8fe7828c79e3c1279d5fe3e24abc24b35d2777d93ed",
+        "stim.txt": "f8e4ff22d0aa23fb03d436cf48dc1c269aa6f1d934ba27f9a0ed01e2605adfdd",
+        "trace.csv": "82160d106bc33b7bcc4acd2784734df50fb02b6d96eaf6ae05f174794281b9e7",
+        "trace.csv.w": "821512ca20d989b229adf9074d0bc04a763ca4bf5505b3a93965d1c9b37de3f3"
+      },
+      "command": "/work/runs/spi-throughput/provenance-full/.build/t80/obj_dir/spi_sim +rate=40000 +samples=256 +expected_taps=80 +stim=/work/runs/spi-throughput/provenance-full/r40000_t80/stim.txt +shat=/work/runs/spi-throughput/provenance-full/r40000_t80/shat.mem +trace=/work/runs/spi-throughput/provenance-full/r40000_t80/trace.csv",
+      "deadline_misses": 256,
+      "errors": 256,
+      "first_errors": [
+        {
+          "actual": 1400,
+          "expected": "< 625",
+          "field": "deadline",
+          "sample": 0
+        },
+        {
+          "actual": 1400,
+          "expected": "< 625",
+          "field": "deadline",
+          "sample": 1
+        },
+        {
+          "actual": 1400,
+          "expected": "< 625",
+          "field": "deadline",
+          "sample": 2
+        },
+        {
+          "actual": 1400,
+          "expected": "< 625",
+          "field": "deadline",
+          "sample": 3
+        },
+        {
+          "actual": 1400,
+          "expected": "< 625",
+          "field": "deadline",
+          "sample": 4
+        },
+        {
+          "actual": 1400,
+          "expected": "< 625",
+          "field": "deadline",
+          "sample": 5
+        },
+        {
+          "actual": 1400,
+          "expected": "< 625",
+          "field": "deadline",
+          "sample": 6
+        },
+        {
+          "actual": 1400,
+          "expected": "< 625",
+          "field": "deadline",
+          "sample": 7
+        },
+        {
+          "actual": 1400,
+          "expected": "< 625",
+          "field": "deadline",
+          "sample": 8
+        },
+        {
+          "actual": 1400,
+          "expected": "< 625",
+          "field": "deadline",
+          "sample": 9
+        }
+      ],
+      "frames_per_sample": 14.0,
+      "max_latency": 1400,
+      "min_slot_cycles": 625,
+      "pass_fail": "fail",
+      "protocol_minimum_cycles": 576,
+      "rate_hz": 40000,
+      "reason": "arithmetic_errors=0 deadline_misses=256/256; max 1400 cycles vs 625-cycle budget",
+      "returncode": 0,
+      "samples": 256,
+      "status": "fail",
+      "taps": 80,
+      "throughput_eligible": false,
+      "wall_seconds": 1.0320949489996565
+    },
+    {
+      "min_slot_cycles": 555,
+      "pass_fail": "unsupported",
+      "protocol_minimum_cycles": 576,
+      "rate_hz": 45000,
+      "reason": "full-Y minimum 576 core cycles exceeds shortest 45k slot 555 cycles before any STATUS polling; full interface cannot fit",
+      "samples": 256,
+      "status": "unsupported",
+      "taps": 90
+    },
+    {
+      "min_slot_cycles": 500,
+      "pass_fail": "unsupported",
+      "protocol_minimum_cycles": 576,
+      "rate_hz": 50000,
+      "reason": "full-Y minimum 576 core cycles exceeds shortest 50k slot 500 cycles before any STATUS polling; full interface cannot fit",
+      "samples": 256,
+      "status": "unsupported",
+      "taps": 100
+    }
+  ],
+  "samples": 256,
+  "schema_version": 1,
+  "sclk": "clk/4 (2 cycles/half-period)",
+  "seed": 7,
+  "source": {
+    "checksums": {
+      "chip/dv/pkg/dv_globals.sv": "87043afceb3dceb5684f9e2dc1006bbf52b5976c1b3c555452eb6ba01c2a877c",
+      "chip/dv/spi_campaign/run.py": "ed7ce29f382bbeacc056f837e25d2667e4e46533291460a90b19243543b3af45",
+      "chip/dv/spi_campaign/spi_campaign_tb.sv": "53143336539eb0d92d6f5d5d7c1ff6f0490bc4bd73dddf2bf67981f151bae32c",
+      "chip/rtl/anchor_top.sv": "0e3161ad3b78505a344b4e6da8fc9d452874b91e7b2302a1656a308c5090d20c",
+      "chip/rtl/anti_noise.sv": "a73f5fe17c3a9c351849da6a5bf284bafe24f6a78a3f0366a42ea675e6b2d7a5",
+      "chip/rtl/error_block.sv": "e9bda57a286ee66c2a9ab75a000fcb25827fe23dbd3d9bc55755b1d74898f090",
+      "chip/rtl/mmio_regs.sv": "444eab78e98d01a322ac5be3936a5f36822fedb85f88eeed14ea0ba3e5ba502c",
+      "chip/rtl/pkg/globals.sv": "1f23751d5b1b43820edf2fd6ec206d0dd32ab98fec675fb0a141a582db984f4c",
+      "chip/rtl/regfile.sv": "9bcb0a423bc67cdcf76244b122225ff26b6b3f2a7851a71b5bbe646422d0e75b",
+      "chip/rtl/s_hat_fir.sv": "831d6e4f63880be02b6828a63648786e6ba1f5fdf0deca52c0afab31431ae236",
+      "chip/rtl/sample_in.sv": "383ece37cf6e9aed9364452b3a0d0c0a6bbd1827f01029511dfb2725a111c48d",
+      "chip/rtl/serial_bridge.sv": "b5262438b9882f9935c5e16cd1d876797d00c5f49597aef265b4bf7176202a26",
+      "chip/rtl/tt_um_anchor.sv": "c0613d5280cf939f10af10d45d54293264bb6fc4d174265002904589d700a590"
+    },
+    "commit": "dbc6d66db384fd5c2f8e34f3538fd849951c8668",
+    "container_digest": "localhost/anchor-eda:campaign",
+    "content_sha256": "e4c07b52331474f6aecf3b45fb0f5659f9d1cb1bf035e3b6e21f790ad6b57d70",
+    "git_status": "unavailable: Command '['git', 'status', '--short']' returned non-zero exit status 128."
+  },
+  "status": "fail",
+  "tap_policy": "span2ms",
+  "top": "tt_um_anchor"
+}

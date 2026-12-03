@@ -1,0 +1,10 @@
+OPENROAD: /OpenROAD-flow-scripts/tools/OpenROAD
+16000 Hz / 32 taps: pass
+20000 Hz / 40 taps: fail
+25000 Hz / 50 taps: fail
+30000 Hz / 60 taps: fail
+35000 Hz / 70 taps: fail
+40000 Hz / 80 taps: fail
+45000 Hz / 90 taps: unsupported
+50000 Hz / 100 taps: unsupported
+fail: /work/runs/spi-throughput/provenance-full/results.json

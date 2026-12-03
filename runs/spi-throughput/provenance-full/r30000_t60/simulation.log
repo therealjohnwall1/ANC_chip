@@ -1,0 +1,13 @@
+$ /work/runs/spi-throughput/provenance-full/.build/t60/obj_dir/spi_sim +rate=30000 +samples=256 +expected_taps=60 +stim=/work/runs/spi-throughput/provenance-full/r30000_t60/stim.txt +shat=/work/runs/spi-throughput/provenance-full/r30000_t60/shat.mem +trace=/work/runs/spi-throughput/provenance-full/r30000_t60/trace.csv
+sentinel+wrap checks pass (TAP_LEN=60)
+loaded s_hat[0..59] via SPI
+primed 60 samples via SPI
+  sample 64/256 lat=1400 slot=833
+  sample 128/256 lat=1400 slot=833
+  sample 192/256 lat=1400 slot=834
+  sample 256/256 lat=1400 slot=833
+SPI_CAMPAIGN_DONE taps=60 rate=30000 samples=256 max_lat=1400 frames_per_sample=15.00
+- /work/chip/dv/spi_campaign/spi_campaign_tb.sv:281: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 17ms; walltime 1.009 s; speed 17.160 ms/s
+- Verilator: cpu 0.561 s on 1 threads; allocated 4 MB
