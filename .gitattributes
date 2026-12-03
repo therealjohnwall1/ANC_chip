@@ -1,0 +1,3 @@
+# Preserve raw tool output verbatim, including alignment padding.
+runs/**/*.log -whitespace
+runs/**/*.rpt -whitespace

@@ -1,0 +1,31 @@
+ARG ORFS_IMAGE=docker.io/openroad/orfs@sha256:3c2b48e926e595454e9e967328ab795fd0cb0e6fc4310140d84c0ff41435e372
+FROM ${ORFS_IMAGE}
+
+USER root
+ENV DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    autoconf bison ca-certificates flex g++ git help2man iverilog libfl-dev \
+    magic make netgen-lvs perl python3-venv time zlib1g-dev && \
+    rm -rf /var/lib/apt/lists/*
+
+# Ubuntu 22.04's Verilator 4 cannot run the repository's --binary/--timing TBs.
+# Pin the upstream commit behind v5.054, not a moving branch or apt simulator.
+ARG VERILATOR_COMMIT=bbb60a403932a9f695cb6ff001ceb73de6ad9234
+RUN git init /tmp/verilator && cd /tmp/verilator && \
+    git remote add origin https://github.com/verilator/verilator.git && \
+    git fetch --depth=1 origin "${VERILATOR_COMMIT}" && \
+    git checkout --detach FETCH_HEAD && autoconf && \
+    ./configure --prefix=/opt/anchor-verilator && \
+    make -j2 && make install && rm -rf /tmp/verilator
+
+COPY containers/requirements.txt /opt/anchor-requirements.txt
+RUN python3 -m venv --system-site-packages /opt/anchor-venv && \
+    /opt/anchor-venv/bin/python -m pip install --no-cache-dir \
+    -r /opt/anchor-requirements.txt
+COPY containers/entrypoint.sh /opt/anchor-entrypoint.sh
+RUN chmod 755 /opt/anchor-entrypoint.sh
+
+ENV MPLBACKEND=Agg PYTHONDONTWRITEBYTECODE=1
+WORKDIR /work
+ENTRYPOINT ["/opt/anchor-entrypoint.sh"]
+CMD ["bash"]

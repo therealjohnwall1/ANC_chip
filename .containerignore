@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+**/__pycache__
+**/obj_dir
+chip/dv/out
+chip/syn/work
+fpga/build
+fpga/tb/run
+fpga/host/.venv
+runs
+*.vcd
+*.fst
