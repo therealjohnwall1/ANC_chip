@@ -1,0 +1,22 @@
+schema_version	1
+corner	ff
+lib_files	/opt/anchor-pdk/timing/sky130_fd_sc_hd__ff_n40C_1v95.lib
+lib_0_sha256	fb61d91c55a7f85b1989e8149d040b13ba5e7f5478f5bf0c3c16c5da30720139
+lib_count	1
+odb_sha256	39522db8a9188e4a9314454fae98c6670df4bb6a6eb039c00b872b9b9de47003
+sdc_sha256	01215727ba8499bb9ae95ae868b527e166a94adaa1d4b6f763d410e022469430
+spef_sha256	0e153edfd94a7e2da6dff832354a55b1d437376e2a7f2f4d98e9609c5c27f5ad
+top	tt_um_anchor
+tool_version	26Q3-1867-g84e3ff1eb2
+timing_scope	single extracted 6_final.spef with ff liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__ff_n40C_1v95.lib); one RC corner only, not full multi-corner max/min RC
+clock_count	1
+clock_period_ns	40.000000
+setup.worst_slack_ns	28.123534519443837
+setup.violating_endpoints	0
+setup.status	passed
+setup.reason	worst slack 28.123534519443837 ns; no violating endpoints; single-RC ff scope only
+hold.worst_slack_ns	0.04691974719332836
+hold.violating_endpoints	0
+hold.status	passed
+hold.reason	worst slack 0.04691974719332836 ns; no violating endpoints; single-RC ff scope only
+complete	1
