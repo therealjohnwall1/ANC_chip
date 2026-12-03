@@ -1,0 +1,10 @@
+test_container_is_pinned_and_bounded (test_full_drc.FullDrcTests.test_container_is_pinned_and_bounded) ... ok
+test_exact_patch_and_digests (test_full_drc.FullDrcTests.test_exact_patch_and_digests) ... ok
+test_gds_is_deterministic_and_hashes_stream (test_full_drc.FullDrcTests.test_gds_is_deterministic_and_hashes_stream) ... ok
+test_marker_filter_and_controls (test_full_drc.FullDrcTests.test_marker_filter_and_controls) ... ok
+test_source_inventory_paths_and_hash (test_full_drc.FullDrcTests.test_source_inventory_paths_and_hash) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK

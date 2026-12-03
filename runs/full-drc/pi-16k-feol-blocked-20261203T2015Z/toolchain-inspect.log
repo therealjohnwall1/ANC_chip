@@ -1,0 +1,42 @@
+$ ["python3", "--version"]
+Python 3.13.5
+exit_status=0
+
+$ ["podman", "--version"]
+podman version 5.4.2
+exit_status=0
+
+$ ["uname", "-a"]
+Linux raspberrypi-desktop 6.12.117+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.117-1 (2026-11-12) x86_64 GNU/Linux
+exit_status=0
+
+$ ["hostname"]
+raspberrypi-desktop
+exit_status=0
+
+$ ["git", "rev-parse", "HEAD"]
+4dd4db2f7a4ece1e6bf78761f35cd855d8610680
+exit_status=0
+
+$ ["git", "status", "--short"]
+?? runs/full-drc/
+exit_status=0
+
+$ ["podman", "info", "--format", "{{.Host.OCIRuntime.Name}} {{.Store.GraphDriverName}} {{.Store.GraphRoot}}"]
+crun vfs /home/mechanism/.local/share/containers/storage
+time="2026-12-03T12:15:26-08:00" level=error msg="User-selected graph driver \"overlay\" overwritten by graph driver \"vfs\" from database - delete libpod local files (\"/home/mechanism/.local/share/containers/storage\") to resolve.  May prevent use of images created by other tools"
+exit_status=0
+
+$ ["podman", "image", "inspect", "--format", "{{.Id}}", "ce7719db2b8e805362f8486027416b654c69763fa5066e9c4d11e73b926fc1cb"]
+time="2026-12-03T12:15:39-08:00" level=error msg="User-selected graph driver \"overlay\" overwritten by graph driver \"vfs\" from database - delete libpod local files (\"/home/mechanism/.local/share/containers/storage\") to resolve.  May prevent use of images created by other tools"
+Error: ce7719db2b8e805362f8486027416b654c69763fa5066e9c4d11e73b926fc1cb: image not known
+exit_status=125
+
+$ ["podman", "images", "-a", "--no-trunc"]
+REPOSITORY                      TAG                              IMAGE ID                                                                 CREATED        SIZE
+docker.io/openroad/orfs         latest                           sha256:4553cd340fec8c8bdd8ca1caf43544f4240df2c45790cd152957c5e86261e007  2 months ago   4.76 GB
+(total images: 161)
+exit_status=0
+
+$ grep -rl -F ce7719db2b8e805362f8486027416b654c69763fa5066e9c4d11e73b926fc1cb /home/mechanism/.local/share/containers/storage/{vfs-images,vfs-layers,libpod}
+matches: none

@@ -1,0 +1,11 @@
+{
+  "controls": "not-run",
+  "error": "Command '['podman', 'image', 'inspect', '--format', '{{.Id}}', 'ce7719db2b8e805362f8486027416b654c69763fa5066e9c4d11e73b926fc1cb']' returned non-zero exit status 125.",
+  "image_id": "ce7719db2b8e805362f8486027416b654c69763fa5066e9c4d11e73b926fc1cb",
+  "layout": "not-run",
+  "limitations": [
+    "Available ORFS deck, not foundry signoff; missing rules and deck behavior are not repaired.",
+    "Other physical verification, including LVS, is outside this run."
+  ],
+  "status": "blocked"
+}
