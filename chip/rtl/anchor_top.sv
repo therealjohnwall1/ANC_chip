@@ -36,7 +36,7 @@ module anchor_top
 
     // s_hat_fir status / sequencing
     output logic x_f_ready,  // pulse: x_f[n] computed -- assert e after this
-    output logic x_f_valid,  // level: x_f line primed, gates the update pass
+    output logic x_f_valid,  // level: at least one x_f computed, NOT full priming
 
     // s_hat[] load/readback (memory-level MCU interface; MMIO wrapper is later work)
     input logic [$clog2(TAP_LEN)-1:0] sh_wr_sel,
@@ -63,9 +63,13 @@ module anchor_top
   // error_block <- x_f RAM (filtered reference)
   xf_t x_fn_tap;
 
-  // error_block trigger: don't run the update pass until the x_f line is
-  // primed. In a sample, e[n] should be asserted AFTER x_f_ready so the update
-  // window is x_f[n-1-k], not one sample stale.
+  // History storage intentionally is not reset: validity-masked reads supply
+  // zero padding until each entry is initialized, also after midstream reset.
+  // Load s_hat before processing; keep err_valid low during deliberate priming.
+  // x_f_valid marks the first computed x_f, not a full TAP_LEN-sample history.
+  // In a sample, e[n] must be asserted AFTER x_f_ready so the update window
+  // is x_f[n-1-k], not one sample stale. Wait for w_n_updated before the next
+  // reference so y[n] uses the previous sample's weights.
   logic e_n_valid_g;
   assign e_n_valid_g = err_valid && x_f_valid;
 

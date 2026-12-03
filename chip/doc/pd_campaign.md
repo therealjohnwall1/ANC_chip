@@ -34,7 +34,7 @@ Do not claim a final rate/area sweep until its policy is confirmed. The existing
 
 ## Completion checklist
 
-- [ ] Inventory and preserve existing branch work; record baseline.
+- [x] Inventory and preserve existing branch work; record baseline.
 - [x] Create shared optimization skill in
   `.agents/skills/anc-area-integrity/SKILL.md`.
 - [ ] Pin container tools/PDK and provide project-local entry points.
@@ -56,10 +56,17 @@ The current branch contains all six FPGA-branch commits and nine additional
 live-demo commits. `main` is an ancestor (15 commits behind), not a divergent
 history. The working tree was clean.
 
+At the user's subsequent explicit request, local `main` was fast-forwarded to
+include that history and the campaign setup. Campaign implementation now proceeds
+with milestone commits on local `main`. No remote push has been performed.
+
 The existing `chip/syn/config.mk` targets only `anchor_top`; its SDC uses a
 relaxed 100 ns clock. Neither is evidence of full-wrapper 25 MHz closure.
 The host has Podman and a cached `docker.io/openroad/orfs:latest` image; its
-contents, digest, and verification support still need to be inventoried.
+contents and digests have been inventoried. The container recipe pins the base
+digest and builds a current simulator; see `containers/README.md`. Initial
+full-wrapper synthesis succeeded at the 40 ns constraint and its evidence is
+under `runs/baseline-16k/initial-physical/`. This is not timing/signoff acceptance.
 
 ## Acceptance and reporting rules
 

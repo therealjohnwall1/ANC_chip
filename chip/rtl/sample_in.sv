@@ -30,11 +30,14 @@ module sample_in
   localparam int NORM_SHIFT = WORD_LEN - INPUT_WIDTH;
 
   sample_t hist [HIST_DEPTH];
+  // The ring starts logically zero without resetting its sample-storage FFs.
+  // Before the first wrap, head_idx is also the number of initialized entries.
+  logic hist_full;
 
   sample_t conv;
   assign conv = sample_t'({~data_in[INPUT_WIDTH-1], data_in[INPUT_WIDTH-2:0], {NORM_SHIFT{1'b0}}});
 
-  assign x_tap_out = hist[x_tap_sel];
+  assign x_tap_out = (hist_full || (x_tap_sel < head_idx)) ? hist[x_tap_sel] : '0;
 
   // synchronous reset
   always_ff @(posedge clk) begin
@@ -42,11 +45,13 @@ module sample_in
       x_n      <= '0;
       x_n_new  <= 1'b0;
       head_idx <= '0;
+      hist_full <= 1'b0;
     end else if (data_rdy && data_valid) begin
       x_n            <= conv;
       x_n_new        <= 1'b1;
       hist[head_idx] <= conv;
       head_idx       <= head_idx + 1'b1;
+      if (&head_idx) hist_full <= 1'b1;
 
     end else begin
       x_n_new <= 1'b0;

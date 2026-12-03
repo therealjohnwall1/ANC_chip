@@ -1,7 +1,14 @@
 package globals;
 
   parameter int WORD_LEN = 16;
+  // Compile all RTL with -DANC_TAP_LEN=N to select the common W/S_hat length.
+  // Supported campaign lengths: 32, 40, 50, 60, 70, 80, 90, 100. Omitting the
+  // define preserves the 32-tap configuration and all fixed-point formats.
+`ifdef ANC_TAP_LEN
+  parameter int TAP_LEN = `ANC_TAP_LEN;
+`else
   parameter int TAP_LEN = 32;
+`endif
   // raw tap-line depth, rounded up to a power of two for free mod-2^k wrap.
   // y[n] reads x[n-1 .. n-TAP_LEN], which needs TAP_LEN+1 distinct samples
   // (golden/fir.py required_depth = max(N_W+1, N_S)).

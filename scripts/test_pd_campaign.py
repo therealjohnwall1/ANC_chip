@@ -1,11 +1,16 @@
 """Pure configuration tests; no EDA tools, containers, or artifacts required."""
 
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
+import io
+import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from scripts.check_acceptance import REQUIRED_CHECKS, assess
+from scripts import pd_campaign
 from scripts.pd_campaign import RATES, taps_for
 
 
@@ -65,6 +70,79 @@ class AcceptanceTests(unittest.TestCase):
             report["checks"]["lvs"]["status"] = "passed"
             path.write_text("modified")
             self.assertTrue(any("checksum mismatch" in issue for issue in assess(report, root)))
+
+
+class RunnerTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        (self.root / "chip/rtl/pkg").mkdir(parents=True)
+        (self.root / "chip/rtl/pkg/globals.sv").write_text("package globals; endpackage\n")
+        (self.root / "chip/syn/campaign").mkdir(parents=True)
+        (self.root / "chip/syn/campaign/constraint.sdc").write_text("create_clock -period 40\n")
+        (self.root / "chip/syn/campaign/config.mk").write_text(
+            "export VERILOG_FILES = /work/chip/rtl/pkg/globals.sv\n"
+            "export SDC_FILE = /work/chip/syn/campaign/constraint.sdc\n"
+        )
+        self.args = ["--tap-policy", "span2ms", "--run-dir", "runs/test"]
+        self.image_id = "test-image"
+
+    def run_fixture(self, extra=(), expected=0):
+        def fake_capture(*args):
+            if args[0] == "git":
+                return "fixture-commit"
+            return json.dumps([dict(Id=self.image_id, RepoDigests=[])])
+
+        with (patch.object(pd_campaign, "ROOT", self.root),
+              patch.object(pd_campaign, "capture", side_effect=fake_capture),
+              patch.object(pd_campaign, "sources", return_value={"fixture": "hash"}),
+              patch.object(pd_campaign.subprocess, "run") as run,
+              redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO())):
+            run.return_value.returncode = 0
+            if expected:
+                with self.assertRaises(SystemExit) as error:
+                    pd_campaign.main(self.args + list(extra))
+                self.assertEqual(error.exception.code, expected)
+            else:
+                self.assertEqual(pd_campaign.main(self.args + list(extra)), 0)
+
+    def test_captures_inputs_before_launch(self):
+        self.run_fixture()
+        out = self.root / "runs/test"
+        manifest = json.loads((out / "manifest.json").read_text())
+        config = (out / "inputs/config.mk").read_text()
+        self.assertIn("/work/runs/test/inputs/rtl/pkg/globals.sv", config)
+        self.assertEqual(manifest["configuration"]["w_taps"], 32)
+        self.assertEqual(manifest["physical_signoff"], "not-established")
+        self.assertEqual(manifest["invocations"][0]["status"], "passed")
+
+    def test_cannot_overwrite_existing_run(self):
+        self.run_fixture()
+        self.run_fixture(expected=2)
+
+    def test_resume_uses_frozen_inputs_despite_live_rtl_edits(self):
+        self.run_fixture()
+        (self.root / "chip/rtl/pkg/globals.sv").write_text("new live RTL\n")
+        self.run_fixture(["--resume", "--target", "floorplan"])
+        self.assertEqual(
+            (self.root / "runs/test/inputs/rtl/pkg/globals.sv").read_text(),
+            "package globals; endpackage\n",
+        )
+
+    def test_resume_rejects_modified_snapshot(self):
+        self.run_fixture()
+        (self.root / "runs/test/inputs/rtl/pkg/globals.sv").write_text("tampered\n")
+        self.run_fixture(["--resume"], expected=2)
+
+    def test_resume_rejects_changed_image(self):
+        self.run_fixture()
+        self.image_id = "different-image"
+        self.run_fixture(["--resume"], expected=2)
+
+    def test_refuses_outputs_outside_runs(self):
+        self.args = ["--tap-policy", "fixed32", "--run-dir", "elsewhere"]
+        self.run_fixture(expected=2)
 
 
 if __name__ == "__main__":

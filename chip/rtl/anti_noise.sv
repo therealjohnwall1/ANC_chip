@@ -21,10 +21,14 @@ module anti_noise
     output logic y_n_ready
 );
 
+  localparam int HIST_IDX_W = $clog2(HIST_DEPTH);
+
   // y[n] = sum_k w[k] * x[n-1-k]: newest tap (k=0) reaches x[n-1], so the
   // scan starts one sample *behind* the head (head-1 is x[n], the just-stored
   // sample). head_idx - acc_num - 2 == x[n-1-acc_num].
-  assign x_tap_sel = head_idx - {1'b0, acc_num[$clog2(TAP_LEN)-1:0]} - 6'd2;
+  // All operands use the ring address width: truncation wraps at HIST_DEPTH,
+  // not at the coefficient-address width (different for power-of-two taps).
+  assign x_tap_sel = head_idx - HIST_IDX_W'(acc_num) - HIST_IDX_W'(2);
   assign w_tap_sel = acc_num[$clog2(TAP_LEN)-1:0];
 
   logic [$clog2(TAP_LEN):0] acc_num;

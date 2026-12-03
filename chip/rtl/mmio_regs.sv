@@ -37,9 +37,9 @@
 // 0x06 Y_2      R   y_n[47:32]
 // 0x07 Y_3      R   y_n[63:48]
 // 0x10 SH_IDX   W   s_hat write/read index (0..TAP_LEN-1)
-// 0x11 SH_DATA  R/W s_hat data; auto-increments SH_IDX after the access
+// 0x11 SH_DATA  R/W s_hat data; auto-increments SH_IDX after a WRITE only
 // 0x20 W_IDX    W   weight readback index (0..TAP_LEN-1)
-// 0x21 W_DATA   R   weight readback; auto-increments W_IDX after the read
+// 0x21 W_DATA   R   weight readback; W_IDX is set explicitly for each read
 //
 // BEHAVIORAL REQUIREMENTS
 // ------------------------
@@ -57,9 +57,11 @@
 //    single-cycle), but keeping them sticky too is harmless as long as
 //    CLEAR_FLAGS resets them.
 //
-// 4. SH_IDX / W_IDX auto-increment AFTER the corresponding DATA register is
-//    accessed (after a write to SH_DATA, after a read from W_DATA), not after
-//    the index write itself.
+// 4. SH_IDX auto-increments AFTER a SH_DATA write, wrapping at TAP_LEN, not
+//    at the address width. Reads do not increment either index: the bridge
+//    captures rdata several cycles after rd. Full 16-bit index writes outside
+//    0..TAP_LEN-1 select an invalid sentinel. Invalid DATA reads return zero;
+//    writes are ignored, and the index stays invalid until explicitly set.
 //
 // 5. rdata must be COMBINATIONAL from addr (a case/mux on addr). The SPI
 //    bridge latches rdata into its shift register based only on addr.
@@ -136,12 +138,16 @@ module mmio_regs
   localparam logic [6:0] ADDR_W_IDX   = 7'h20;
   localparam logic [6:0] ADDR_W_DATA  = 7'h21;
 
-  localparam int         SH_IDX_W     = $clog2(TAP_LEN);
-  localparam int         W_IDX_W      = $clog2(TAP_LEN);
+  localparam int         TAP_IDX_W    = $clog2(TAP_LEN);
+  // Include the invalid sentinel TAP_LEN, even for power-of-two tap counts.
+  localparam int         IDX_STATE_W  = $clog2(TAP_LEN + 1);
 
   // ---- internal state ----
-  logic [SH_IDX_W-1:0] sh_idx;
-  logic [W_IDX_W-1:0] w_idx;
+  logic [IDX_STATE_W-1:0] sh_idx;
+  logic [IDX_STATE_W-1:0] w_idx;
+  logic sh_idx_valid, w_idx_valid;
+  assign sh_idx_valid = sh_idx < IDX_STATE_W'(TAP_LEN);
+  assign w_idx_valid  = w_idx < IDX_STATE_W'(TAP_LEN);
 
   logic [INPUT_WIDTH-1:0] adc_data_l;
   logic [INPUT_WIDTH-1:0] err_data_l;
@@ -181,19 +187,20 @@ module mmio_regs
 
       // s_hat index write
       if (wr && addr == ADDR_SH_IDX) begin
-        sh_idx <= wdata[SH_IDX_W-1:0];
+        sh_idx <= (wdata < 16'(TAP_LEN)) ? IDX_STATE_W'(wdata) : IDX_STATE_W'(TAP_LEN);
       end
 
       // s_hat data write -> auto-increment (the actual regfile write strobe
       // sh_wr_en is generated combinationally below, so the coefficient lands
       // at the current sh_idx, and the index increments afterward).
-      if (wr && addr == ADDR_SH_DATA) begin
-        sh_idx <= sh_idx + 1'b1;
+      if (wr && addr == ADDR_SH_DATA && sh_idx_valid) begin
+        if (sh_idx == IDX_STATE_W'(TAP_LEN - 1)) sh_idx <= '0;
+        else sh_idx <= sh_idx + 1'b1;
       end
 
       // weight index write
       if (wr && addr == ADDR_W_IDX) begin
-        w_idx <= wdata[W_IDX_W-1:0];
+        w_idx <= (wdata < 16'(TAP_LEN)) ? IDX_STATE_W'(wdata) : IDX_STATE_W'(TAP_LEN);
       end
       // NOTE: no auto-increment on W_DATA *read* here. rdata is combinational
       // and the bridge latches it several cycles after the rd strobe, so an
@@ -234,8 +241,8 @@ module mmio_regs
       ADDR_Y_1: rdata = y_n[31:16];
       ADDR_Y_2: rdata = y_n[47:32];
       ADDR_Y_3: rdata = y_n[63:48];
-      ADDR_SH_DATA: rdata = sample_t'(sh_rd_data);
-      ADDR_W_DATA: rdata = sample_t'(w_rd_data);
+      ADDR_SH_DATA: rdata = sh_idx_valid ? sample_t'(sh_rd_data) : '0;
+      ADDR_W_DATA: rdata = w_idx_valid ? sample_t'(w_rd_data) : '0;
       default: rdata = '0;
     endcase
   end
@@ -245,13 +252,15 @@ module mmio_regs
   // ==========================================================================
   assign adc_data   = adc_data_l;
   assign err_data   = err_data_l;
-  assign sh_wr_sel  = sh_idx;
+  // Keep even invalid MMIO selections on an in-range memory address. The
+  // validity gates suppress writes/readback rather than aliasing coefficient 0.
+  assign sh_wr_sel  = sh_idx_valid ? TAP_IDX_W'(sh_idx) : '0;
   assign sh_wr_data = wdata;
   // write strobe: combinational from the SH_DATA write so the s_hat regfile
   // samples sh_wr_sel/sh_wr_data at the pre-increment sh_idx (one-cycle wr).
-  assign sh_wr_en   = wr && (addr == ADDR_SH_DATA);
-  assign sh_rd_sel  = sh_idx;
-  assign w_rd_sel   = w_idx;
+  assign sh_wr_en   = wr && (addr == ADDR_SH_DATA) && sh_idx_valid;
+  assign sh_rd_sel  = sh_idx_valid ? TAP_IDX_W'(sh_idx) : '0;
+  assign w_rd_sel   = w_idx_valid ? TAP_IDX_W'(w_idx) : '0;
   assign irq        = y_rdy_l | w_upd_l | xf_rdy_l;
 
 endmodule

@@ -49,9 +49,11 @@ module s_hat_fir
   localparam int     S_TAP_LEN     = TAP_LEN;                    // N_S for now
   localparam int     S_TAP_CNT_W   = $clog2(S_TAP_LEN);
   localparam int     XF_LINE_DEPTH = TAP_LEN + 1;                // golden: xf_line depth = N_W + 1
+  localparam int     X_COUNT_W     = $clog2(S_TAP_LEN + 1);
+  localparam int     XF_COUNT_W    = $clog2(XF_LINE_DEPTH + 1);
 
   // x_f conversion: products are Q1.15 * Q1.15 = Q2.30; x_f is Q2.14, XF_FRAC
-  // frac bits. Drop 30-14 = 16 bits with round-half-away-from-zero, then
+  // frac bits. Drop 30-14 = 16 bits with round-half-to-even, then
   // saturate to the 16-bit signed x_f range.
   localparam int     SAMPLE_FRAC   = WORD_LEN - 1;
   localparam int     XF_SHIFT      = 2 * SAMPLE_FRAC - XF_FRAC;  // 16
@@ -62,6 +64,11 @@ module s_hat_fir
   sample_t x_line[S_TAP_LEN];
   // filtered line: [0] = x_f[n], depth N_W+1 so tap_idx+1 stays in range
   xf_t xf_line[XF_LINE_DEPTH];
+  // Reset only validity, not the history FFs. Unwritten history is logically
+  // zero, including after a midstream reset, just like the golden tap lines.
+  // Counts include the full depth, so power-of-two depths need an extra bit.
+  logic [X_COUNT_W-1:0] x_count;
+  logic [XF_COUNT_W-1:0] xf_count;
 
   logic [S_TAP_CNT_W-1:0] fir_cnt;
   accum_t acc;
@@ -88,13 +95,16 @@ module s_hat_fir
   );
 
   sample_t x_cur;
-  assign x_cur   = x_line[fir_cnt];
+  assign x_cur   = (int'(fir_cnt) < int'(x_count)) ? x_line[fir_cnt] : '0;
   assign sh_scan = fir_cnt;
 
   // x_f window presented to error_block
   logic [$clog2(XF_LINE_DEPTH)-1:0] win_idx;
-  assign win_idx  = $unsigned(tap_idx) + 1'b1;
-  assign x_fn_tap = xf_line[win_idx];
+  // Extend before adding: at 32 taps, k=31 must reach entry 32, not entry 0.
+  // Unused external tap codes must not index beyond xf_line (or wrap to 0).
+  assign win_idx  = $clog2(XF_LINE_DEPTH)'(tap_idx) + 1'b1;
+  assign x_fn_tap = ((int'(tap_idx) < TAP_LEN) && (int'(win_idx) < int'(xf_count)))
+                   ? xf_line[win_idx] : '0;
 
   // quantize acc -> xf_t, round-half-to-even (golden Fxp rounding="around")
   accum_t xf_floor, xf_rounded;
@@ -124,6 +134,8 @@ module s_hat_fir
     if (!rst_n) begin
       state     <= S_IDLE;
       fir_cnt   <= '0;
+      x_count   <= '0;
+      xf_count  <= '0;
       acc       <= '0;
       x_f_ready <= 1'b0;
       x_f_valid <= 1'b0;
@@ -142,6 +154,7 @@ module s_hat_fir
         S_CAP: begin
           x_line[0] <= x_n;
           for (int m = S_TAP_LEN - 1; m >= 1; m--) x_line[m] <= x_line[m-1];
+          if (x_count < X_COUNT_W'(S_TAP_LEN)) x_count <= x_count + 1'b1;
           acc     <= '0;
           fir_cnt <= '0;
           state   <= S_FIR;
@@ -156,6 +169,7 @@ module s_hat_fir
         S_ROUND: begin
           for (int k = XF_LINE_DEPTH - 1; k >= 1; k--) xf_line[k] <= xf_line[k-1];
           xf_line[0] <= xf_out;
+          if (xf_count < XF_COUNT_W'(XF_LINE_DEPTH)) xf_count <= xf_count + 1'b1;
           x_f_ready  <= 1'b1;
           x_f_valid  <= 1'b1;
           state      <= S_IDLE;
