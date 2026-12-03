@@ -1,0 +1,69 @@
+OpenROAD 26Q3-1867-g84e3ff1eb2 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_1_fill.odb
+read_sdc /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_1_fill.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+write_db /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.odb
+write_sdc -no_timestamp /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.sdc
+Deleted 0 routing obstructions
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /OpenROAD-flow-scripts/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation tt_um_anchor (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 74218 rc segments
+[INFO RCX-0439] Coupling Cap extraction tt_um_anchor ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 56% of 152480 wires extracted
+[INFO RCX-0442] 100% of 152480 wires extracted
+[INFO RCX-0045] Extract 18711 nets, 92874 rsegs, 92874 caps, 151340 ccs
+[INFO RCX-0443] 18711 nets finished
+[INFO PSM-0040] All shapes on net VDD are connected.
+########## IR report #################
+Net              : VDD
+Corner           : default
+Total power      : 7.86e-03 W
+Supply voltage   : 1.80e+00 V
+Worstcase voltage: 1.80e+00 V
+Average voltage  : 1.80e+00 V
+Average IR drop  : 2.84e-06 V
+Worstcase IR drop: 8.08e-05 V
+Percentage drop  : 0.00 %
+######################################
+[INFO PSM-0040] All shapes on net VSS are connected.
+########## IR report #################
+Net              : VSS
+Corner           : default
+Total power      : 7.86e-03 W
+Supply voltage   : 0.00e+00 V
+Worstcase voltage: 4.56e-05 V
+Average voltage  : 2.72e-06 V
+Average IR drop  : 2.72e-06 V
+Worstcase IR drop: 4.56e-05 V
+Percentage drop  : 0.00 %
+######################################
+Cell type report:                       Count        Area
+  Fill cell                             47896   304782.31
+  Tap cell                               7234     9051.18
+  Antenna cell                              6       15.01
+  Clock buffer                            472     9942.04
+  Timing Repair Buffer                    416     3255.62
+  Inverter                                250      938.40
+  Clock inverter                          211     2190.85
+  Sequential cell                        3335    93928.84
+  Multi-Input combinational cell        11692   122145.90
+  Total                                 71512   546250.15
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 241468 um^2 44% utilization.
+[WARNING GUI-0076] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-andy'
+Elapsed time: 1:16.83[h:]min:sec. CPU time: user 56.22 sys 0.72 (74%). Peak memory: 594404KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+6_report                                 76            580                  N/A

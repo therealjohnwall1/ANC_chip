@@ -1,3 +1,9 @@
 # Preserve raw tool output verbatim, including alignment padding.
 runs/**/*.log -whitespace
 runs/**/*.rpt -whitespace
+runs/**/*.def -whitespace
+runs/**/*.txt -whitespace
+runs/**/*.v -whitespace
+runs/**/*.cdl -whitespace
+runs/**/*.lef -whitespace
+runs/**/*.sdc -whitespace

@@ -1,0 +1,47 @@
+Startpoint: ui_in[2] (input port clocked by core_clock)
+Endpoint: u_bridge.sdi_meta$_DFF_P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock network delay (propagated)
+                          0.50    0.50 v input external delay
+     1    0.00    0.20    0.00    0.50 v ui_in[2] (in)
+                                         ui_in[2] (net)
+                  0.20    0.00    0.50 v input23/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+     1    0.02    0.32    0.98    1.48 v input23/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                                         net22 (net)
+                  0.32    0.00    1.49 v u_bridge.sdi_meta$_DFF_P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                  1.49   data arrival time
+
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock source latency
+     3    0.10    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.01    0.01    0.01 ^ clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     4    0.14    0.23    0.33    0.34 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_0_clk (net)
+                  0.23    0.00    0.34 ^ clkbuf_2_1_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     8    0.18    0.29    0.47    0.81 ^ clkbuf_2_1_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_2_1_0_clk (net)
+                  0.29    0.01    0.82 ^ clkbuf_5_10__f_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     9    0.14    0.24    0.46    1.28 ^ clkbuf_5_10__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_5_10__leaf_clk (net)
+                  0.24    0.00    1.28 ^ clkbuf_leaf_106_clk/A (sky130_fd_sc_hd__clkbuf_16)
+    11    0.03    0.08    0.32    1.60 ^ clkbuf_leaf_106_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_leaf_106_clk (net)
+                  0.08    0.00    1.60 ^ u_bridge.sdi_meta$_DFF_P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                          0.20    1.80   clock uncertainty
+                          0.00    1.80   clock reconvergence pessimism
+                         -0.20    1.60   library hold time
+                                  1.60   data required time
+-----------------------------------------------------------------------------
+                                  1.60   data required time
+                                 -1.49   data arrival time
+-----------------------------------------------------------------------------
+                                 -0.12   slack (VIOLATED)
+
+

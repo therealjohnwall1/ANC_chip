@@ -1,0 +1,15 @@
+OpenROAD 26Q3-1867-g84e3ff1eb2 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+load_design 6_final.odb 6_final.sdc
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.odb
+read_sdc /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+read_spef /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.spef
+Generating abstract views
+write_timing_model /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/tt_um_anchor_typ.lib
+write_abstract_lef -bloat_occupied_layers /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/tt_um_anchor.lef
+Elapsed time: 0:11.93[h:]min:sec. CPU time: user 12.24 sys 0.36 (105%). Peak memory: 410304KB.

@@ -1,0 +1,392 @@
+{
+  "artifacts": {
+    "cdl": {
+      "bytes": 2343030,
+      "encoding": "identity",
+      "path": "artifacts/6_final.cdl",
+      "sha256": "a4fd757cdbd4ebf0fcbe2c28330e5861e0f87aed712dcaa714443b54a8577756",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.cdl",
+      "source_sha256": "a4fd757cdbd4ebf0fcbe2c28330e5861e0f87aed712dcaa714443b54a8577756",
+      "status": "packaged"
+    },
+    "def": {
+      "bytes": 23159441,
+      "encoding": "identity",
+      "path": "artifacts/6_final.def",
+      "sha256": "c7601223fec2dc99ecbc16804d9921365eee26512e94440bcb243e68e8bcca3b",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.def",
+      "source_sha256": "c7601223fec2dc99ecbc16804d9921365eee26512e94440bcb243e68e8bcca3b",
+      "status": "packaged"
+    },
+    "gds": {
+      "bytes": 2978532,
+      "encoding": "gzip",
+      "path": "artifacts/6_final.gds.gz",
+      "sha256": "57ed986913be3d16c68ae6f2134938adc4aff8cada9e88d292e67ae512de61bb",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.gds",
+      "source_sha256": "a640c0bb04f472e744050f6f314e95b66a7094173eb142022824a5ea7a23b0c9",
+      "status": "packaged"
+    },
+    "lef": {
+      "bytes": 9285,
+      "encoding": "identity",
+      "path": "artifacts/tt_um_anchor.lef",
+      "sha256": "2fcfe0fc3b402e9c47dd898c41e843da162493c0b4a42e7b395bbe89fe9035c6",
+      "source": "work/results/sky130hd/tt_um_anchor/base/tt_um_anchor.lef",
+      "source_sha256": "2fcfe0fc3b402e9c47dd898c41e843da162493c0b4a42e7b395bbe89fe9035c6",
+      "status": "packaged"
+    },
+    "netlist": {
+      "bytes": 2521854,
+      "encoding": "identity",
+      "path": "artifacts/6_final.v",
+      "sha256": "d330c81ad5d94ee8a84c32477f0893899461b1f092fd282309fb80f03eeeb9ab",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.v",
+      "source_sha256": "d330c81ad5d94ee8a84c32477f0893899461b1f092fd282309fb80f03eeeb9ab",
+      "status": "packaged"
+    },
+    "sdc": {
+      "bytes": 11163,
+      "encoding": "identity",
+      "path": "artifacts/6_final.sdc",
+      "sha256": "01215727ba8499bb9ae95ae868b527e166a94adaa1d4b6f763d410e022469430",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.sdc",
+      "source_sha256": "01215727ba8499bb9ae95ae868b527e166a94adaa1d4b6f763d410e022469430",
+      "status": "packaged"
+    },
+    "spef": {
+      "bytes": 5329317,
+      "encoding": "gzip",
+      "path": "artifacts/6_final.spef.gz",
+      "sha256": "eb792640df745412ea35933b6a4c63aa910298238ce0e03d19b26095d0adf30c",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.spef",
+      "source_sha256": "768e164bb78ab9dab45d2cbc4d6fff55b2919a3060338f13919bed54df61f719",
+      "status": "packaged"
+    }
+  },
+  "checks": {
+    "antenna": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "a8b4f08e5b844a48ded5d7636878e9d3e0fb77ae18e6e0dd7df8e3c422e98ef6"
+        }
+      ],
+      "reason": "zero violating nets under loaded LEF antenna rules",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules",
+      "status": "passed"
+    },
+    "closed_loop": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "datapath_throughput": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "drc": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/6_drc.lyrdb",
+          "sha256": "ac1d957bce511d9a2e047c7450b88365c0cf7c49c9169bd0acd8e58634f29123"
+        }
+      ],
+      "marker_count": 0,
+      "reason": "0 actual markers in KLayout database; available deck only",
+      "scope": "Available ORFS deck, not foundry signoff; inspect deck options",
+      "status": "passed"
+    },
+    "electrical": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "a8b4f08e5b844a48ded5d7636878e9d3e0fb77ae18e6e0dd7df8e3c422e98ef6"
+        }
+      ],
+      "reason": "zero max slew/capacitance/fanout violations under loaded library/SDC limits",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules",
+      "status": "passed"
+    },
+    "extracted_hold": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "a8b4f08e5b844a48ded5d7636878e9d3e0fb77ae18e6e0dd7df8e3c422e98ef6"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-parasitics.rpt",
+          "sha256": "3b1724601d0bedc14bd2f13ed6e10d5ed4fb2eef3612e41e0d6a924e4d745997"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-parasitics-coverage.rpt",
+          "sha256": "fd993d61fe56c812a1a0e12d7ff3fe40249d84061e1c382bcf594fac15413a59"
+        }
+      ],
+      "reason": "worst slack 0.0819534463488594 ns; no violating endpoints; loaded model scope only",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules; all timed fanout annotated; 13 input ports and 373 zero-fanout outputs need no data-path SPEF",
+      "status": "passed"
+    },
+    "extracted_setup": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "a8b4f08e5b844a48ded5d7636878e9d3e0fb77ae18e6e0dd7df8e3c422e98ef6"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-parasitics.rpt",
+          "sha256": "3b1724601d0bedc14bd2f13ed6e10d5ed4fb2eef3612e41e0d6a924e4d745997"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-parasitics-coverage.rpt",
+          "sha256": "fd993d61fe56c812a1a0e12d7ff3fe40249d84061e1c382bcf594fac15413a59"
+        }
+      ],
+      "reason": "worst slack 22.10524448277428 ns; no violating endpoints; loaded model scope only",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules; all timed fanout annotated; 13 input ports and 373 zero-fanout outputs need no data-path SPEF",
+      "status": "passed"
+    },
+    "floorplan": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "a8b4f08e5b844a48ded5d7636878e9d3e0fb77ae18e6e0dd7df8e3c422e98ef6"
+        }
+      ],
+      "reason": "positive die/core bounds, cells inside core, placed pins inside die, check_placement completed",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules",
+      "status": "passed"
+    },
+    "golden": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "lvs": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/logs/6_lvs.log",
+          "sha256": "a108d481af3d82257a589d402e4a9bf5332ea21f9cb08b294610fd3b92370ba6"
+        }
+      ],
+      "reason": "KLayout deck conclusively reports matching netlists",
+      "scope": "Available ORFS comparison/extraction deck only",
+      "status": "passed"
+    },
+    "power_connectivity": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "a8b4f08e5b844a48ded5d7636878e9d3e0fb77ae18e6e0dd7df8e3c422e98ef6"
+        }
+      ],
+      "reason": "all typed supply nets pass check_power_grid; no null supply ITerms",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules",
+      "status": "passed"
+    },
+    "pvt_hold_ff": {
+      "corner": "ff",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ff.tsv",
+          "sha256": "26ee4ad6aa2bb30f6ddbdb090f2295b3a84110bd6fa45c198ef33c3861510491"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ff-parasitics.rpt",
+          "sha256": "3b1724601d0bedc14bd2f13ed6e10d5ed4fb2eef3612e41e0d6a924e4d745997"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ff-parasitics-coverage.rpt",
+          "sha256": "fd993d61fe56c812a1a0e12d7ff3fe40249d84061e1c382bcf594fac15413a59"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "worst slack 0.0006057932105197187 ns; no violating endpoints; single-RC ff scope only",
+      "scope": "single extracted 6_final.spef with ff liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__ff_n40C_1v95.lib); one RC corner only, not full multi-corner max/min RC; all timed fanout annotated; 13 input ports and 373 zero-fanout outputs need no data-path SPEF",
+      "status": "passed"
+    },
+    "pvt_hold_ss": {
+      "corner": "ss",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ss.tsv",
+          "sha256": "4be2745d62da9cfe1ea76f47e47635fa1b75cf20f5c94aa84212a59a0d018a4a"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ss-parasitics.rpt",
+          "sha256": "3b1724601d0bedc14bd2f13ed6e10d5ed4fb2eef3612e41e0d6a924e4d745997"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "worst slack -0.11720436064530161 ns; 1 violating endpoints",
+      "scope": "single extracted 6_final.spef with ss liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__ss_100C_1v60.lib); one RC corner only, not full multi-corner max/min RC",
+      "status": "failed"
+    },
+    "pvt_hold_tt": {
+      "corner": "tt",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-tt.tsv",
+          "sha256": "583f5b9ebf8d98ba4d921172e7c105cc30c551fd59836230de071eb9714a1cbe"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-tt-parasitics.rpt",
+          "sha256": "3b1724601d0bedc14bd2f13ed6e10d5ed4fb2eef3612e41e0d6a924e4d745997"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-tt-parasitics-coverage.rpt",
+          "sha256": "fd993d61fe56c812a1a0e12d7ff3fe40249d84061e1c382bcf594fac15413a59"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "worst slack 0.0819534463488594 ns; no violating endpoints; single-RC tt scope only",
+      "scope": "single extracted 6_final.spef with tt liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__tt_025C_1v80.lib); one RC corner only, not full multi-corner max/min RC; all timed fanout annotated; 13 input ports and 373 zero-fanout outputs need no data-path SPEF",
+      "status": "passed"
+    },
+    "pvt_setup_ff": {
+      "corner": "ff",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ff.tsv",
+          "sha256": "26ee4ad6aa2bb30f6ddbdb090f2295b3a84110bd6fa45c198ef33c3861510491"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ff-parasitics.rpt",
+          "sha256": "3b1724601d0bedc14bd2f13ed6e10d5ed4fb2eef3612e41e0d6a924e4d745997"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ff-parasitics-coverage.rpt",
+          "sha256": "fd993d61fe56c812a1a0e12d7ff3fe40249d84061e1c382bcf594fac15413a59"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "worst slack 28.071476604436075 ns; no violating endpoints; single-RC ff scope only",
+      "scope": "single extracted 6_final.spef with ff liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__ff_n40C_1v95.lib); one RC corner only, not full multi-corner max/min RC; all timed fanout annotated; 13 input ports and 373 zero-fanout outputs need no data-path SPEF",
+      "status": "passed"
+    },
+    "pvt_setup_ss": {
+      "corner": "ss",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ss.tsv",
+          "sha256": "4be2745d62da9cfe1ea76f47e47635fa1b75cf20f5c94aa84212a59a0d018a4a"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ss-parasitics.rpt",
+          "sha256": "3b1724601d0bedc14bd2f13ed6e10d5ed4fb2eef3612e41e0d6a924e4d745997"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ss-parasitics-coverage.rpt",
+          "sha256": "fd993d61fe56c812a1a0e12d7ff3fe40249d84061e1c382bcf594fac15413a59"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "worst slack 2.9228496006361135 ns; no violating endpoints; single-RC ss scope only",
+      "scope": "single extracted 6_final.spef with ss liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__ss_100C_1v60.lib); one RC corner only, not full multi-corner max/min RC; all timed fanout annotated; 13 input ports and 373 zero-fanout outputs need no data-path SPEF",
+      "status": "passed"
+    },
+    "pvt_setup_tt": {
+      "corner": "tt",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-tt.tsv",
+          "sha256": "583f5b9ebf8d98ba4d921172e7c105cc30c551fd59836230de071eb9714a1cbe"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-tt-parasitics.rpt",
+          "sha256": "3b1724601d0bedc14bd2f13ed6e10d5ed4fb2eef3612e41e0d6a924e4d745997"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-tt-parasitics-coverage.rpt",
+          "sha256": "fd993d61fe56c812a1a0e12d7ff3fe40249d84061e1c382bcf594fac15413a59"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "worst slack 22.10524448277428 ns; no violating endpoints; single-RC tt scope only",
+      "scope": "single extracted 6_final.spef with tt liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__tt_025C_1v80.lib); one RC corner only, not full multi-corner max/min RC; all timed fanout annotated; 13 input ports and 373 zero-fanout outputs need no data-path SPEF",
+      "status": "passed"
+    },
+    "routed_connectivity": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "a8b4f08e5b844a48ded5d7636878e9d3e0fb77ae18e6e0dd7df8e3c422e98ef6"
+        }
+      ],
+      "reason": "full-layout KLayout extraction matches the final netlist; geometric connectivity established through the extractor",
+      "scope": "Bound to packaged 6_final.gds/6_final.cdl; LI..M5 plus device-terminal extraction, not ODB wire presence; single extraction corner; does not establish DRC/electrical signoff",
+      "status": "passed"
+    },
+    "rtl_dv": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "spi_throughput": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "synthesized_behavior": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "unconstrained_paths": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "a8b4f08e5b844a48ded5d7636878e9d3e0fb77ae18e6e0dd7df8e3c422e98ef6"
+        }
+      ],
+      "reason": "all OpenSTA check_setup checks clear",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules",
+      "status": "passed"
+    }
+  },
+  "clock_hz": 25000000,
+  "configuration": {
+    "clock_hz": 25000000,
+    "core_utilization_percent": 40.0,
+    "minimum_cycles_per_sample": 1562,
+    "place_density": 0.6,
+    "platform": "sky130hd",
+    "sample_hz": 16000,
+    "shat_taps": 32,
+    "tap_policy": "fixed32",
+    "tile_count": null,
+    "tile_note": "No shuttle-specific tile envelope has been selected.",
+    "top": "tt_um_anchor",
+    "w_taps": 32
+  },
+  "generated_utc": "2026-12-03T12:12:16.899163+00:00",
+  "geometry": {
+    "core_area_um2": 546250.1472,
+    "die_area_um2": 568108.9129,
+    "instance_count": 71512
+  },
+  "limitations": [
+    "Packaging hashes are integrity evidence, not verification verdicts.",
+    "Functional checks require independent campaign evidence.",
+    "Routed connectivity is established only by a positive full-layout LVS match bound to the packaged GDS/CDL; ODB wire presence alone is insufficient.",
+    "Timing covers loaded libraries/RC model only, not foundry signoff.",
+    "KLayout deck scope/options must be reviewed; cached DRC deck disables FEOL (BEOL and offgrid stay enabled).",
+    "PVT STA (when present) is three single-RC SPEF corners, not full multi-corner max/min RC."
+  ],
+  "metric_issues": [
+    "synthesis_cell_area_um2: missing 1_2_yosys.json",
+    "synthesis_instance_count: missing 1_2_yosys.json",
+    "final_cell_area_um2: duplicate JSON key: finish__design__instance__count",
+    "setup_worst_slack_ns: duplicate JSON key: finish__design__instance__count",
+    "hold_worst_slack_ns: duplicate JSON key: finish__design__instance__count",
+    "setup_violating_endpoints: duplicate JSON key: finish__design__instance__count",
+    "hold_violating_endpoints: duplicate JSON key: finish__design__instance__count"
+  ],
+  "metrics": {},
+  "physical_signoff": "not-established",
+  "provenance_issues": [],
+  "schema_version": 1,
+  "status": "partial",
+  "top": "tt_um_anchor"
+}

@@ -1,0 +1,27 @@
+OPENROAD: /OpenROAD-flow-scripts/tools/OpenROAD
+make: Entering directory '/OpenROAD-flow-scripts/flow'
+/opt/anchor-venv/bin/python3 /OpenROAD-flow-scripts/flow/scripts/run_command.py --log /work/runs/baseline-16k/initial-physical/work/logs/sky130hd/tt_um_anchor/base/verify-pvt-tt.log --tee -- /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit -no_init -threads 2  -no_splash  /work/chip/syn/campaign/pvt.tcl
+read_liberty /opt/anchor-pdk/timing/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.odb
+read_sdc /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+Elapsed time: 0:20.96[h:]min:sec. CPU time: user 10.43 sys 0.30 (51%). Peak memory: 321768KB.
+make: Leaving directory '/OpenROAD-flow-scripts/flow'
+OPENROAD: /OpenROAD-flow-scripts/tools/OpenROAD
+make: Entering directory '/OpenROAD-flow-scripts/flow'
+/opt/anchor-venv/bin/python3 /OpenROAD-flow-scripts/flow/scripts/run_command.py --log /work/runs/baseline-16k/initial-physical/work/logs/sky130hd/tt_um_anchor/base/verify-pvt-ss.log --tee -- /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit -no_init -threads 2  -no_splash  /work/chip/syn/campaign/pvt.tcl
+read_liberty /opt/anchor-pdk/timing/sky130_fd_sc_hd__ss_100C_1v60.lib
+read_db /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.odb
+read_sdc /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+Elapsed time: 0:22.33[h:]min:sec. CPU time: user 10.37 sys 0.31 (47%). Peak memory: 320916KB.
+make: Leaving directory '/OpenROAD-flow-scripts/flow'
+OPENROAD: /OpenROAD-flow-scripts/tools/OpenROAD
+make: Entering directory '/OpenROAD-flow-scripts/flow'
+/opt/anchor-venv/bin/python3 /OpenROAD-flow-scripts/flow/scripts/run_command.py --log /work/runs/baseline-16k/initial-physical/work/logs/sky130hd/tt_um_anchor/base/verify-pvt-ff.log --tee -- /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit -no_init -threads 2  -no_splash  /work/chip/syn/campaign/pvt.tcl
+read_liberty /opt/anchor-pdk/timing/sky130_fd_sc_hd__ff_n40C_1v95.lib
+read_db /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.odb
+read_sdc /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+Elapsed time: 0:18.96[h:]min:sec. CPU time: user 10.43 sys 0.31 (56%). Peak memory: 322772KB.
+make: Leaving directory '/OpenROAD-flow-scripts/flow'

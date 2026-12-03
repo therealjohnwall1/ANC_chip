@@ -1,0 +1,13 @@
+OPENROAD: /OpenROAD-flow-scripts/tools/OpenROAD
+make: Entering directory '/OpenROAD-flow-scripts/flow'
+/opt/anchor-venv/bin/python3 /OpenROAD-flow-scripts/flow/scripts/run_command.py --log /work/runs/baseline-16k/initial-physical/work/logs/sky130hd/tt_um_anchor/base/verify.log --tee -- /OpenROAD-flow-scripts/tools/install/OpenROAD/bin/openroad -exit -no_init -threads 2  -no_splash  /work/chip/syn/campaign/verify.tcl
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.odb
+read_sdc /work/runs/baseline-16k/initial-physical/work/results/sky130hd/tt_um_anchor/base/6_final.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[INFO PSM-0040] All shapes on net VDD are connected.
+[INFO PSM-0040] All shapes on net VSS are connected.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Elapsed time: 1:28.60[h:]min:sec. CPU time: user 74.44 sys 0.84 (84%). Peak memory: 718760KB.
+make: Leaving directory '/OpenROAD-flow-scripts/flow'

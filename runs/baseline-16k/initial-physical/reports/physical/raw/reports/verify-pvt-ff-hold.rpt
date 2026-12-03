@@ -1,0 +1,59 @@
+Startpoint: u_anchor.u_s_hat_fir.xf_line[13][13]$_DFFE_PP_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: u_anchor.u_s_hat_fir.xf_line[14][13]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock source latency
+     3    0.10    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.01    0.01    0.01 ^ clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     4    0.14    0.12    0.14    0.15 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_0_clk (net)
+                  0.12    0.00    0.15 ^ clkbuf_2_2_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     8    0.18    0.14    0.19    0.34 ^ clkbuf_2_2_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_2_2_0_clk (net)
+                  0.15    0.01    0.35 ^ clkbuf_5_18__f_clk/A (sky130_fd_sc_hd__clkbuf_16)
+    10    0.12    0.10    0.17    0.52 ^ clkbuf_5_18__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_5_18__leaf_clk (net)
+                  0.10    0.00    0.52 ^ clkbuf_leaf_257_clk/A (sky130_fd_sc_hd__clkbuf_16)
+    11    0.04    0.05    0.12    0.63 ^ clkbuf_leaf_257_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_leaf_257_clk (net)
+                  0.05    0.00    0.63 ^ u_anchor.u_s_hat_fir.xf_line[13][13]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+     2    0.01    0.05    0.22    0.85 ^ u_anchor.u_s_hat_fir.xf_line[13][13]$_DFFE_PP_/Q (sky130_fd_sc_hd__edfxtp_1)
+                                         u_anchor.u_s_hat_fir.xf_line[13][13] (net)
+                  0.05    0.00    0.85 ^ u_anchor.u_s_hat_fir.xf_line[14][13]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                  0.85   data arrival time
+
+                          0.00    0.00   clock core_clock (rise edge)
+                          0.00    0.00   clock source latency
+     3    0.10    0.00    0.00    0.00 ^ clk (in)
+                                         clk (net)
+                  0.01    0.01    0.01 ^ clkbuf_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     4    0.14    0.12    0.14    0.15 ^ clkbuf_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_0_clk (net)
+                  0.12    0.01    0.16 ^ clkbuf_2_0_0_clk/A (sky130_fd_sc_hd__clkbuf_16)
+     8    0.18    0.15    0.19    0.35 ^ clkbuf_2_0_0_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_2_0_0_clk (net)
+                  0.15    0.00    0.35 ^ clkbuf_5_7__f_clk/A (sky130_fd_sc_hd__clkbuf_16)
+    16    0.23    0.18    0.22    0.58 ^ clkbuf_5_7__f_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_5_7__leaf_clk (net)
+                  0.18    0.01    0.58 ^ clkbuf_leaf_258_clk/A (sky130_fd_sc_hd__clkbuf_16)
+    13    0.04    0.05    0.13    0.71 ^ clkbuf_leaf_258_clk/X (sky130_fd_sc_hd__clkbuf_16)
+                                         clknet_leaf_258_clk (net)
+                  0.05    0.00    0.71 ^ u_anchor.u_s_hat_fir.xf_line[14][13]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                          0.20    0.91   clock uncertainty
+                          0.00    0.91   clock reconvergence pessimism
+                         -0.06    0.85   library hold time
+                                  0.85   data required time
+-----------------------------------------------------------------------------
+                                  0.85   data required time
+                                 -0.85   data arrival time
+-----------------------------------------------------------------------------
+                                  0.00   slack (MET)
+
+
