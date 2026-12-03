@@ -57,7 +57,7 @@ class RunBuilder:
         self.freeze_manifest()
 
     def write_logs(self):
-        (self.logs / "1_2_yosys.json").write_text(json.dumps({
+        (self.logs / "1_synth.json").write_text(json.dumps({
             "synth__design__instance__area": 1234.5,
             "synth__design__instance__count": 100}))
         (self.logs / "6_report.json").write_text(json.dumps({
@@ -182,6 +182,12 @@ class StrictInputTests(unittest.TestCase):
             path.write_text('{"a": 1, "a": 2}')
             with self.assertRaises(ValueError):
                 pr.strict_json(path)
+
+    def test_identical_duplicate_json_key_accepted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "dup.json"
+            path.write_text('{"a": 1, "a": 1}')
+            self.assertEqual(pr.strict_json(path), {"a": 1})
 
     def test_nonfinite_json_rejected(self):
         for text in ('{"a": NaN}', '{"a": Infinity}'):

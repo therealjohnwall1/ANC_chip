@@ -39,8 +39,8 @@ PVT_CORNERS = ("tt", "ss", "ff")
 PARASITIC_UNANNOTATED = re.compile(r"^Found\s+(\d+)\s+unannotated drivers\.\s*$", re.M)
 PARASITIC_PARTIAL = re.compile(r"^Found\s+(\d+)\s+partially unannotated drivers\.\s*$", re.M)
 METRICS = {
-    "synthesis_cell_area_um2": ("1_2_yosys.json", "synth__design__instance__area"),
-    "synthesis_instance_count": ("1_2_yosys.json", "synth__design__instance__count"),
+    "synthesis_cell_area_um2": ("1_synth.json", "synth__design__instance__area"),
+    "synthesis_instance_count": ("1_synth.json", "synth__design__instance__count"),
     "final_cell_area_um2": ("6_report.json", "finish__design__instance__area"),
     "setup_worst_slack_ns": ("6_report.json", "finish__timing__setup__ws"),
     "hold_worst_slack_ns": ("6_report.json", "finish__timing__hold__ws"),
@@ -78,8 +78,10 @@ def strict_json(path):
     def pairs(items):
         result = {}
         for key, value in items:
-            if key in result:
-                raise ValueError(f"duplicate JSON key: {key}")
+            if key in result and result[key] != value:
+                raise ValueError(f"conflicting duplicate JSON key: {key}")
+            # Some ORFS metric emitters repeat an identical summary field.
+            # Preserve the raw file, but accept only identical duplicates.
             result[key] = value
         return result
 
