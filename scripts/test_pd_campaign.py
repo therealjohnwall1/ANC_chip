@@ -77,6 +77,10 @@ class AcceptanceTests(unittest.TestCase):
                         for name in REQUIRED_CHECKS},
             )
             self.assertEqual(assess(report, root), [])
+            del report["checks"]["pvt_hold_ss"]
+            self.assertTrue(any("pvt_hold_ss: missing check" in issue
+                                for issue in assess(report, root)))
+            report["checks"]["pvt_hold_ss"] = {"status": "passed", "evidence": [evidence]}
             report["checks"]["lvs"]["status"] = "blocked"
             self.assertTrue(any("lvs: blocked" in issue for issue in assess(report, root)))
             report["checks"]["lvs"]["status"] = "passed"

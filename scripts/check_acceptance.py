@@ -14,6 +14,10 @@ REQUIRED_CHECKS = (
     "power_connectivity", "routed_connectivity", "extracted_setup",
     "extracted_hold", "unconstrained_paths", "electrical",
     "antenna", "drc", "lvs",
+    # Campaign acceptance includes every declared PVT point. These are three
+    # libraries over the selected extracted RC model, not full max/min RC.
+    "pvt_setup_tt", "pvt_hold_tt", "pvt_setup_ss", "pvt_hold_ss",
+    "pvt_setup_ff", "pvt_hold_ff",
 )
 STATUSES = {"passed", "failed", "blocked", "not-run"}
 

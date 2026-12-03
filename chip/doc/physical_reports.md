@@ -54,9 +54,14 @@ that corner's Ciel liberty, `PVT_NAME` names the outputs):
 
 ```sh
 for PVT in tt ss ff; do
+  case $PVT in
+    tt) LIB=sky130_fd_sc_hd__tt_025C_1v80.lib ;;
+    ss) LIB=sky130_fd_sc_hd__ss_100C_1v60.lib ;;
+    ff) LIB=sky130_fd_sc_hd__ff_n40C_1v95.lib ;;
+  esac
   containers/run.sh make -C /OpenROAD-flow-scripts/flow \
     DESIGN_CONFIG=$C WORK_HOME=$W FLOW_VARIANT=base \
-    LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__${PVT}_*.lib \
+    LIB_FILES=/opt/anchor-pdk/timing/$LIB \
     PVT_NAME=$PVT \
     run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-$PVT
 done
