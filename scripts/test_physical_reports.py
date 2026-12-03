@@ -62,6 +62,7 @@ class RunBuilder:
             "synth__design__instance__count": 100}))
         (self.logs / "6_report.json").write_text(json.dumps({
             "finish__design__instance__area": 1200.0,
+            "finish__design__instance__area__stdcell": 1200.0,
             "finish__timing__setup__ws": 0.5,
             "finish__timing__hold__ws": 0.1,
             "finish__timing__drv__setup_violation_count": 0,
@@ -418,6 +419,17 @@ class PackageRunTests(unittest.TestCase):
             builder.write_pvt("ss", corner="tt")
             result = builder.package()
             self.assertEqual(result["checks"]["pvt_setup_ss"]["status"], "blocked")
+
+    def test_conflicting_aggregate_area_uses_unique_stdcell_metric(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            builder = RunBuilder(tmp)
+            (builder.logs / "6_report.json").write_text(
+                '{"finish__design__instance__area": 9999, '
+                '"finish__design__instance__area": 1200, '
+                '"finish__design__instance__area__stdcell": 1200}')
+            result = builder.package()
+            self.assertEqual(result["metrics"]["final_cell_area_um2"]["value"], 1200)
+            self.assertEqual(result["artifacts"]["def"]["encoding"], "gzip")
 
     def test_manifest_policy_and_input_hashes_are_enforced(self):
         with tempfile.TemporaryDirectory() as tmp:

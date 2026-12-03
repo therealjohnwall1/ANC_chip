@@ -26,7 +26,7 @@ except ImportError:
 SCHEMA_VERSION = 1
 FINAL_FILES = {
     "gds": ("6_final.gds", "6_final.gds.gz"),
-    "def": ("6_final.def",),
+    "def": ("6_final.def", "6_final.def.gz"),
     "lef": ("6_final.lef", "tt_um_anchor.lef"),
     "netlist": ("6_final.v",),
     "sdc": ("6_final.sdc",),
@@ -41,7 +41,7 @@ PARASITIC_PARTIAL = re.compile(r"^Found\s+(\d+)\s+partially unannotated drivers\
 METRICS = {
     "synthesis_cell_area_um2": ("1_synth.json", "synth__design__instance__area"),
     "synthesis_instance_count": ("1_synth.json", "synth__design__instance__count"),
-    "final_cell_area_um2": ("6_report.json", "finish__design__instance__area"),
+    "final_cell_area_um2": ("6_report.json", "finish__design__instance__area__stdcell"),
     "setup_worst_slack_ns": ("6_report.json", "finish__timing__setup__ws"),
     "hold_worst_slack_ns": ("6_report.json", "finish__timing__hold__ws"),
     "setup_violating_endpoints": (
@@ -74,11 +74,11 @@ def safe_path(root, relative):
     return path
 
 
-def strict_json(path):
+def strict_json(path, *, allowed_conflicts=()):
     def pairs(items):
         result = {}
         for key, value in items:
-            if key in result and result[key] != value:
+            if key in result and result[key] != value and key not in allowed_conflicts:
                 raise ValueError(f"conflicting duplicate JSON key: {key}")
             # Some ORFS metric emitters repeat an identical summary field.
             # Preserve the raw file, but accept only identical duplicates.
@@ -382,7 +382,11 @@ def extract_metrics(logs):
             issues.append(f"{name}: missing {filename}")
             continue
         try:
-            data = strict_json(path)
+            # ORFS may print its aggregate area twice (core vs standard-cell).
+            # Only that explicitly ambiguous aggregate is tolerated here; it is
+            # never consumed. final_cell_area_um2 uses the unique stdcell key.
+            allowed = {"finish__design__instance__area"} if filename == "6_report.json" else ()
+            data = strict_json(path, allowed_conflicts=allowed)
             value = number(data[key], count=name.endswith(("count", "endpoints")))
             if ("area" in name or name.endswith("count")) and value <= 0:
                 raise ValueError("area/instance count must be positive")
@@ -510,7 +514,7 @@ def package_run(run, variant="base"):
         if source.stat().st_size == 0:
             artifacts[kind] = dict(status="blocked", reason="empty final artifact")
             continue
-        compress = kind in {"gds", "spef"} and source.suffix != ".gz"
+        compress = kind in {"gds", "spef", "def"} and source.suffix != ".gz"
         dest = Path("artifacts") / (source.name + (".gz" if compress else ""))
         item = package.copy(source, dest, compress)
         artifacts[kind] = dict(status="packaged", **item)
