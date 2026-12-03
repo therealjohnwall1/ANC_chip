@@ -13,9 +13,10 @@ implementation of `tt_um_anchor`, not a claim of TinyTapeout shuttle acceptance.
 
 - Clock: 25 MHz (40 ns). Sample-rate points: 16, 20, 25, 30, 35, 40,
   45, and 50 kHz. An input sample's processing must finish within its budget.
-- Record whether tap policy is fixed 32 taps or a preserved 2 ms span.
-  A 2 ms span uses 32, 40, 50, 60, 70, 80, 90, and 100 taps respectively
-  for both W and S_hat. Do not silently change policy or compare unlike spans.
+- The user confirmed a preserved 2 ms span: use 32, 40, 50, 60, 70, 80,
+  90, and 100 taps respectively for both W and S_hat (`span2ms`).
+  Fixed-32 results are optional reference data, not the selected campaign.
+  Do not silently change policy or compare unlike spans.
 - The core is externally sample-driven: a sample-rate label alone need not
   increase gate area. Measure any increase; never invent a tile cost.
 - Use the full SPI/MMIO wrapper as the ASIC top. Do not shrink area by

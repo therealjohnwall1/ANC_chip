@@ -27,6 +27,18 @@ class ConfigurationTests(unittest.TestCase):
         for rate in RATES:
             self.assertEqual(taps_for(rate, "fixed32"), 32)
 
+    def test_confirmed_campaign_matches_equations(self):
+        path = pd_campaign.ROOT / "chip/syn/campaign/campaign.json"
+        campaign = json.loads(path.read_text())
+        self.assertEqual(campaign["tap_policy"], "span2ms")
+        self.assertEqual(campaign["filter_span_ms"], 2)
+        self.assertEqual(campaign["clock_hz"], 25000000)
+        self.assertEqual([row["sample_hz"] for row in campaign["rates"]], list(RATES))
+        for row in campaign["rates"]:
+            self.assertEqual(row["w_taps"], taps_for(row["sample_hz"], "span2ms"))
+            self.assertEqual(row["shat_taps"], row["w_taps"])
+            self.assertEqual(row["minimum_cycles_per_sample"], 25000000 // row["sample_hz"])
+
     def test_no_silent_unknown_policy_or_rate(self):
         with self.assertRaises(ValueError):
             taps_for(44100, "span2ms")

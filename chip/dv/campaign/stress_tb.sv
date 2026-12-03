@@ -97,7 +97,7 @@ module stress_tb;
         got_xf = 1;
         actual_xf = int'($signed(dut.u_s_hat_fir.xf_line[0]));
       end
-      if (cycle - start_cycle >= (25_000_000 / rate))
+      if (cycle - start_cycle >= (64'sd25_000_000 / longint'(rate)))
         $fatal(1, "FIR deadline missed");
       if (!(got_y && got_xf)) @(negedge clk);
     end
@@ -183,7 +183,8 @@ module stress_tb;
     assert (prime_count >= TAP_LEN && prime_count <= 2*TAP_LEN+1) else $fatal(1, "prime count");
     assert (TAP_LEN == expected_taps) else $fatal(1, "ANC_TAP_LEN compile contract ignored");
     assert (WORD_LEN == 16 && INPUT_WIDTH == 12 && ACCUM_LEN == 64 &&
-            XF_FRAC == 14 && STEP_FRAC == 17 && LR_RAW == 3277 && EPS_RAW == 84)
+            XF_FRAC == 14 && STEP_FRAC == 17 && LR_RAW == 3277 && EPS_RAW == 84 &&
+            LR_FRAC == 15 && EPS_FRAC == 23)
       else $fatal(1, "arithmetic contract changed");
     $readmemh(shat_path, shat);
     stim_fd = $fopen(stim_path, "r");
@@ -237,12 +238,13 @@ module stress_tb;
       begin_update(e_code);
       while (!w_n_updated) begin
         @(negedge clk);
-        if (cycle - start_cycle >= (25_000_000 / rate))
+        if (cycle - start_cycle >= (64'sd25_000_000 / longint'(rate)))
           $fatal(1, "update deadline missed");
       end
       latency = cycle - start_cycle + 1;
       mu_observed = longint'($signed(dut.u_error_block.mu_q));
-      slot_cycles = ((slot_index+1)*25_000_000/rate) - (slot_index*25_000_000/rate);
+      slot_cycles = ((slot_index+1)*64'sd25_000_000/longint'(rate)) -
+                    (slot_index*64'sd25_000_000/longint'(rate));
       assert (latency < slot_cycles) else $fatal(1, "sample missed next deadline");
       $fwrite(fd, "%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d,%0d",
               n, epoch, code, e_code, actual_y, actual_xf, mu_observed,

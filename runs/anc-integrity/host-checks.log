@@ -1,0 +1,72 @@
+Compact observed-check summary; not a replacement for the original case traces.
+Host: Verilator5.054, Python3.14.10, GCC16.2.1. No container or physical builds.
+
+FINAL STRICT SOURCE CHECKS
+Command: ANC_DV_RUN_RTL=1 python3 -m unittest discover -s tests -v
+Result: PASS,16 tests,46.450s, no skipped tests.
+Includes real32-tap RTL mixed-prime smoke across all8 scenarios, integer model,
+committed32-tap vector replay, both signed rounding ties, all tap lengths,
+rational schedules, trace mutation detection, and expected clipping separation.
+
+Command: verilator --lint-only --timing --assert --timescale 1ns/1ps --top-module stress_tb -DANC_TAP_LEN=100 chip/rtl/pkg/globals.sv chip/rtl/regfile.sv chip/rtl/sample_in.sv chip/rtl/anti_noise.sv chip/rtl/error_block.sv chip/rtl/s_hat_fir.sv chip/rtl/anchor_top.sv chip/dv/campaign/stress_tb.sv
+Result: PASS, exit0, no warnings, strict default warning policy.
+
+Command: python3 -m py_compile chip/dv/campaign/reference.py chip/dv/campaign/run.py tests/test_anc_campaign.py
+Result: PASS.
+Command: git diff --check
+Result: PASS.
+
+Strict-source SHA256:
+a945458da9ee2e1ae76ae50866e598b4d68f9e9af08a5992981ba39514fdf335 chip/dv/campaign/run.py
+9a20660c44a9177ed2664242e0454640a94f3228041c0fb30c18d1e7ba7bf6dc chip/dv/campaign/reference.py
+e6f68ebd5624d5e6bbcc8fc732e5d1af22d07d7cbe68ab12f6c798b7d7dc568b chip/dv/campaign/stress_tb.sv
+d1e9278694e20ac1d8f11daa8a72a992ed2e8eadda020b7b48be1ec3b413d360 tests/test_anc_campaign.py
+RTL checksums are recorded in host-span-smoke.json and are unchanged here.
+Later parent policy-label/doc edits are not claimed to have been re-executed.
+
+COMPLETED256-SAMPLE SPAN2MS SMOKE
+Command: python3 chip/dv/campaign/run.py --matrix span2ms --samples 256 --smoke --out chip/dv/campaign/runs/host-mixed-span-smoke
+Result: PASS,64/64 cases,16384 active samples, seed12345,25MHz.
+All arithmetic/plant/protocol/safety/timing/trace error counts are zero.
+Every prime output is checked from the first mixed sample; reset scenario has2epochs.
+Every updated weight is checked after every active sample.
+Attenuation acceptance: NOT-RUN by design; measured numbers are not smoke acceptance.
+
+rate_hz taps cases max_cycles minimum_budget margin status
+16000   32   8/8   200        1562           1362   PASS
+20000   40   8/8   232        1250           1018   PASS
+25000   50   8/8   272        1000            728   PASS
+30000   60   8/8   312         833            521   PASS
+35000   70   8/8   352         714            362   PASS
+40000   80   8/8   392         625            233   PASS
+45000   90   8/8   432         555            123   PASS
+50000  100   8/8   472         500             28   PASS
+
+The above matrix snapshot predates explicit64-bit TB rate casts and strict-warning
+cleanup. Each build emitted4 benign WIDTHEXPAND warnings; none were hidden.
+Policy was pending when launched; user subsequently approved the same span2ms map.
+See host-span-smoke.json for original-result/source/build-log hashes.
+
+COMPLETED4096-SAMPLE SPAN2MS STRESS
+Command: python3 chip/dv/campaign/run.py --matrix span2ms --out chip/dv/campaign/runs/host-mixed-span-stress
+Result: PASS,64/64 cases,262144 active samples, seed12345,25MHz.
+All arithmetic/plant/protocol/safety/timing/trace error counts are zero.
+Latency/budget table is identical to the completed smoke table above.
+Expected ADC/DAC/xf clipping occurs only in fullscale; weight clipping count0.
+Minimum raw-history wraps per scenario:64 at32/40/50/60taps,32 at70/80/90/100taps.
+Both reset epochs and every mixed prime output are checked at every rate.
+
+rate_hz taps tones_db broadband_db attenuation status
+16000   32   62.3149  61.0490      PASS        PASS
+20000   40   62.0956  55.9857      PASS        PASS
+25000   50   57.8525  50.5117      PASS        PASS
+30000   60   53.1422  45.4782      PASS        PASS
+35000   70   50.4491  41.0821      PASS        PASS
+40000   80   50.3767  37.1708      PASS        PASS
+45000   90   49.4149  34.1443      PASS        PASS
+50000  100   48.0305  31.2370      PASS        PASS
+
+Attenuation uses the final1024 active samples and physical residual before ADC
+clipping. These numbers describe this synthetic fixed-index P/S fixture only.
+Threshold6dB applies only to tones/broadband, not fullscale/impulse/silence/reset.
+See host-span-stress.json for exact numbers, clipping counts, provenance, and hashes.

@@ -241,7 +241,7 @@ def run(args):
                   clock_hz=ref.CLOCK_HZ, tap_policy=policy,
                   interface="anchor_top parallel ADC/error ports; NOT SPI/MMIO throughput",
                   plant_fixture="synthetic fixed-discrete-index Q15 P/S; not a rate-resampled acoustic path",
-                  tap_policy_approval="pending; matrix/explicit runs are exploratory",
+                  tap_policy_approval="span2ms confirmed; fixed32 is reference-only",
                   seed=args.seed, invocation=shlex.join([sys.executable, *sys.argv]),
                   source=dict(commit=capture(["git", "rev-parse", "HEAD"]),
                               git_status=capture(["git", "status", "--short"]),
@@ -264,7 +264,7 @@ def run(args):
         build = out / f"build_t{taps}"
         build.mkdir()
         command = [args.verilator, "--binary", "--timing", "--assert", "--timescale", "1ns/1ps",
-                   "--x-initial", "unique", "--x-assign", "unique", "-Wno-fatal",
+                   "--x-initial", "unique", "--x-assign", "unique",
                    "--top-module", "stress_tb", "-j", str(args.jobs),
                    "--Mdir", str(build / "obj_dir"), "-o", "stress_sim",
                    f"-DANC_TAP_LEN={taps}",

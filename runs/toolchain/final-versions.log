@@ -1,0 +1,26 @@
+OPENROAD: /OpenROAD-flow-scripts/tools/OpenROAD
+Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261203-bbb60a4
+{
+  "archive_sha256": "69500f75f639989fb2c01b5fa7347aa5972e80238abb4460a7304fa8de405977",
+  "libraries": {
+    "sky130_fd_sc_hd__ff_n40C_1v95.lib": {
+      "archive_member": "sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ff_n40C_1v95.lib",
+      "sha256": "fb61d91c55a7f85b1989e8149d040b13ba5e7f5478f5bf0c3c16c5da30720139"
+    },
+    "sky130_fd_sc_hd__ss_100C_1v60.lib": {
+      "archive_member": "sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__ss_100C_1v60.lib",
+      "sha256": "9b24f0db3967ac67b4cae1f74bb480fd47922d18d0ed577e3c121739b412c361"
+    },
+    "sky130_fd_sc_hd__tt_025C_1v80.lib": {
+      "archive_member": "sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+      "sha256": "8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135"
+    }
+  },
+  "release": "sky130-ff08c23db8359afce3f134c454e7930586d0641c",
+  "scope": "Additional PVT analysis models. Compatibility with the routed platform and extraction assumptions must be verified separately.",
+  "url": "https://github.com/fossi-foundation/ciel-releases/releases/download/sky130-ff08c23db8359afce3f134c454e7930586d0641c/sky130_fd_sc_hd.tar.zst"
+}
+Yosys 0.68+post (git sha1 UNKNOWN, Release, GNU /usr/local/bin/wrapped-cc/g++ 11.4.0)
+26Q3-1867-g84e3ff1eb2 
+3.1.0
+KLayout 0.30.12

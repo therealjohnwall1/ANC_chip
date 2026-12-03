@@ -12,10 +12,12 @@ authorization.
 This is a standalone digital block, not an approved TinyTapeout shuttle
 submission, analog front end, or fabricated-chip measurement.
 
-### Awaiting user confirmation
+### Confirmed sample-rate policy
 
 Sample rate by itself does not determine hardware area in this externally
-sample-driven core. Two different comparisons are possible:
+sample-driven core. The user explicitly selected a preserved **2 ms span for
+both W and S_hat** at every rate. The fixed-32 column below is a reference
+comparison only, not the selected campaign.
 
 | Rate (kHz) | Fixed-tap policy | Preserved 2 ms W/S_hat span |
 | --- | --- | --- |
@@ -28,9 +30,12 @@ sample-driven core. Two different comparisons are possible:
 | 45 | 32 / 32 | 90 / 90 |
 | 50 | 32 / 32 | 100 / 100 |
 
-Preserving the 2 ms span is recommended for a like-for-like acoustic comparison.
-Do not claim a final rate/area sweep until its policy is confirmed. The existing
-16 kHz / 32-tap baseline and reusable infrastructure can proceed independently.
+The selected policy is `span2ms`. Do not optimize area by reducing taps or
+shortening either filter's acoustic span. A rate's sample-processing budget is
+the shortest interval in a rational 25 MHz / sample-rate cadence, not a rounded-up
+period. Report full SPI transaction throughput separately from parallel datapath
+latency. Synthetic discrete-index plant fixtures test digital behavior; they are
+not rate-resampled physical-acoustic predictions.
 
 ## Completion checklist
 

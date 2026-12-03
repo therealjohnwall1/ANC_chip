@@ -29,6 +29,13 @@ an automatically updated host PDK. Record hashes of the actual libraries and
 verification decks used. Installed tools do not imply every signoff deck is
 available or validated. See `chip/doc/pd_campaign.md` for acceptance criteria.
 
+Additional TT/SS/FF timing libraries are installed under `/opt/anchor-pdk/timing`
+from a SHA-256-verified FOSSi Ciel release asset. Their provenance is retained
+inside the image. These are supplementary PVT models: compatibility with the
+ORFS physical collateral and the RC-analysis assumptions must be checked before
+using them as acceptance evidence. The existing platform's typical library,
+LEF/GDS/CDL, extraction rules, and DRC/LVS decks are not silently replaced.
+
 `scripts/pd_campaign.py` runs on the host using only Python's standard library
 and Podman. It records the exact image ID, source/configuration hashes, tool
 inventory and platform file hashes, and invokes EDA only inside the container.

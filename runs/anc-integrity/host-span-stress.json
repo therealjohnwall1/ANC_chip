@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "scope": "stress",
+  "acceptance_eligible": true,
+  "acceptance_scope": "core digital integrity only; not wrapper throughput, acoustic prediction, or physical signoff",
+  "clock_hz": 25000000,
+  "seed": 12345,
+  "samples_per_scenario": 4096,
+  "active_samples_total": 262144,
+  "scenarios": ["tones", "broadband", "silence", "impulses", "amplitude", "fullscale", "rounding", "reset"],
+  "top": "anchor_top",
+  "interface": "parallel ADC/error ports; NOT SPI/MMIO throughput",
+  "plant_fixture": "synthetic fixed-discrete-index Q15 P/S; not a rate-resampled acoustic path",
+  "tap_policy": "span2ms",
+  "historical_tap_policy_approval": "pending; matrix/explicit runs are exploratory",
+  "current_policy_note": "User confirmed span2ms after this campaign started; historical outputs are unchanged.",
+  "exact_invocation": "/usr/bin/python3 chip/dv/campaign/run.py --matrix span2ms --out chip/dv/campaign/runs/host-mixed-span-stress",
+  "original_results_path": "chip/dv/campaign/runs/host-mixed-span-stress/results.json",
+  "original_results_sha256": "a00d8351df8eccb0a92efee2975e97f0f670252388534e5bcd76986526f9a4d9",
+  "environment": {
+    "container_digest": "unknown/not supplied; host execution",
+    "cxx": "c++ (GCC) 16.2.1 20260810",
+    "platform": "Linux-7.3.5-arch1-1-x86_64-with-glibc2.44",
+    "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  },
+  "source": {
+    "commit": "df3acf82ca7184d0c073da241a491ef8c063c943",
+    "content_sha256": "55c6e08a2554742f2b670b675f47a6563bbff1d64d6bcf15a117258ccfbd108a",
+    "dirty_diff_sha256": "0f12c4392d41c6d7b13dcec24a4d497748c1b5ab809e4cd50826b508032bfab4",
+    "checksums": {
+      "chip/dv/campaign/reference.py": "9a20660c44a9177ed2664242e0454640a94f3228041c0fb30c18d1e7ba7bf6dc",
+      "chip/dv/campaign/run.py": "5b0a195d4f2f2547a134d085960cb26a5d1e87126ab205097be297b95abe45f8",
+      "chip/dv/campaign/stress_tb.sv": "a59ecfe7395aec2845416a0f2e731c3eb98a98fbd8d9116b5e2db46dffe19326",
+      "chip/rtl/anchor_top.sv": "0e3161ad3b78505a344b4e6da8fc9d452874b91e7b2302a1656a308c5090d20c",
+      "chip/rtl/anti_noise.sv": "a73f5fe17c3a9c351849da6a5bf284bafe24f6a78a3f0366a42ea675e6b2d7a5",
+      "chip/rtl/error_block.sv": "e9bda57a286ee66c2a9ab75a000fcb25827fe23dbd3d9bc55755b1d74898f090",
+      "chip/rtl/pkg/globals.sv": "1f23751d5b1b43820edf2fd6ec206d0dd32ab98fec675fb0a141a582db984f4c",
+      "chip/rtl/regfile.sv": "9bcb0a423bc67cdcf76244b122225ff26b6b3f2a7851a71b5bbe646422d0e75b",
+      "chip/rtl/s_hat_fir.sv": "831d6e4f63880be02b6828a63648786e6ba1f5fdf0deca52c0afab31431ae236",
+      "chip/rtl/sample_in.sv": "383ece37cf6e9aed9364452b3a0d0c0a6bbd1827f01029511dfb2725a111c48d"
+    }
+  },
+  "builds": {
+    "all_pass": true,
+    "jobs_per_build": 2,
+    "flags": ["--binary", "--timing", "--assert", "--timescale", "1ns/1ps", "--x-initial", "unique", "--x-assign", "unique", "-Wno-fatal", "--top-module", "stress_tb"],
+    "warnings_per_build": {"WIDTHEXPAND": 4},
+    "warning_note": "Benign implicit TB rate operand extension; fixed after snapshot, with strict final-source integration and lint checked separately.",
+    "build_log_sha256": {
+      "32": "412b56c854d4a2c17bf8a5a4461179df43a4296eec95b3f9b4a076d85b4beb3f",
+      "40": "2085b2d308a43e0287f05dc11d13418730410691fdd2bec3cf7b5f5184d41ce8",
+      "50": "84493823b25a8e784672aa00b22300dc0b63fb6a1ea679b866ee9a6cb13bee6c",
+      "60": "803d1f480eb0337b981ec285ac9a4fa4896b31eec5e7e9ded9a8ff6a8d9667c4",
+      "70": "864483ca3e294670e2c9779a44ea27ad5a4351c4a957549344c443ef523a70df",
+      "80": "ffcd1e96ce6c1c0aa6e6eac2aed6c1cc75d17e95330ecda45e4cb437f3e4369e",
+      "90": "90fef9ea4173ab979e2c39d3f7cb4b842b88c4eed8bc140ad2b35b606053da8e",
+      "100": "9ad9bfe0f9675d1b1b69105d6d87948b24a0df3ba6fc2989afe3fc37a8c9becb"
+    }
+  },
+  "coverage": {
+    "all_prime_outputs_compared_from_first_sample": true,
+    "mixed_prime_samples_per_epoch": "TAP_LEN",
+    "all_updated_weights_compared_each_sample": true,
+    "reset_epochs_in_reset_scenario": 2,
+    "clipping_in_non_fullscale_scenarios": 0,
+    "attenuation_status": "pass for all tones/broadband cases; not-applicable elsewhere",
+    "attenuation_window": "last1024 active samples; residual before ADC clipping",
+    "attenuation_minimum_db": 6.0
+  },
+  "rates": [
+    {"rate_hz":16000,"taps":32,"status":"pass","scenarios_passed":8,"max_processing_cycles":200,"minimum_budget_cycles":1562,"minimum_history_wraps":64,"errors":{"arithmetic":0,"plant":0,"protocol":0,"safety":0,"timing":0,"trace":0},"attenuation_db":{"tones":62.314890708871864,"broadband":61.048968229808345},"fullscale_clipping":{"adc":62,"dac":1050,"weights":0,"xf":2085}},
+    {"rate_hz":20000,"taps":40,"status":"pass","scenarios_passed":8,"max_processing_cycles":232,"minimum_budget_cycles":1250,"minimum_history_wraps":64,"errors":{"arithmetic":0,"plant":0,"protocol":0,"safety":0,"timing":0,"trace":0},"attenuation_db":{"tones":62.09562242034008,"broadband":55.98573126068058},"fullscale_clipping":{"adc":59,"dac":1140,"weights":0,"xf":2141}},
+    {"rate_hz":25000,"taps":50,"status":"pass","scenarios_passed":8,"max_processing_cycles":272,"minimum_budget_cycles":1000,"minimum_history_wraps":64,"errors":{"arithmetic":0,"plant":0,"protocol":0,"safety":0,"timing":0,"trace":0},"attenuation_db":{"tones":57.852450901978514,"broadband":50.511703796079566},"fullscale_clipping":{"adc":90,"dac":1107,"weights":0,"xf":2076}},
+    {"rate_hz":30000,"taps":60,"status":"pass","scenarios_passed":8,"max_processing_cycles":312,"minimum_budget_cycles":833,"minimum_history_wraps":64,"errors":{"arithmetic":0,"plant":0,"protocol":0,"safety":0,"timing":0,"trace":0},"attenuation_db":{"tones":53.142188361942246,"broadband":45.478189901062066},"fullscale_clipping":{"adc":97,"dac":1105,"weights":0,"xf":2017}},
+    {"rate_hz":35000,"taps":70,"status":"pass","scenarios_passed":8,"max_processing_cycles":352,"minimum_budget_cycles":714,"minimum_history_wraps":32,"errors":{"arithmetic":0,"plant":0,"protocol":0,"safety":0,"timing":0,"trace":0},"attenuation_db":{"tones":50.44907952756809,"broadband":41.08206142954363},"fullscale_clipping":{"adc":132,"dac":1172,"weights":0,"xf":2170}},
+    {"rate_hz":40000,"taps":80,"status":"pass","scenarios_passed":8,"max_processing_cycles":392,"minimum_budget_cycles":625,"minimum_history_wraps":32,"errors":{"arithmetic":0,"plant":0,"protocol":0,"safety":0,"timing":0,"trace":0},"attenuation_db":{"tones":50.37673701912256,"broadband":37.170768737949594},"fullscale_clipping":{"adc":139,"dac":1085,"weights":0,"xf":2050}},
+    {"rate_hz":45000,"taps":90,"status":"pass","scenarios_passed":8,"max_processing_cycles":432,"minimum_budget_cycles":555,"minimum_history_wraps":32,"errors":{"arithmetic":0,"plant":0,"protocol":0,"safety":0,"timing":0,"trace":0},"attenuation_db":{"tones":49.414925789498774,"broadband":34.14428290868722},"fullscale_clipping":{"adc":141,"dac":1228,"weights":0,"xf":2241}},
+    {"rate_hz":50000,"taps":100,"status":"pass","scenarios_passed":8,"max_processing_cycles":472,"minimum_budget_cycles":500,"minimum_history_wraps":32,"errors":{"arithmetic":0,"plant":0,"protocol":0,"safety":0,"timing":0,"trace":0},"attenuation_db":{"tones":48.0304502022095,"broadband":31.23697347980215},"fullscale_clipping":{"adc":161,"dac":1157,"weights":0,"xf":2070}}
+  ],
+  "not_run": ["SPI/MMIO wrapper", "existing golden/DV runners", "gate-level/equivalence", "physical design/signoff", "analog/silicon validation", "container execution"]
+}

@@ -27,9 +27,10 @@ ANC_DV_RUN_RTL=1 python3 -m unittest discover -s tests -v
 # per scenario. Does not imply any sample-rate/tap-policy decision.
 python3 chip/dv/campaign/run.py
 
-# Exploratory single point and matrices; acoustic-span policy is still pending.
+# Selected 2 ms span: 32/40/50/60/70/80/90/100 taps across the eight rates.
 python3 chip/dv/campaign/run.py --rate 50000 --taps 100
 python3 chip/dv/campaign/run.py --matrix span2ms
+# Optional fixed-cost reference, not the selected policy:
 python3 chip/dv/campaign/run.py --matrix fixed32
 
 # Short integrity/timing run, explicitly NOT convergence/attenuation acceptance.
@@ -161,7 +162,7 @@ exact build/run commands, cycle budgets/maximum processing latency, all error
 categories, scenario-specific attenuation, clipping counts, and artifact hashes.
 Sources used to compile are snapshotted under `sources/`, making a campaign
 immune to concurrent RTL edits after its snapshot. Build logs retain all
-warnings (`-Wno-fatal` permits pre-existing RTL warnings; it does not hide them).
+warnings, and the runner does not downgrade Verilator's fatal-warning policy.
 Builds default to two jobs and scenarios run sequentially with bounded timeouts.
 
 Each case retains `x.txt`, `prime.txt`, `shat.mem`, `prime_trace.csv`,

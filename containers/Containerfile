@@ -22,6 +22,8 @@ COPY containers/requirements.txt /opt/anchor-requirements.txt
 RUN python3 -m venv --system-site-packages /opt/anchor-venv && \
     /opt/anchor-venv/bin/python -m pip install --no-cache-dir \
     -r /opt/anchor-requirements.txt
+COPY containers/install_corners.py /opt/anchor-install-corners.py
+RUN /opt/anchor-venv/bin/python /opt/anchor-install-corners.py
 COPY containers/entrypoint.sh /opt/anchor-entrypoint.sh
 RUN chmod 755 /opt/anchor-entrypoint.sh
 

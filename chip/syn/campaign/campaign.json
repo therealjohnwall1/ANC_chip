@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "top": "tt_um_anchor",
+  "platform": "sky130hd",
+  "clock_hz": 25000000,
+  "tap_policy": "span2ms",
+  "filter_span_ms": 2,
+  "initial_core_utilization_percent": 40,
+  "initial_place_density": 0.6,
+  "rates": [
+    {"sample_hz": 16000, "w_taps": 32, "shat_taps": 32, "minimum_cycles_per_sample": 1562},
+    {"sample_hz": 20000, "w_taps": 40, "shat_taps": 40, "minimum_cycles_per_sample": 1250},
+    {"sample_hz": 25000, "w_taps": 50, "shat_taps": 50, "minimum_cycles_per_sample": 1000},
+    {"sample_hz": 30000, "w_taps": 60, "shat_taps": 60, "minimum_cycles_per_sample": 833},
+    {"sample_hz": 35000, "w_taps": 70, "shat_taps": 70, "minimum_cycles_per_sample": 714},
+    {"sample_hz": 40000, "w_taps": 80, "shat_taps": 80, "minimum_cycles_per_sample": 625},
+    {"sample_hz": 45000, "w_taps": 90, "shat_taps": 90, "minimum_cycles_per_sample": 555},
+    {"sample_hz": 50000, "w_taps": 100, "shat_taps": 100, "minimum_cycles_per_sample": 500}
+  ]
+}

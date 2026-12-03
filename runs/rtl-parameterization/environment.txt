@@ -1,0 +1,21 @@
+2026-12-03T07:46:17Z
+df3acf82ca7184d0c073da241a491ef8c063c943
+RTL dirty diff SHA256: e73bb62f81904a92f647be5f8b8040a2d80e99e75d45feac90cae9aa8de33466  -
+Verilator 5.054 2026-11-01 rev v5.054
+Linux 7.3.5-arch1-1 x86_64
+Python 3.14.10
+fxpmath=0.4.10
+numpy=2.5.5
+0e3161ad3b78505a344b4e6da8fc9d452874b91e7b2302a1656a308c5090d20c  chip/rtl/anchor_top.sv
+a73f5fe17c3a9c351849da6a5bf284bafe24f6a78a3f0366a42ea675e6b2d7a5  chip/rtl/anti_noise.sv
+e9bda57a286ee66c2a9ab75a000fcb25827fe23dbd3d9bc55755b1d74898f090  chip/rtl/error_block.sv
+444eab78e98d01a322ac5be3936a5f36822fedb85f88eeed14ea0ba3e5ba502c  chip/rtl/mmio_regs.sv
+9bcb0a423bc67cdcf76244b122225ff26b6b3f2a7851a71b5bbe646422d0e75b  chip/rtl/regfile.sv
+383ece37cf6e9aed9364452b3a0d0c0a6bbd1827f01029511dfb2725a111c48d  chip/rtl/sample_in.sv
+26e1f0f451129e0b7f81f00c8daff5a49fa80902f41cd0d715e89531a0d66f7d  chip/rtl/serial_bridge.sv
+831d6e4f63880be02b6828a63648786e6ba1f5fdf0deca52c0afab31431ae236  chip/rtl/s_hat_fir.sv
+c0613d5280cf939f10af10d45d54293264bb6fc4d174265002904589d700a590  chip/rtl/tt_um_anchor.sv
+1f23751d5b1b43820edf2fd6ec206d0dd32ab98fec675fb0a141a582db984f4c  chip/rtl/pkg/globals.sv
+139c539ff09a60d8214e2df274779ba27247d50fe7379803e654a7707be10fd2  chip/dv/startup_campaign/README.md
+7e4a2a0671a733b623682e72bb2d7eef167b674eb88213926faa7095d7898af7  chip/dv/startup_campaign/run.sh
+74a3bc927fca7a28a2c0cef6593d95cd2aee6bb0278e691ea8b6a3a7afc8c951  chip/dv/startup_campaign/startup_tb.sv
