@@ -38,6 +38,10 @@ Parallel `anchor_top` datapath latency meets every target through 50 kHz; that
 separate result does not imply the SPI pins can sustain those rates. No protocol
 changes or bypass paths are claimed.
 
+`evidence-gaps.md` records the re-verification of the 16 kHz bound replay,
+its provenance/coverage caveats, and the concrete remaining evidence tasks.
+It is simulation evidence status, not acceptance or signoff.
+
 Container: `localhost/anchor-eda:campaign`, image ID
 `ce7719db2b8e805362f8486027416b654c69763fa5066e9c4d11e73b926fc1cb`.
 The result records source commit, source-content hashes, tool versions, exact
