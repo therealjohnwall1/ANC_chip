@@ -1,5 +1,6 @@
 """Host-only tests for the gate functional campaign (no container, no EDA)."""
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -138,6 +139,15 @@ class ParsePassTests(unittest.TestCase):
         _, errors = self.parse(self.MARKER + "ERROR: failed\n")
         self.assertTrue(errors)
 
+    def test_podman_storage_warning_is_still_fatal(self):
+        # The clean runs require a vfs CONTAINERS_STORAGE_CONF. Filtering this
+        # line in parse_pass() would weaken the fail-closed rule; the fix belongs
+        # in the podman environment, not in the verdict logic.
+        warning = ('time="2026-12-03T12:25:09-08:00" level=error msg="User-selected '
+                   'graph driver \\"overlay\\" overwritten by graph driver \\"vfs\\""\n')
+        _, errors = self.parse(self.MARKER + warning)
+        self.assertTrue(errors)
+
 
 class VerdictTests(unittest.TestCase):
     def setUp(self):
@@ -177,6 +187,53 @@ class VerdictTests(unittest.TestCase):
     def test_counts_must_match(self):
         self.results["gate"]["counts"] = {"comparisons": 3}
         self.assertEqual(self.status()[0], "fail")
+
+
+class HistoricalReportAdjudicationTests(unittest.TestCase):
+    """Re-adjudicate committed historical verdicts with the fail-closed rule.
+
+    These reports predate the corrected runner: their recorded results carry
+    fatal output after the PASS marker (and the golden case skipped its gate
+    side). No simulation is run here; this only re-evaluates the evidence that
+    is already committed, so a historical 'pass' can never be mistaken for a
+    clean equivalence proof.
+    """
+
+    REPORTS = ROOT / "runs" / "gate-integrity"
+    HISTORICAL_PASSES = (
+        "report-taps32-quick.json",
+        "report-taps32-full.json",
+        "report-taps50-full.json",
+        "report-taps32-golden.json",
+    )
+
+    def adjudicate(self, name):
+        report = json.loads((self.REPORTS / name).read_text())
+        status, sides, match = rg.verdict(
+            report["results"], report.get("audit_rc"),
+            report.get("dont_use_violations", []),
+            report.get("power_pin_connections", 0))
+        return report, status, sides, match
+
+    def test_committed_pass_verdicts_are_false_under_fail_closed_rule(self):
+        for name in self.HISTORICAL_PASSES:
+            with self.subTest(report=name):
+                report, status, sides, match = self.adjudicate(name)
+                self.assertEqual(report.get("status"), "pass",
+                                 "fixture changed: report is no longer historical")
+                self.assertNotEqual(status, "pass")
+                self.assertEqual(sides["rtl"], "fail",
+                                 "fatal output after PASS must poison the RTL side")
+
+    def test_golden_report_gate_side_was_skipped(self):
+        report, status, sides, match = self.adjudicate("report-taps32-golden.json")
+        self.assertEqual(sides["gate"], "skipped")
+        self.assertFalse(match)
+
+    def test_original_prime_expectation_report_stays_a_failure(self):
+        report, status, sides, match = self.adjudicate("report-taps32-orig.json")
+        self.assertEqual(status, "fail")
+        self.assertEqual(sides["rtl"], "fail")
 
 
 if __name__ == "__main__":

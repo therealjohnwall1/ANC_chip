@@ -24,6 +24,54 @@ parent physical workers for extracted-timing work).
   once from the ciel release (see Supply chain) and hash-pinned in
   `run_gate.py` (`PDK_VERILOG_SHA256`).
 
+## Workspace dependency setup (verified 2026-12-03)
+
+The campaign image is not preloaded in this workspace. It is built from the
+repo's pinned Containerfile (ORFS base, Icarus 11, Verilator 5.054 built from
+`bbb60a4`), and the PDK functional models are installed into the git-ignored
+work area:
+
+```sh
+podman build -f containers/Containerfile -t localhost/anchor-eda:campaign .
+
+# PDK archive: sha256 69500f75f639989fb2c01b5fa7347aa5972e80238abb4460a7304fa8de405977
+curl -sSL -o /tmp/sky130_fd_sc_hd.tar.zst \
+  https://github.com/fossi-foundation/ciel-releases/releases/download/\
+sky130-ff08c23db8359afce3f134c454e7930586d0641c/sky130_fd_sc_hd.tar.zst
+sha256sum /tmp/sky130_fd_sc_hd.tar.zst
+mkdir -p runs/gate-integrity/work/pdk
+for v in primitives.v sky130_fd_sc_hd.v; do
+  tar --zstd -xOf /tmp/sky130_fd_sc_hd.tar.zst \
+    "sky130A/libs.ref/sky130_fd_sc_hd/verilog/$v" \
+    > "runs/gate-integrity/work/pdk/$v"
+done
+sha256sum runs/gate-integrity/work/pdk/*.v   # must equal PDK_VERILOG_SHA256
+```
+
+**Podman storage warning is verdict-poisoning.** This host's podman database
+uses `vfs` while the default config selects `overlay`, so every `podman run`
+emits `level=error msg="User-selected graph driver ... overwritten by vfs"`.
+The runner merges stderr into the simulation logs and `parse_pass()` treats any
+`level=error` line as a fatal simulator error, so an otherwise clean equivalence
+run is recorded as `fail`. Fix the storage config, or scope a vfs config to the
+run without touching shared podman state:
+
+```sh
+cat >/tmp/podman-storage.conf <<'EOF'
+[storage]
+driver="vfs"
+graphroot="/home/mechanism/.local/share/containers/storage"
+runroot="/run/user/1000/containers"
+EOF
+CONTAINERS_STORAGE_CONF=/tmp/podman-storage.conf python3 \
+  chip/dv/gate_campaign/run_gate.py --taps 32 --vectors quick-seeded \
+  --out runs/gate-integrity/report-taps32-quick-corrected.json
+```
+
+Do not "fix" this by filtering error lines in `parse_pass()`; that would weaken
+the fail-closed rule. A run that hits the warning without the override is kept
+as `report-taps32-quick-infra-warning.json`.
+
 ## Commands (repo root)
 
 ```sh

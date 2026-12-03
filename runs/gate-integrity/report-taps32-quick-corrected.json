@@ -1,0 +1,247 @@
+{
+  "taps": 32,
+  "vectors": "quick-seeded",
+  "seed": 174858278,
+  "image": "localhost/anchor-eda:campaign",
+  "commands": [
+    {
+      "argv": [
+        "yosys",
+        "synth.ys"
+      ],
+      "log": "runs/gate-integrity/work/synth/taps32/container.log",
+      "rc": 0,
+      "seconds": 16.9
+    },
+    {
+      "argv": [
+        "yosys-audit",
+        "audit.ys"
+      ],
+      "log": "runs/gate-integrity/work/synth/taps32/audit.container.log",
+      "rc": 0,
+      "seconds": 8.1
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "/home/mechanism/projects/ANC_chip/chip/dv/gate_campaign/vectors.py",
+        "--out",
+        "/home/mechanism/projects/ANC_chip/runs/gate-integrity/work/vec/taps32_quick-seeded_seed174858278.cmd",
+        "--taps",
+        "32",
+        "--seed",
+        "174858278",
+        "--quick"
+      ],
+      "log": "runs/gate-integrity/work/vec/taps32_quick-seeded_seed174858278.gen.log",
+      "rc": 0,
+      "seconds": 0.0
+    },
+    {
+      "argv": [
+        "verilator",
+        "build-rtl"
+      ],
+      "log": "runs/gate-integrity/work/sim/taps32/build_rtl.log",
+      "rc": 0,
+      "seconds": 11.2
+    },
+    {
+      "argv": [
+        "rtl_sim",
+        "taps32_quick-seeded_seed174858278.derived.cmd"
+      ],
+      "log": "runs/gate-integrity/work/sim/taps32/run_rtl_derived.log",
+      "rc": 0,
+      "seconds": 7.3
+    },
+    {
+      "argv": [
+        "iverilog",
+        "build-gate"
+      ],
+      "log": "runs/gate-integrity/work/sim/taps32/build_gate.log",
+      "rc": 0,
+      "seconds": 7.8
+    },
+    {
+      "argv": [
+        "gate_sim",
+        "taps32_quick-seeded_seed174858278.derived.cmd"
+      ],
+      "log": "runs/gate-integrity/work/sim/taps32/run_gate_derived.log",
+      "rc": 0,
+      "seconds": 113.3
+    }
+  ],
+  "artifacts": {
+    "pins_tb.sv.sha256": "930754b076c22bafedfbd50ae774999a196fdba9132de95a2dc013a5e634fe39",
+    "vectors.py.sha256": "b6a9a9e77eb92282b2333ca8eab2cc5ee6ce5fe016575164e5429bc6148f2aa4",
+    "rtl/pkg/globals.sv.sha256": "1f23751d5b1b43820edf2fd6ec206d0dd32ab98fec675fb0a141a582db984f4c",
+    "rtl/sample_in.sv.sha256": "383ece37cf6e9aed9364452b3a0d0c0a6bbd1827f01029511dfb2725a111c48d",
+    "rtl/regfile.sv.sha256": "9bcb0a423bc67cdcf76244b122225ff26b6b3f2a7851a71b5bbe646422d0e75b",
+    "rtl/anti_noise.sv.sha256": "a73f5fe17c3a9c351849da6a5bf284bafe24f6a78a3f0366a42ea675e6b2d7a5",
+    "rtl/s_hat_fir.sv.sha256": "831d6e4f63880be02b6828a63648786e6ba1f5fdf0deca52c0afab31431ae236",
+    "rtl/error_block.sv.sha256": "e9bda57a286ee66c2a9ab75a000fcb25827fe23dbd3d9bc55755b1d74898f090",
+    "rtl/anchor_top.sv.sha256": "0e3161ad3b78505a344b4e6da8fc9d452874b91e7b2302a1656a308c5090d20c",
+    "rtl/mmio_regs.sv.sha256": "444eab78e98d01a322ac5be3936a5f36822fedb85f88eeed14ea0ba3e5ba502c",
+    "rtl/serial_bridge.sv.sha256": "b5262438b9882f9935c5e16cd1d876797d00c5f49597aef265b4bf7176202a26",
+    "rtl/tt_um_anchor.sv.sha256": "c0613d5280cf939f10af10d45d54293264bb6fc4d174265002904589d700a590",
+    "pdk/primitives.v.sha256": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce",
+    "pdk/sky130_fd_sc_hd.v.sha256": "12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45",
+    "synth.ys.sha256": "286cbeeef67cfe2cae290d71e811322003fc37dfa5bd95f373c80abf0ed80dc2",
+    "yosys.log.sha256": "d2ed584b1be5f0f07af370956f9b6baed1dd872c895b08743abb25f18433fecd",
+    "net.v.sha256": "f2f445c874bb372b75963ecb833d428af7f08569a0f0a522faeb7e0a4277ba29",
+    "net.v.bytes": 2964018,
+    "taps32_quick-seeded_seed174858278.derived.cmd.sha256": "b524093ce7b8c72b2fed112af6576b657d1ecabad04369bee6e3a9a2ccd9fffc",
+    "pins_tb.shim.sv.sha256": "8d70ffa91a0ff53a16ee55f1354a6f859767243795adb20f6d8bdf02da2efe45"
+  },
+  "prime_valid_note": "The old prime vector expectation 0x09 was corrected upstream to 0x0d in afa2114. derive_prime_valid() supports historical inputs by rewriting prime-phase reads in a work copy; the original mismatch remains historical.",
+  "image_id": "8f6b11316e9a5bda65fea46e7631454f1f3a3f6806204639e04de1ccb95682ad",
+  "distinct_cells": 74,
+  "cell_types": [
+    "sky130_fd_sc_hd__a2111o_1",
+    "sky130_fd_sc_hd__a2111oi_0",
+    "sky130_fd_sc_hd__a211o_1",
+    "sky130_fd_sc_hd__a211oi_1",
+    "sky130_fd_sc_hd__a21bo_1",
+    "sky130_fd_sc_hd__a21boi_0",
+    "sky130_fd_sc_hd__a21o_1",
+    "sky130_fd_sc_hd__a21oi_1",
+    "sky130_fd_sc_hd__a221o_1",
+    "sky130_fd_sc_hd__a221oi_1",
+    "sky130_fd_sc_hd__a222oi_1",
+    "sky130_fd_sc_hd__a22o_1",
+    "sky130_fd_sc_hd__a22oi_1",
+    "sky130_fd_sc_hd__a2bb2oi_1",
+    "sky130_fd_sc_hd__a311o_1",
+    "sky130_fd_sc_hd__a311oi_1",
+    "sky130_fd_sc_hd__a31o_1",
+    "sky130_fd_sc_hd__a31oi_1",
+    "sky130_fd_sc_hd__a32o_1",
+    "sky130_fd_sc_hd__a32oi_1",
+    "sky130_fd_sc_hd__a41o_1",
+    "sky130_fd_sc_hd__a41oi_1",
+    "sky130_fd_sc_hd__and2_0",
+    "sky130_fd_sc_hd__and3_1",
+    "sky130_fd_sc_hd__and4_1",
+    "sky130_fd_sc_hd__buf_4",
+    "sky130_fd_sc_hd__clkinv_1",
+    "sky130_fd_sc_hd__conb_1",
+    "sky130_fd_sc_hd__dfxtp_1",
+    "sky130_fd_sc_hd__edfxtp_1",
+    "sky130_fd_sc_hd__maj3_1",
+    "sky130_fd_sc_hd__mux2_1",
+    "sky130_fd_sc_hd__mux2i_1",
+    "sky130_fd_sc_hd__mux4_2",
+    "sky130_fd_sc_hd__nand2_1",
+    "sky130_fd_sc_hd__nand2b_1",
+    "sky130_fd_sc_hd__nand3_1",
+    "sky130_fd_sc_hd__nand3b_1",
+    "sky130_fd_sc_hd__nand4_1",
+    "sky130_fd_sc_hd__nand4b_1",
+    "sky130_fd_sc_hd__nor2_1",
+    "sky130_fd_sc_hd__nor2b_1",
+    "sky130_fd_sc_hd__nor3_1",
+    "sky130_fd_sc_hd__nor3b_1",
+    "sky130_fd_sc_hd__nor4_1",
+    "sky130_fd_sc_hd__nor4b_1",
+    "sky130_fd_sc_hd__o2111a_1",
+    "sky130_fd_sc_hd__o2111ai_1",
+    "sky130_fd_sc_hd__o211a_1",
+    "sky130_fd_sc_hd__o211ai_1",
+    "sky130_fd_sc_hd__o21a_1",
+    "sky130_fd_sc_hd__o21ai_0",
+    "sky130_fd_sc_hd__o21ba_1",
+    "sky130_fd_sc_hd__o21bai_1",
+    "sky130_fd_sc_hd__o221a_1",
+    "sky130_fd_sc_hd__o221ai_1",
+    "sky130_fd_sc_hd__o22a_1",
+    "sky130_fd_sc_hd__o22ai_1",
+    "sky130_fd_sc_hd__o2bb2ai_1",
+    "sky130_fd_sc_hd__o311a_1",
+    "sky130_fd_sc_hd__o311ai_0",
+    "sky130_fd_sc_hd__o31a_1",
+    "sky130_fd_sc_hd__o31ai_1",
+    "sky130_fd_sc_hd__o32a_1",
+    "sky130_fd_sc_hd__o32ai_1",
+    "sky130_fd_sc_hd__o41ai_1",
+    "sky130_fd_sc_hd__or2_0",
+    "sky130_fd_sc_hd__or3_1",
+    "sky130_fd_sc_hd__or3b_1",
+    "sky130_fd_sc_hd__or4_1",
+    "sky130_fd_sc_hd__xnor2_1",
+    "sky130_fd_sc_hd__xnor3_1",
+    "sky130_fd_sc_hd__xor2_1",
+    "sky130_fd_sc_hd__xor3_1"
+  ],
+  "dont_use_violations": [],
+  "power_pin_connections": 0,
+  "audit_rc": 0,
+  "vector_summary": {
+    "kind": "seeded-pin-contract",
+    "seed": 174858278,
+    "epochs": [
+      {
+        "epoch": 0,
+        "samples": 8,
+        "nonzero_weight_steps": 7,
+        "saturated_weight_observations": 0
+      },
+      {
+        "epoch": 1,
+        "samples": 8,
+        "nonzero_weight_steps": 8,
+        "saturated_weight_observations": 0
+      }
+    ],
+    "closed_loop": false,
+    "quick": true,
+    "taps": 32,
+    "samples": 16,
+    "accumulator_checks": 80,
+    "coefficient_checks": 192,
+    "command_lines": 1807,
+    "command_sha256": "b524093ce7b8c72b2fed112af6576b657d1ecabad04369bee6e3a9a2ccd9fffc"
+  },
+  "prime_reads_rewritten": 0,
+  "vectors_provenance": "no-derivation; see generator hash",
+  "results": {
+    "rtl": {
+      "rc": 0,
+      "counts": {
+        "commands": 1807,
+        "transactions": 1818,
+        "comparisons": 988,
+        "resets": 2,
+        "polls": 112
+      },
+      "fatal_lines": [],
+      "seconds": 7.3
+    },
+    "gate": {
+      "rc": 0,
+      "counts": {
+        "commands": 1807,
+        "transactions": 1818,
+        "comparisons": 988,
+        "resets": 2,
+        "polls": 112
+      },
+      "fatal_lines": [],
+      "seconds": 113.3
+    }
+  },
+  "status": "pass",
+  "side_status": {
+    "rtl": "pass",
+    "gate": "pass"
+  },
+  "audit_ok": true,
+  "rtl_gate_counts_match": true,
+  "sides_sorted": [
+    "gate",
+    "rtl"
+  ]
+}
