@@ -42,11 +42,13 @@ not rate-resampled physical-acoustic predictions.
 - [x] Inventory and preserve existing branch work; record baseline.
 - [x] Create shared optimization skill in
   `.agents/skills/anc-area-integrity/SKILL.md`.
-- [ ] Pin container tools/PDK and provide project-local entry points.
-- [ ] Execute golden, existing DV, sustained closed-loop and throughput checks.
-- [ ] Support selected tap counts without power-of-two assumptions.
-- [ ] Complete the initial 25 MHz full-wrapper physical implementation.
+- [x] Pin container tools/PDK and provide project-local entry points.
+- [x] Execute golden, existing DV, sustained closed-loop and throughput checks.
+  Parallel datapath meets all rate budgets; full SPI feedback only sustains16kHz.
+- [x] Support selected tap counts without power-of-two assumptions.
+- [x] Complete the initial 25 MHz full-wrapper physical implementation.
 - [ ] Establish initial designs for all confirmed rate configurations.
+  Packaged and committed: 16, 25 and 30 kHz. 30 kHz has two electrical violations.
 - [ ] Assign one implementation agent per rate, then separate area-optimization
   agents once each initial design exists.
 - [ ] Retain comparable baseline/candidate reports and final layout artifacts.
