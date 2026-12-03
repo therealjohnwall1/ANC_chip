@@ -1,0 +1,79 @@
+{
+  "builds": [
+    {
+      "error": null,
+      "log_sha256": "4b05eff4e81b181e667c60ebcfa5aade0f6b136e032788e383995bc407d673a5",
+      "returncode": 0,
+      "status": "pass",
+      "taps": 32
+    }
+  ],
+  "clock_hz": 25000000,
+  "environment": {
+    "oracle_build": "g++ g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+    "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261203-bbb60a4"
+  },
+  "interface": "full SPI closed-loop: X write + 4x Y read + E write; error from actually-read Y (NOT observation-only X/E)",
+  "oracle": "pass: C++ oracle agrees on all 8 budgets",
+  "pass_fail": "pass",
+  "protocol_minimum_cycles": 576,
+  "results": [
+    {
+      "arithmetic_errors": 0,
+      "arithmetic_verified": true,
+      "artifact_sha256": {
+        "shat.mem": "ae94f9cfa33edc45e9e6cea4e0761a190d343691895209582d8a0fa81faea9db",
+        "simulation.log": "357cfa88e2bb3de6898922ae24da4e8b0407f0a17bd06f56bd3d0106d7e52a0c",
+        "stim.txt": "cdb49bf880506001f1fbb2074200b4792b338c99c303f1083c5f8ad50e302a52",
+        "trace.csv": "0b6aa713833d69470b0add8911e7fb1546c38395cd5d4f68d45899120d7de9b7",
+        "trace.csv.w": "047dd9962b0a4832c450df9be98f364edc8b92209e4a7f2ae5e74a41efa16c96"
+      },
+      "command": "/work/runs/spi-throughput/bound-16k-replay/.build/t32/obj_dir/spi_sim +rate=16000 +samples=256 +expected_taps=32 +stim=/work/runs/spi-throughput/bound-16k-replay/r16000_t32/stim.txt +shat=/work/runs/spi-throughput/bound-16k-replay/r16000_t32/shat.mem +trace=/work/runs/spi-throughput/bound-16k-replay/r16000_t32/trace.csv",
+      "deadline_misses": 0,
+      "errors": 0,
+      "first_errors": [],
+      "frames_per_sample": 13.0,
+      "max_latency": 1300,
+      "min_slot_cycles": 1562,
+      "pass_fail": "pass",
+      "protocol_minimum_cycles": 576,
+      "rate_hz": 16000,
+      "reason": "full-Y closed loop bit-exact; max 1300 cycles vs 1562-cycle budget, 13.0 frames/sample",
+      "returncode": 0,
+      "samples": 256,
+      "status": "pass",
+      "taps": 32,
+      "throughput_eligible": true,
+      "wall_seconds": 0.3138446000011754
+    }
+  ],
+  "samples": 256,
+  "schema_version": 1,
+  "sclk": "clk/4 (2 cycles/half-period)",
+  "seed": 7,
+  "source": {
+    "checksums": {
+      "chip/dv/campaign/reference.py": "9a20660c44a9177ed2664242e0454640a94f3228041c0fb30c18d1e7ba7bf6dc",
+      "chip/dv/pkg/dv_globals.sv": "87043afceb3dceb5684f9e2dc1006bbf52b5976c1b3c555452eb6ba01c2a877c",
+      "chip/dv/spi_campaign/run.py": "8b26e80ac58ca76e5ccd4e974e80860b680ab935515bef921366cdb3ccaead12",
+      "chip/dv/spi_campaign/spi_campaign_tb.sv": "53143336539eb0d92d6f5d5d7c1ff6f0490bc4bd73dddf2bf67981f151bae32c",
+      "chip/rtl/anchor_top.sv": "0e3161ad3b78505a344b4e6da8fc9d452874b91e7b2302a1656a308c5090d20c",
+      "chip/rtl/anti_noise.sv": "a73f5fe17c3a9c351849da6a5bf284bafe24f6a78a3f0366a42ea675e6b2d7a5",
+      "chip/rtl/error_block.sv": "e9bda57a286ee66c2a9ab75a000fcb25827fe23dbd3d9bc55755b1d74898f090",
+      "chip/rtl/mmio_regs.sv": "444eab78e98d01a322ac5be3936a5f36822fedb85f88eeed14ea0ba3e5ba502c",
+      "chip/rtl/pkg/globals.sv": "1f23751d5b1b43820edf2fd6ec206d0dd32ab98fec675fb0a141a582db984f4c",
+      "chip/rtl/regfile.sv": "9bcb0a423bc67cdcf76244b122225ff26b6b3f2a7851a71b5bbe646422d0e75b",
+      "chip/rtl/s_hat_fir.sv": "831d6e4f63880be02b6828a63648786e6ba1f5fdf0deca52c0afab31431ae236",
+      "chip/rtl/sample_in.sv": "383ece37cf6e9aed9364452b3a0d0c0a6bbd1827f01029511dfb2725a111c48d",
+      "chip/rtl/serial_bridge.sv": "b5262438b9882f9935c5e16cd1d876797d00c5f49597aef265b4bf7176202a26",
+      "chip/rtl/tt_um_anchor.sv": "c0613d5280cf939f10af10d45d54293264bb6fc4d174265002904589d700a590"
+    },
+    "commit": "50bfe45d1e158427f3b15d93cd305cf6d8506e82",
+    "container_digest": "localhost/anchor-eda:campaign",
+    "content_sha256": "eb65f597ddce3542f251ae2757115e69f76988971f96ff8eb470c9400c30787c",
+    "git_status": "unavailable: Command '['git', 'status', '--short']' returned non-zero exit status 128."
+  },
+  "status": "pass",
+  "tap_policy": "span2ms",
+  "top": "tt_um_anchor"
+}

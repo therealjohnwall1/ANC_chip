@@ -1,0 +1,13 @@
+$ /work/runs/spi-throughput/bound-16k-replay/.build/t32/obj_dir/spi_sim +rate=16000 +samples=256 +expected_taps=32 +stim=/work/runs/spi-throughput/bound-16k-replay/r16000_t32/stim.txt +shat=/work/runs/spi-throughput/bound-16k-replay/r16000_t32/shat.mem +trace=/work/runs/spi-throughput/bound-16k-replay/r16000_t32/trace.csv
+sentinel+wrap checks pass (TAP_LEN=32)
+loaded s_hat[0..31] via SPI
+primed 32 samples via SPI
+  sample 64/256 lat=1300 slot=1563
+  sample 128/256 lat=1300 slot=1563
+  sample 192/256 lat=1300 slot=1563
+  sample 256/256 lat=1300 slot=1563
+SPI_CAMPAIGN_DONE taps=32 rate=16000 samples=256 max_lat=1300 frames_per_sample=14.00
+- /work/chip/dv/spi_campaign/spi_campaign_tb.sv:281: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 15ms; walltime 0.271 s; speed 56.857 ms/s
+- Verilator: cpu 0.269 s on 1 threads; allocated 4 MB
