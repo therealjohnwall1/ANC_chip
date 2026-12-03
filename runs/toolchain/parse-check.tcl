@@ -1,4 +1,4 @@
-set files {/work/chip/syn/campaign/verify.tcl /work/chip/syn/campaign/pvt.tcl}
+set files {/work/chip/syn/campaign/verify.tcl /work/chip/syn/campaign/pvt.tcl /work/chip/syn/campaign/parasitic_coverage.tcl}
 foreach f $files {
   set h [open $f r]
   set s [read $h]

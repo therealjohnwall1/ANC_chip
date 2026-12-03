@@ -117,10 +117,16 @@ class RunBuilder:
                         for key, value in self.tsv_fields(**overrides).items())
         (self.reports / "verify.tsv").write_text(lines)
 
-    def write_parasitics(self, unannotated, partial):
+    def write_parasitics(self, unannotated, partial, *, coverage=None):
         (self.reports / "verify-parasitics.rpt").write_text(
             f"Found {unannotated} unannotated drivers.\n"
             f"Found {partial} partially unannotated drivers.\n")
+        if coverage is not None:
+            fields = dict(input_port=13, no_load=373, unknown_driver=0,
+                          unknown_net=0, timed_fanout=0, complete=1)
+            fields.update(coverage)
+            (self.reports / "verify-parasitics-coverage.rpt").write_text(
+                "".join(f"{key} {value}\n" for key, value in fields.items()))
 
     def write_pvt(self, name, status="passed", **overrides):
         corner = overrides.pop("corner", name)
@@ -332,6 +338,21 @@ class VerificationChecksTests(unittest.TestCase):
         output, _ = self.check(setup=setup)
         self.assertEqual(output["extracted_setup"]["status"], "blocked")
         self.assertIn("2 drivers", output["extracted_setup"]["reason"])
+
+    def test_input_ports_and_zero_fanout_do_not_block_extracted_timing(self):
+        def setup(builder):
+            builder.write_parasitics(386, 0, coverage={})
+        output, _ = self.check(setup=setup)
+        self.assertEqual(output["extracted_setup"]["status"], "passed")
+        self.assertEqual(output["extracted_hold"]["status"], "passed")
+        self.assertIn("all timed fanout annotated", output["extracted_setup"]["scope"])
+
+    def test_unclassified_or_unknown_fanout_still_blocks(self):
+        def setup(builder):
+            builder.write_parasitics(386, 0, coverage={"timed_fanout": 1})
+        output, _ = self.check(setup=setup)
+        self.assertEqual(output["extracted_setup"]["status"], "blocked")
+        self.assertIn("timed-fanout coverage is unproven", output["extracted_setup"]["reason"])
 
     def test_partial_annotation_is_disclosed_scope(self):
         def setup(builder):

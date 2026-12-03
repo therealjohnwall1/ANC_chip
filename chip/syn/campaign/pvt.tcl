@@ -56,6 +56,10 @@ if {[llength $clocks] == 1} {
 if {[catch {
   read_spef $::env(RESULTS_DIR)/6_final.spef
   report_parasitic_annotation -report_unannotated > $out/verify-pvt-$corner-parasitics.rpt
+  set anc_root [expr {[info exists ::env(ANC_ROOT)] ? $::env(ANC_ROOT) : "/work"}]
+  source $anc_root/chip/syn/campaign/parasitic_coverage.tcl
+  classify_parasitics $out/verify-pvt-$corner-parasitics.rpt \
+    $out/verify-pvt-$corner-parasitics-coverage.rpt
   report_checks -path_delay max -fields {slew cap input net fanout} \
     -format full_clock_expanded > $out/verify-pvt-$corner-setup.rpt
   report_checks -path_delay min -fields {slew cap input net fanout} \

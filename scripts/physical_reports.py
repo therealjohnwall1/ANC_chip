@@ -179,6 +179,24 @@ def parse_parasitics(path):
     return int(unannotated.group(1)), int(partial.group(1)) if partial else None
 
 
+def read_fanout_coverage(path):
+    """Read checked fanout classification from parasitic_coverage.tcl."""
+    allowed = {"input_port", "no_load", "unknown_driver", "unknown_net", "timed_fanout"}
+    fields = {}
+    for line in path.read_text().splitlines():
+        parts = line.split()
+        if len(parts) != 2 or parts[0] not in allowed | {"complete"} or parts[0] in fields:
+            raise ValueError("malformed/duplicate fanout coverage field")
+        fields[parts[0]] = parts[1]
+    if fields.get("complete") != "1" or set(fields) != allowed | {"complete"}:
+        raise ValueError("incomplete fanout coverage report")
+    for name in allowed:
+        if not fields[name].isdigit():
+            raise ValueError(f"invalid fanout count: {name}")
+        fields[name] = int(fields[name])
+    return fields
+
+
 def apply_parasitics(checks, names, report_path, tsv_path):
     """Block passed extracted-timing checks when SPEF coverage is unproven.
 
@@ -199,9 +217,24 @@ def apply_parasitics(checks, names, report_path, tsv_path):
                                   entry["_paths"])
             continue
         if unannotated:
-            checks[name] = check(
-                "blocked", f"{unannotated} drivers lack extracted parasitics; "
-                "setup/hold coverage is incomplete", entry["_paths"])
+            coverage_path = report_path.with_name(report_path.stem + "-coverage.rpt")
+            if coverage_path.is_file() and coverage_path not in entry["_paths"]:
+                entry["_paths"].append(coverage_path)
+            try:
+                coverage = read_fanout_coverage(coverage_path)
+                unresolved = coverage["unknown_driver"] + coverage["unknown_net"] + coverage["timed_fanout"]
+                accounted = coverage["input_port"] + coverage["no_load"]
+                if unresolved or accounted != unannotated:
+                    raise ValueError(
+                        f"{unresolved} unresolved timed/unknown drivers; "
+                        f"{accounted}/{unannotated} input-port/zero-fanout entries classified")
+                entry["scope"] = (entry.get("scope", "")
+                                  + f"; all timed fanout annotated; {coverage['input_port']} input ports "
+                                  + f"and {coverage['no_load']} zero-fanout outputs need no data-path SPEF").strip("; ")
+            except (FileNotFoundError, ValueError, OSError) as error:
+                checks[name] = check(
+                    "blocked", f"{unannotated} drivers lack extracted parasitics and "
+                    f"timed-fanout coverage is unproven: {error}", entry["_paths"])
         elif partial:
             entry["scope"] = (entry.get("scope", "")
                                 + f"; {partial} partially-unannotated drivers (see report)").strip("; ")

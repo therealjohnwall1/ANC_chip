@@ -18,6 +18,7 @@ not established by this adapter; `acceptance.json` always records
 | --- | --- |
 | `chip/syn/campaign/verify.tcl` | Read-only OpenROAD verification of final results. Hashes `6_final.odb/sdc/spef` (fatal if absent), plus `6_final.gds/cdl` (non-fatal LVS binding), checks floorplan/power/routed-diagnostics/extracted-STA/electrical/antenna, writes `verify.tsv`. |
 | `chip/syn/campaign/pvt.tcl` | Optional read-only single-corner extracted STA per PVT corner (`PVT_NAME=tt\|ss\|ff`), writes `verify-pvt-<corner>.tsv`. Same SPEF, one RC corner; not full multi-corner max/min RC. |
+| `chip/syn/campaign/parasitic_coverage.tcl` | Classifies every unannotated driver by final-netlist fanout; timed/unknown drivers are never waived. |
 | `scripts/physical_reports.py` | Read-only packager/assessor. Copies raw reports, final artifacts, and provenance; parses KLayout DRC/LVS databases and logs; enforces hash binding; emits `acceptance.json`, `reports/physical/summary.md`, `inventory.json`. |
 | `scripts/test_physical_reports.py` | 26 runnable stdlib unit tests over synthetic fixtures. No EDA, no container, no real artifacts. |
 | `scripts/check_acceptance.py` | Separate fail-closed gate over `acceptance.json`. Packaging success is not acceptance. |
@@ -44,6 +45,14 @@ run only after `final`, `drc`, and `lvs` targets exist for the run):
 R=run-dir # e.g. runs/baseline-16k/initial-physical
 C=/work/$R/inputs/config.mk
 W=/work/$R/work
+containers/run.sh make -C /OpenROAD-flow-scripts/flow \
+  DESIGN_CONFIG=$C WORK_HOME=$W FLOW_VARIANT=base \
+  run RUN_SCRIPT=/work/chip/syn/campaign/verify.tcl RUN_LOG_NAME_STEM=verify
+
+# Generate the CDL and run layout checks before packaging. Running verify again
+# after this step also binds its GDS/CDL hashes to the completed LVS inputs.
+containers/run.sh make -C /OpenROAD-flow-scripts/flow \
+  DESIGN_CONFIG=$C WORK_HOME=$W FLOW_VARIANT=base drc lvs
 containers/run.sh make -C /OpenROAD-flow-scripts/flow \
   DESIGN_CONFIG=$C WORK_HOME=$W FLOW_VARIANT=base \
   run RUN_SCRIPT=/work/chip/syn/campaign/verify.tcl RUN_LOG_NAME_STEM=verify
@@ -97,12 +106,13 @@ and exactly one 40 ns clock; otherwise every check is `blocked`.
   passes. A positive LVS that is not bound stays `blocked`.
 - `extracted_setup` / `extracted_hold`: worst slack and violating-endpoint
   counts from the final SPEF/SDC, **plus** mandatory SPEF-annotation
-  coverage: `verify-parasitics.rpt` must exist and report
-  `Found 0 unannotated drivers.` Any fully-unannotated drivers `block` the
-  checks (coverage incomplete, not a proven violation). A non-zero
-  partially-unannotated count is disclosed in `scope` without changing the
-  verdict; a missing partial summary is likewise disclosed. Proven
-  violations stay `failed` regardless of coverage state.
+  coverage: `verify-parasitics.rpt` must exist. Every unannotated driver is
+  classified by `parasitic_coverage.tcl` against the final netlist. External
+  input ports and outputs with zero input loads are documented and do not block;
+  all timed fanout must be annotated. Unknown drivers/nets, timed unannotated
+  fanout, a count mismatch, or a missing/malformed coverage report blocks the
+  checks. Partial annotations are disclosed, never silently accepted as full;
+  proven violations stay `failed` regardless of coverage state.
 - `unconstrained_paths` (`check_setup`), `electrical` (slew/capacitance/
   fanout violators), `antenna` (LEF-rule violations): direct pass/fail from
   the loaded collateral; `blocked` when rules or APIs are unavailable.
