@@ -24,7 +24,8 @@ case "$TARGET" in
   spi)
     TB="spi_host_tb.sv"
     SRC=(top.sv self_test.sv serial_bridge.sv mmio_regs.sv anchor_top.sv
-         sample_in.sv anti_noise.sv s_hat_fir.sv error_block.sv regfile.sv)
+         sample_in.sv anti_noise.sv s_hat_fir.sv error_block.sv regfile.sv
+         anc_loop.sv plant_fir.sv pdm_mic.sv pwm_audio.sv jtag_stream.sv bscan_sim_stub.sv)
     TRACE=()
     ;;
   loop)
@@ -34,7 +35,7 @@ case "$TARGET" in
     TRACE=()
     ;;
   *)
-    echo "usage: $0 [selftest|spi]" >&2
+    echo "usage: $0 [selftest|spi|loop]" >&2
     exit 2
     ;;
 esac

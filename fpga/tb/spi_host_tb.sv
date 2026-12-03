@@ -24,11 +24,13 @@ module spi_host_tb;
   always #(CLK_PERIOD / 2) clk = ~clk;
 
   logic [3:0] btn = '0;
-  logic [11:0] sw = 12'h001;  // SW0=1 -> SPI mode
+  logic [11:0] sw = 12'h003;  // SW1=1, SW0=1 -> SPI/MMIO host mode
   logic [9:0] led;
   logic [2:0] rgb_a, rgb_b;
   logic pmod_sclk = 1'b0, pmod_cs_n = 1'b1, pmod_sdi = 1'b0;
   logic pmod_sdo, pmod_irq;
+  logic m_clk, audio;
+  logic m_data = 1'b0;  // unused in SPI host mode; avoid floating-board inputs
 
   top dut (
       .clk       (clk),
@@ -41,7 +43,10 @@ module spi_host_tb;
       .pmod_cs_n (pmod_cs_n),
       .pmod_sdi  (pmod_sdi),
       .pmod_sdo  (pmod_sdo),
-      .pmod_irq  (pmod_irq)
+      .pmod_irq  (pmod_irq),
+      .m_clk     (m_clk),
+      .m_data    (m_data),
+      .audio     (audio)
   );
 
   // vectors

@@ -1,0 +1,24 @@
+{
+  "scope": "Existing FPGA Verilator testbenches; no physical-board execution",
+  "source": {
+    "branch": "main",
+    "container_image": "localhost/anchor-eda:campaign",
+    "container_image_id": "ce7719db2b8e805362f8486027416b654c69763fa5066e9c4d11e73b926fc1cb",
+    "verilator": "5.054 (pinned source commit bbb60a403932a9f695cb6ff001ceb73de6ad9234)"
+  },
+  "commands": [
+    "containers/run.sh fpga/tb/run.sh spi",
+    "containers/run.sh fpga/tb/run.sh selftest",
+    "containers/run.sh fpga/tb/run.sh loop"
+  ],
+  "repairs": [
+    "SPI test selects SW1=1/SW0=1 and explicitly ties off unused microphone/audio pins",
+    "SPI runner includes all current top-level module dependencies"
+  ],
+  "results": [
+    {"mode": "spi", "status": "pass", "log": "spi.log", "evidence": "1,024-sample output checksum and final weights match golden"},
+    {"mode": "selftest", "status": "pass", "log": "selftest.log", "evidence": "PASS with Y_CHK=32a87454aad27709"},
+    {"mode": "loop", "status": "pass", "log": "loop.log", "evidence": "PASS; synthetic closed-loop attenuation 19.71 dB"}
+  ],
+  "status": "pass"
+}
