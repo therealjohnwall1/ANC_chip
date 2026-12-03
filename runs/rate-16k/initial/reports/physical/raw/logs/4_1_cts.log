@@ -1,0 +1,161 @@
+OpenROAD 26Q3-1867-g84e3ff1eb2 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /work/runs/rate-16k/initial/work/results/sky130hd/tt_um_anchor/base/3_place.odb
+read_sdc /work/runs/rate-16k/initial/work/results/sky130hd/tt_um_anchor/base/3_place.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+clock_tree_synthesis -sink_clustering_enable -repair_clock_nets
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_16
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0007] Net "clk" found for clock "core_clock".
+[INFO CTS-0010]  Clock net "clk" has 3340 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0201] 0 blockages from hard placement blockages and placed macros will be used.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 3340.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from max clustering size of 14 and max clustering diameter of 154.
+[INFO CTS-0019]  Total number of sinks after clustering: 328.
+[INFO CTS-0024]  Normalized sink region: [(0.840842, 2.08), (51.7585, 54.2761)].
+[INFO CTS-0025]     Width:  50.9176.
+[INFO CTS-0026]     Height: 52.1961.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 164
+    Sub-region size: 50.9176 X 26.0981
+[INFO CTS-0034]     Segment length (rounded): 14.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 82
+    Sub-region size: 25.4588 X 26.0981
+[INFO CTS-0034]     Segment length (rounded): 12.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 41
+    Sub-region size: 25.4588 X 13.0490
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 4
+    Direction: Horizontal
+    Sinks per sub-region: 21
+    Sub-region size: 12.7294 X 13.0490
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 5
+    Direction: Vertical
+    Sinks per sub-region: 11
+    Sub-region size: 12.7294 X 6.5245
+[INFO CTS-0034]     Segment length (rounded): 4.
+[INFO CTS-0038]  Stop criterion found. Sink region hpwl is smaller than max wirelength (1911.535 um) and max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 328.
+[INFO CTS-0018]     Created 365 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 4.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 4.
+[INFO CTS-0015]     Created 365 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 4:5, 5:5, 6:5, 7:16, 8:28, 9:53, 10:92, 11:64, 12:56, 13:28, 14:4, 15:1, 16:2, 17:1..
+[INFO CTS-0017]     Max level of the clock tree: 5.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 3650
+[INFO CTS-0100]  Leaf buffers 328
+[INFO CTS-0101]  Average sink wire length 1265.11 um
+[INFO CTS-0102]  Path depth 3 - 4
+[INFO CTS-0207]  Dummy loads inserted 310
+[INFO CTS-0500] Runtime: 3.86s
+estimate_parasitics -placement
+detailed_placement
+[INFO DPL-0006] Core area: 549286.81 um^2
+[INFO DPL-0007] Movable instances area: 232614.35 um^2
+[INFO DPL-0008] Fixed instances area within core: 9084.96 um^2
+[INFO DPL-0009] Utilization: 44.0%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 24259 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |       2407 |       389 |      2012
+        1 |        610 |        66 |       544
+        2 |        219 |        21 |       198
+        3 |         88 |         6 |        82
+        4 |         38 |         2 |        36
+        5 |         16 |         2 |        14
+        6 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 6.
+[INFO DPL-0500] Runtime: 0.46s
+Placement Analysis
+---------------------------------
+total displacement      21297.1 u
+average displacement        0.9 u
+max displacement           22.8 u
+original HPWL          405954.0 u
+legalized HPWL         416507.0 u
+delta HPWL                    3 %
+
+estimate_parasitics -placement
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+repair_timing -setup_margin 0 -hold_margin 0 -repair_tns 100 -match_cell_footprint -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0098] No setup violations found
+[INFO RSZ-0505] Runtime: 1.76s
+[INFO RSZ-0046] Found 3 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.339 |  -0.797 | u_bridge.sdi_meta$_DFF_P_/D
+    final |       0 |       3 |            0 |    +0.0% |   0.151 |   0.000 | u_anchor.u_sample_in.x_n_new$_DFF_P_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 3 hold buffers.
+[INFO RSZ-0506] Runtime: 0.63s
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+Repair timing output passed lec test
+detailed_placement
+[INFO DPL-0006] Core area: 549286.81 um^2
+[INFO DPL-0007] Movable instances area: 232644.37 um^2
+[INFO DPL-0008] Fixed instances area within core: 9084.96 um^2
+[INFO DPL-0009] Utilization: 44.0%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (1 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 24262 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 0.
+[INFO DPL-0500] Runtime: 0.23s
+Placement Analysis
+---------------------------------
+total displacement          8.9 u
+average displacement        0.0 u
+max displacement            4.7 u
+original HPWL          416512.0 u
+legalized HPWL         416519.1 u
+delta HPWL                    0 %
+
+estimate_parasitics -placement
+Report metrics stage 4, cts final...
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 241729 um^2 44% utilization.
+write_db /work/runs/rate-16k/initial/work/results/sky130hd/tt_um_anchor/base/4_1_cts.odb
+write_sdc -no_timestamp /work/runs/rate-16k/initial/work/results/sky130hd/tt_um_anchor/base/4_cts.sdc
+Elapsed time: 0:31.09[h:]min:sec. CPU time: user 37.87 sys 0.59 (123%). Peak memory: 384048KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+4_1_cts                   .odb           31            375 d3fd9c514cc5d517fec9

@@ -1,0 +1,87 @@
+Startpoint: u_anchor.u_error_block.e_n_q[7]$_SDFFE_PN0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: u_anchor.u_error_block.w_new_tap[4]$_SDFFE_PN0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock core_clock (rise edge)
+   0.97    0.97   clock network delay (propagated)
+   0.00    0.97 ^ u_anchor.u_error_block.e_n_q[7]$_SDFFE_PN0P_/CLK (sky130_fd_sc_hd__dfxtp_2)
+   0.51    1.48 ^ u_anchor.u_error_block.e_n_q[7]$_SDFFE_PN0P_/Q (sky130_fd_sc_hd__dfxtp_2)
+   0.37    1.86 ^ place963/X (sky130_fd_sc_hd__buf_4)
+   0.25    2.10 ^ _18202_/X (sky130_fd_sc_hd__and2_1)
+   0.42    2.53 v _28428_/SUM (sky130_fd_sc_hd__fa_1)
+   0.23    2.75 v _29718_/COUT (sky130_fd_sc_hd__ha_1)
+   0.56    3.31 ^ _28349_/SUM (sky130_fd_sc_hd__fa_1)
+   0.44    3.75 v _28775_/SUM (sky130_fd_sc_hd__fa_1)
+   0.48    4.23 v _28509_/SUM (sky130_fd_sc_hd__fa_1)
+   0.33    4.56 v _29540_/SUM (sky130_fd_sc_hd__ha_1)
+   0.19    4.76 v _16790_/X (sky130_fd_sc_hd__a21o_1)
+   0.22    4.97 ^ _16791_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.09    5.07 v _16792_/Y (sky130_fd_sc_hd__o21bai_1)
+   0.20    5.27 v _16793_/X (sky130_fd_sc_hd__a21o_1)
+   0.20    5.47 ^ _16794_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.21    5.68 v _16800_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.38    6.06 ^ _17005_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.11    6.17 v _17021_/Y (sky130_fd_sc_hd__o21bai_1)
+   0.18    6.34 ^ _17022_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.24    6.59 ^ _17023_/X (sky130_fd_sc_hd__xor2_1)
+   0.30    6.89 ^ place628/X (sky130_fd_sc_hd__buf_4)
+   0.10    6.99 v _17135_/Y (sky130_fd_sc_hd__nor2_1)
+   0.52    7.51 ^ _28170_/SUM (sky130_fd_sc_hd__fa_1)
+   0.43    7.94 v _28436_/SUM (sky130_fd_sc_hd__fa_1)
+   0.51    8.45 ^ _28043_/SUM (sky130_fd_sc_hd__fa_1)
+   0.47    8.92 v _27487_/SUM (sky130_fd_sc_hd__fa_1)
+   0.56    9.48 ^ _27538_/SUM (sky130_fd_sc_hd__fa_1)
+   0.43    9.91 v _27589_/SUM (sky130_fd_sc_hd__fa_1)
+   0.39   10.30 v _29246_/SUM (sky130_fd_sc_hd__ha_1)
+   0.29   10.59 v _16379_/X (sky130_fd_sc_hd__a211o_1)
+   0.17   10.76 v _16380_/X (sky130_fd_sc_hd__a21o_1)
+   0.22   10.98 ^ _16381_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.22   11.19 v _16385_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.24   11.44 v _16481_/X (sky130_fd_sc_hd__o21a_1)
+   0.45   11.89 ^ _16503_/Y (sky130_fd_sc_hd__nor2_1)
+   0.47   12.36 v _29166_/SUM (sky130_fd_sc_hd__ha_1)
+   0.39   12.74 ^ _27217_/Y (sky130_fd_sc_hd__a2111oi_0)
+   0.15   12.89 v _27218_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.19   13.08 ^ _27220_/Y (sky130_fd_sc_hd__nor3_1)
+   0.10   13.18 v _27221_/Y (sky130_fd_sc_hd__o21ai_0)
+   0.32   13.51 ^ _27222_/Y (sky130_fd_sc_hd__nor4_1)
+   0.14   13.64 v _27223_/Y (sky130_fd_sc_hd__nand4_1)
+   0.41   14.05 v _27224_/X (sky130_fd_sc_hd__or4_1)
+   0.38   14.44 ^ _27228_/Y (sky130_fd_sc_hd__a2111oi_0)
+   0.39   14.82 v _27230_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.34   15.16 v _29545_/COUT (sky130_fd_sc_hd__ha_1)
+   0.19   15.34 v _29592_/COUT (sky130_fd_sc_hd__ha_1)
+   0.17   15.51 v _22262_/X (sky130_fd_sc_hd__and2_1)
+   0.13   15.64 ^ _22263_/Y (sky130_fd_sc_hd__nand4_1)
+   0.15   15.79 v _22264_/Y (sky130_fd_sc_hd__a211oi_1)
+   0.37   16.16 v _22265_/X (sky130_fd_sc_hd__and4_1)
+   0.21   16.37 v _22527_/X (sky130_fd_sc_hd__and2_1)
+   0.10   16.46 ^ _22528_/Y (sky130_fd_sc_hd__nand3_1)
+   0.04   16.51 v _22529_/Y (sky130_fd_sc_hd__nor2_1)
+   0.52   17.03 v _22530_/X (sky130_fd_sc_hd__or4b_1)
+   0.25   17.27 ^ _22554_/Y (sky130_fd_sc_hd__a211oi_2)
+   0.10   17.38 v _22555_/Y (sky130_fd_sc_hd__a21oi_2)
+   0.32   17.70 ^ _22560_/Y (sky130_fd_sc_hd__o21ai_4)
+   0.15   17.85 v _22604_/Y (sky130_fd_sc_hd__o211ai_1)
+   0.00   17.85 v u_anchor.u_error_block.w_new_tap[4]$_SDFFE_PN0P_/D (sky130_fd_sc_hd__dfxtp_1)
+          17.85   data arrival time
+
+  40.00   40.00   clock core_clock (rise edge)
+   0.99   40.99   clock network delay (propagated)
+  -0.50   40.49   clock uncertainty
+   0.00   40.49   clock reconvergence pessimism
+          40.49 ^ u_anchor.u_error_block.w_new_tap[4]$_SDFFE_PN0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.14   40.36   library setup time
+          40.36   data required time
+---------------------------------------------------------
+          40.36   data required time
+         -17.85   data arrival time
+---------------------------------------------------------
+          22.51   slack (MET)
+
+
