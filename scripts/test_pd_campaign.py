@@ -55,6 +55,23 @@ class ConfigurationTests(unittest.TestCase):
 
 
 class AcceptanceTests(unittest.TestCase):
+    def test_configuration_artifacts_provenance_and_signoff_are_required(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = {
+                "top": "tt_um_anchor", "clock_hz": 25000000,
+                "configuration": {"top": "tt_um_anchor", "platform": "sky130hd",
+                                  "clock_hz": 25000000, "sample_hz": 30000,
+                                  "tap_policy": "span2ms", "w_taps": 32, "shat_taps": 60},
+                "physical_signoff": "not-established",
+                "provenance_issues": ["image unknown"],
+            }
+            issues = assess(report, Path(directory))
+            for expected in ("configuration:", "physical_signoff:", "provenance:",
+                             "artifact gds:", "artifact def:", "artifact lef:",
+                             "artifact netlist:", "artifact sdc:", "artifact spef:",
+                             "artifact cdl:"):
+                self.assertTrue(any(s.startswith(expected) for s in issues), expected)
+
     def test_empty_report_does_not_pass(self):
         self.assertTrue(assess({}, Path(".")))
 
@@ -76,7 +93,8 @@ class AcceptanceTests(unittest.TestCase):
                 checks={name: {"status": "passed", "evidence": [evidence]}
                         for name in REQUIRED_CHECKS},
             )
-            self.assertEqual(assess(report, root), [])
+            self.assertTrue(any("no supported complete-signoff evidence adapter" in issue
+                                for issue in assess(report, root)))
             del report["checks"]["pvt_hold_ss"]
             self.assertTrue(any("pvt_hold_ss: missing check" in issue
                                 for issue in assess(report, root)))

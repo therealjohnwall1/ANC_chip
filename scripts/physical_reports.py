@@ -34,6 +34,11 @@ FINAL_FILES = {
     "cdl": ("6_final.cdl",),
 }
 PVT_CORNERS = ("tt", "ss", "ff")
+PVT_HASHES = {
+    "tt": "8e78e14442062dba34d414fca6490b2f6b96038d4510d1438ca44fee31487135",
+    "ss": "9b24f0db3967ac67b4cae1f74bb480fd47922d18d0ed577e3c121739b412c361",
+    "ff": "fb61d91c55a7f85b1989e8149d040b13ba5e7f5478f5bf0c3c16c5da30720139",
+}
 # Summary lines printed by this container's OpenSTA
 # report_parasitic_annotation (verified against the pinned binary).
 PARASITIC_UNANNOTATED = re.compile(r"^Found\s+(\d+)\s+unannotated drivers\.\s*$", re.M)
@@ -127,7 +132,7 @@ def drc_report(path):
         count = len(items)
     except (ET.ParseError, ValueError) as error:
         return check("blocked", f"malformed/unsupported DRC report: {error}", [path])
-    return check("failed" if count else "passed",
+    return check("failed" if count else "blocked",
                  f"{count} actual markers in KLayout database; available deck only",
                  [path], marker_count=count,
                  scope="Available ORFS deck, not foundry signoff; inspect deck options")
@@ -147,7 +152,7 @@ def lvs_report(path):
         return check("blocked", "LVS needs exactly one positive verdict and no errors", [path])
     if re.search(r"^WARNING: converge_merge did not stabilize", text, re.M):
         return check("blocked", "LVS device folding did not converge", [path])
-    return check("passed", "KLayout deck conclusively reports matching netlists", [path],
+    return check("blocked", "positive LVS log lacks immutable execution and input binding", [path],
                  scope="Available ORFS comparison/extraction deck only")
 
 
@@ -174,11 +179,11 @@ def parse_parasitics(path):
     text = path.read_text()
     if not text.strip():
         raise ValueError(f"empty parasitic annotation report: {path}")
-    unannotated = PARASITIC_UNANNOTATED.search(text)
-    if unannotated is None:
+    unannotated = PARASITIC_UNANNOTATED.findall(text)
+    partial = PARASITIC_PARTIAL.findall(text)
+    if len(unannotated) != 1 or len(partial) != 1:
         raise ValueError(f"annotation summary not found in: {path}")
-    partial = PARASITIC_PARTIAL.search(text)
-    return int(unannotated.group(1)), int(partial.group(1)) if partial else None
+    return int(unannotated[0]), int(partial[0])
 
 
 def read_fanout_coverage(path):
@@ -218,31 +223,13 @@ def apply_parasitics(checks, names, report_path, tsv_path):
             checks[name] = check("blocked", f"SPEF annotation unverified: {error}",
                                   entry["_paths"])
             continue
+        if partial:
+            checks[name] = check("blocked", f"{partial} partially unannotated drivers", entry["_paths"])
+            continue
         if unannotated:
-            coverage_path = report_path.with_name(report_path.stem + "-coverage.rpt")
-            if coverage_path.is_file() and coverage_path not in entry["_paths"]:
-                entry["_paths"].append(coverage_path)
-            try:
-                coverage = read_fanout_coverage(coverage_path)
-                unresolved = coverage["unknown_driver"] + coverage["unknown_net"] + coverage["timed_fanout"]
-                accounted = coverage["input_port"] + coverage["no_load"]
-                if unresolved or accounted != unannotated:
-                    raise ValueError(
-                        f"{unresolved} unresolved timed/unknown drivers; "
-                        f"{accounted}/{unannotated} input-port/zero-fanout entries classified")
-                entry["scope"] = (entry.get("scope", "")
-                                  + f"; all timed fanout annotated; {coverage['input_port']} input ports "
-                                  + f"and {coverage['no_load']} zero-fanout outputs need no data-path SPEF").strip("; ")
-            except (FileNotFoundError, ValueError, OSError) as error:
-                checks[name] = check(
-                    "blocked", f"{unannotated} drivers lack extracted parasitics and "
-                    f"timed-fanout coverage is unproven: {error}", entry["_paths"])
-        elif partial:
-            entry["scope"] = (entry.get("scope", "")
-                                + f"; {partial} partially-unannotated drivers (see report)").strip("; ")
-        elif partial is None:
-            entry["scope"] = (entry.get("scope", "")
-                                + "; partial-annotation summary not reported").strip("; ")
+            checks[name] = check(
+                "blocked", f"{unannotated} drivers lack extracted parasitics; "
+                "timed input/output/clock sink coverage is unproven", entry["_paths"])
 
 
 def lvs_binding(data, results):
@@ -305,19 +292,6 @@ def verification_checks(path, results, lvs_status):
             if data.get("routed_connectivity.status") == "failed":
                 output[name] = check("failed", data.get(
                     "routed_connectivity.reason", "unrouted/disconnected nets"), [path])
-            elif lvs_status == "passed" and lvs_binding(data, results):
-                output[name] = check(
-                    "passed",
-                    "full-layout KLayout extraction matches the final netlist; "
-                    "geometric connectivity established through the extractor",
-                    [path],
-                    scope="Bound to packaged 6_final.gds/6_final.cdl; LI..M5 plus "
-                    "device-terminal extraction, not ODB wire presence; single "
-                    "extraction corner; does not establish DRC/electrical signoff")
-            elif lvs_status == "passed":
-                output[name] = check("blocked",
-                                      "positive LVS is not bound to the packaged final "
-                                      "GDS/CDL; connectivity remains unproven", [path])
             continue
         status = data.get(f"{name}.status")
         reason = data.get(f"{name}.reason", "missing verification reason")
@@ -356,6 +330,8 @@ def pvt_checks(reports, results):
                 raise ValueError(f"PVT {corner}: wrong verified top")
             if data.get("corner") != corner:
                 raise ValueError(f"PVT {corner}: corner field mismatch")
+            if data.get("lib_count") != "1" or data.get("lib_0_sha256") != PVT_HASHES[corner]:
+                raise ValueError(f"PVT {corner}: expected liberty hash mismatch")
             if number(data["clock_count"], count=True) != 1 or number(data["clock_period_ns"]) != 40:
                 raise ValueError(f"PVT {corner}: clock is not a single 40 ns clock")
             scope = data.get("timing_scope", f"single extracted SPEF with {corner} liberty")
@@ -364,6 +340,9 @@ def pvt_checks(reports, results):
                 reason = data.get(f"{key}.reason", "missing PVT verification reason")
                 if status not in {"passed", "failed", "blocked", "not-run"}:
                     status, reason = "blocked", "missing/invalid PVT verification verdict"
+                if status == "passed":
+                    # LIB_FILES hashing does not prove load_design selected it.
+                    status, reason = "blocked", f"PVT {corner}: loaded liberty identity not proven"
                 output[name] = check(status, reason, [tsv], scope=scope,
                                       corner=corner, lib_count=data.get("lib_count", "unknown"))
         except (ValueError, KeyError) as error:

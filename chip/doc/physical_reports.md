@@ -1,5 +1,26 @@
 # Physical evidence reports: packaging adapter contracts
 
+> Current strict-gate limitation: complete acceptance is deliberately
+> unavailable. A hashed file and a self-declared verdict are not typed
+> execution evidence. No complete-signoff or functional evidence adapter is
+> implemented, so the gate rejects even otherwise passing checks. Do not
+> change `physical_signoff` to `established` to bypass this limitation.
+>
+> A clean cached DRC database is blocked for complete DRC because FEOL is
+> disabled. A positive LVS log is blocked because it is not bound by its own
+> execution to the GDS, concatenated schematic and library CDL, deck, tool,
+> exit code, and result. ODB diagnostics cannot repair that absence.
+> PVT reports are blocked even with the expected liberty hashes until the
+> library actually loaded into STA is independently established. Extracted
+> timing requires both annotation summaries, zero partial annotations, and
+> currently zero unannotated drivers: the old fanout classification does not
+> prove input, output, and clock sink coverage. Failures remain failures.
+>
+> The historical descriptions below describe the earlier narrower adapter
+> and are superseded wherever they claim these blocked checks pass. The
+> observed 30 kHz electrical violations and 25/30 kHz SPI throughput failures
+> are not acceptance passes. No new physical runs are implied.
+
 Strict, narrow assessment of one ORFS physical run of the full
 `tt_um_anchor` wrapper in Sky130 HD at 25 MHz (40 ns). The adapter
 (`scripts/physical_reports.py`, driven by `chip/syn/campaign/verify.tcl` and

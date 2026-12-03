@@ -224,7 +224,7 @@ class DrcReportTests(unittest.TestCase):
     def test_zero_markers_passes_with_deck_scope(self):
         result = self.run_drc(
             "<report-database><cells/><categories/><items/></report-database>")
-        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["status"], "blocked")
         self.assertIn("0 actual markers", result["reason"])
         self.assertIn("deck", result["scope"].lower())
 
@@ -261,7 +261,7 @@ class LvsReportTests(unittest.TestCase):
 
     def test_single_positive_verdict_passes(self):
         result = self.run_lvs("run ok\nINFO : Congratulations! Netlists match.\ndone\n")
-        self.assertEqual(result["status"], "passed")
+        self.assertEqual(result["status"], "blocked")
 
     def test_mismatch_fails(self):
         result = self.run_lvs("ERROR : Netlists don't match\n")
@@ -300,9 +300,7 @@ class VerificationChecksTests(unittest.TestCase):
 
     def test_happy_path_upgrades_routed_via_bound_lvs(self):
         output, _ = self.check()
-        self.assertEqual(output["routed_connectivity"]["status"], "passed")
-        self.assertIn("extraction", output["routed_connectivity"]["reason"])
-        self.assertIn("wire presence", output["routed_connectivity"]["scope"])
+        self.assertEqual(output["routed_connectivity"]["status"], "blocked")
         self.assertEqual(output["extracted_setup"]["status"], "passed")
 
     def test_routed_failure_is_sticky(self):
@@ -317,7 +315,6 @@ class VerificationChecksTests(unittest.TestCase):
         self.assertEqual(output["routed_connectivity"]["status"], "blocked")
         output, _ = self.check(**{"gds_sha256": "0" * 64})
         self.assertEqual(output["routed_connectivity"]["status"], "blocked")
-        self.assertIn("not bound", output["routed_connectivity"]["reason"])
 
     def test_hash_mismatch_blocks_everything(self):
         output, _ = self.check(**{"odb_sha256": "0" * 64})
@@ -337,7 +334,7 @@ class VerificationChecksTests(unittest.TestCase):
         output, _ = self.check(setup=setup)
         self.assertEqual(output["extracted_setup"]["status"], "blocked")
         self.assertEqual(output["extracted_hold"]["status"], "blocked")
-        self.assertEqual(output["routed_connectivity"]["status"], "passed")
+        self.assertEqual(output["routed_connectivity"]["status"], "blocked")
 
     def test_unannotated_drivers_block_timing(self):
         def setup(builder):
@@ -350,23 +347,37 @@ class VerificationChecksTests(unittest.TestCase):
         def setup(builder):
             builder.write_parasitics(386, 0, coverage={})
         output, _ = self.check(setup=setup)
-        self.assertEqual(output["extracted_setup"]["status"], "passed")
-        self.assertEqual(output["extracted_hold"]["status"], "passed")
-        self.assertIn("all timed fanout annotated", output["extracted_setup"]["scope"])
+        self.assertEqual(output["extracted_setup"]["status"], "blocked")
+        self.assertEqual(output["extracted_hold"]["status"], "blocked")
 
     def test_unclassified_or_unknown_fanout_still_blocks(self):
         def setup(builder):
             builder.write_parasitics(386, 0, coverage={"timed_fanout": 1})
         output, _ = self.check(setup=setup)
         self.assertEqual(output["extracted_setup"]["status"], "blocked")
-        self.assertIn("timed-fanout coverage is unproven", output["extracted_setup"]["reason"])
+        self.assertIn("coverage is unproven", output["extracted_setup"]["reason"])
 
     def test_partial_annotation_is_disclosed_scope(self):
         def setup(builder):
             builder.write_parasitics(0, 3)
         output, _ = self.check(setup=setup)
-        self.assertEqual(output["extracted_setup"]["status"], "passed")
-        self.assertIn("3 partially", output["extracted_setup"]["scope"])
+        self.assertEqual(output["extracted_setup"]["status"], "blocked")
+        self.assertIn("3 partially", output["extracted_setup"]["reason"])
+
+    def test_partial_alongside_unannotated_and_missing_partial_block(self):
+        def both(builder):
+            builder.write_parasitics(386, 3, coverage={})
+        output, _ = self.check(setup=both)
+        self.assertEqual(output["extracted_setup"]["status"], "blocked")
+        def missing(builder):
+            (builder.reports / "verify-parasitics.rpt").write_text(
+                "Found 0 unannotated drivers.\n")
+        output, _ = self.check(setup=missing)
+        self.assertEqual(output["extracted_hold"]["status"], "blocked")
+
+    def test_odb_diagnostic_error_never_upgraded_by_positive_log(self):
+        output, _ = self.check(**{"routed_connectivity.reason": "API error"})
+        self.assertEqual(output["routed_connectivity"]["status"], "blocked")
 
     def test_timing_failure_survives_missing_parasitics(self):
         def setup(builder):
@@ -383,10 +394,10 @@ class PackageRunTests(unittest.TestCase):
             builder = RunBuilder(tmp)
             result = builder.package()
             self.assertEqual(result["status"], "partial")
-            self.assertEqual(result["checks"]["routed_connectivity"]["status"], "passed")
+            self.assertEqual(result["checks"]["routed_connectivity"]["status"], "blocked")
             self.assertEqual(result["checks"]["extracted_setup"]["status"], "passed")
-            self.assertEqual(result["checks"]["lvs"]["status"], "passed")
-            self.assertEqual(result["checks"]["drc"]["status"], "passed")
+            self.assertEqual(result["checks"]["lvs"]["status"], "blocked")
+            self.assertEqual(result["checks"]["drc"]["status"], "blocked")
             self.assertEqual(result["checks"]["golden"]["status"], "not-run")
             for corner in ("tt", "ss", "ff"):
                 self.assertEqual(result["checks"][f"pvt_setup_{corner}"]["status"],
@@ -402,7 +413,7 @@ class PackageRunTests(unittest.TestCase):
             # intentionally not-run until integrated by the campaign owner.
             issues = check_acceptance.assess(acceptance, builder.run)
             self.assertTrue(any(issue.startswith("golden") for issue in issues))
-            self.assertFalse(any(issue.startswith("routed_connectivity") for issue in issues))
+            self.assertTrue(any(issue.startswith("routed_connectivity") for issue in issues))
 
     def test_pvt_corners_pass_and_mismatch_blocks(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -412,13 +423,21 @@ class PackageRunTests(unittest.TestCase):
             result = builder.package()
             for corner in ("tt", "ss", "ff"):
                 self.assertEqual(result["checks"][f"pvt_setup_{corner}"]["status"],
-                                 "passed")
-                self.assertEqual(result["checks"][f"pvt_hold_{corner}"]["status"], "passed")
+                                 "blocked")
+                self.assertEqual(result["checks"][f"pvt_hold_{corner}"]["status"], "blocked")
         with tempfile.TemporaryDirectory() as tmp:
             builder = RunBuilder(tmp)
             builder.write_pvt("ss", corner="tt")
             result = builder.package()
             self.assertEqual(result["checks"]["pvt_setup_ss"]["status"], "blocked")
+
+    def test_expected_hash_without_loaded_library_proof_blocks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            builder = RunBuilder(tmp)
+            builder.write_pvt("ss", lib_0_sha256=pr.PVT_HASHES["ss"])
+            result = builder.package()
+            self.assertEqual(result["checks"]["pvt_setup_ss"]["status"], "blocked")
+            self.assertIn("loaded liberty", result["checks"]["pvt_setup_ss"]["reason"])
 
     def test_conflicting_aggregate_area_uses_unique_stdcell_metric(self):
         with tempfile.TemporaryDirectory() as tmp:
