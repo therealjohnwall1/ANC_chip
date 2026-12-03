@@ -1,0 +1,58 @@
+OPENROAD: /OpenROAD-flow-scripts/tools/OpenROAD
+bridge=/work/chip/rtl/serial_bridge.sv sha256=b5262438b9882f9935c5e16cd1d876797d00c5f49597aef265b4bf7176202a26
+build=/work/runs/spi-timing/work
+Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261203-bbb60a4
+verilator --binary --timing --timescale 1ns/1ps --top-module serial_timing_tb --Mdir /work/runs/spi-timing/work/timing/obj -j 2 -Wno-fatal --no-sched-zero-delay -I/work/chip/dv -o sim /work/chip/rtl/pkg/globals.sv /work/chip/dv/pkg/dv_globals.sv /work/chip/rtl/serial_bridge.sv /work/chip/dv/serial_timing/serial_timing_tb.sv
+PASS serial timing: 28880 frames, wr=9600 rd=19280, min setup=40.001ns hold=80.001ns
+- /work/chip/dv/serial_timing/serial_timing_tb.sv:180: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 206ms; walltime 2.998 s; speed 68.590 ms/s
+- Verilator: cpu 2.976 s on 1 threads; allocated 4 MB
+
+verilator --binary --timing --timescale 1ns/1ps --top-module serial_wrapper_timing_tb --Mdir /work/runs/spi-timing/work/wrapper/obj -j 2 -Wno-fatal --no-sched-zero-delay -I/work/chip/dv -o sim /work/chip/rtl/pkg/globals.sv /work/chip/dv/pkg/dv_globals.sv /work/chip/rtl/regfile.sv /work/chip/rtl/sample_in.sv /work/chip/rtl/anti_noise.sv /work/chip/rtl/error_block.sv /work/chip/rtl/s_hat_fir.sv /work/chip/rtl/anchor_top.sv /work/chip/rtl/mmio_regs.sv /work/chip/rtl/serial_bridge.sv /work/chip/rtl/tt_um_anchor.sv /work/chip/dv/serial_timing/serial_wrapper_timing_tb.sv
+PASS wrapper SPI timing: 17280 frames, min setup=40.001ns hold=80.000ns
+- /work/chip/dv/serial_timing/serial_wrapper_timing_tb.sv:133: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 123ms; walltime 2.211 s; speed 55.706 ms/s
+- Verilator: cpu 2.202 s on 1 threads; allocated 4 MB
+
+verilator --binary --timing --timescale 1ns/1ps --top-module serial_bridge_tb --Mdir /work/runs/spi-timing/work/legacy-serial/obj -j 2 -Wno-fatal --no-sched-zero-delay -I/work/chip/dv -o sim /work/chip/rtl/pkg/globals.sv /work/chip/dv/pkg/dv_globals.sv /work/chip/rtl/serial_bridge.sv /work/chip/dv/serial_bridge_tb.sv
+  write ok: addr=17 data=abcd
+  read  ok: addr=05 -> 0a00
+  read  ok: addr=3F -> 7e00
+  write ok: addr=2 data=000f
+  write ok: addr=3 data=8001
+  read  ok: addr=10 -> 2000
+T=69710000: serial_bridge_tb PASS
+- /work/chip/dv/serial_bridge_tb.sv:133: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 70us; walltime 0.002 s; speed 31.316 ms/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 4 MB
+
+verilator --binary --timing --timescale 1ns/1ps --top-module tt_um_anchor_tb --Mdir /work/runs/spi-timing/work/legacy-wrapper/obj -j 2 -Wno-fatal --no-sched-zero-delay -I/work/chip/dv -o sim /work/chip/rtl/pkg/globals.sv /work/chip/dv/pkg/dv_globals.sv /work/chip/rtl/regfile.sv /work/chip/rtl/sample_in.sv /work/chip/rtl/anti_noise.sv /work/chip/rtl/error_block.sv /work/chip/rtl/s_hat_fir.sv /work/chip/rtl/anchor_top.sv /work/chip/rtl/mmio_regs.sv /work/chip/rtl/serial_bridge.sv /work/chip/rtl/tt_um_anchor.sv /work/chip/dv/tt_um_anchor_tb.sv
+-Info: /work/chip/dv/tt_um_anchor_tb.sv:84: $dumpvar ignored, as Verilated without --trace
+-Info: /work/chip/dv/tt_um_anchor_tb.sv:85: $dumpvar ignored, as Verilated without --trace
+loaded s_hat[0..31] via SPI
+primed 32 samples
+  sample 512/8192
+  sample 1024/8192
+  sample 1536/8192
+  sample 2048/8192
+  sample 2560/8192
+  sample 3072/8192
+  sample 3584/8192
+  sample 4096/8192
+  sample 4608/8192
+  sample 5120/8192
+  sample 5632/8192
+  sample 6144/8192
+  sample 6656/8192
+  sample 7168/8192
+  sample 7680/8192
+  sample 8192/8192
+T=952882110000: tt_um_anchor_tb done -- 8192 samples, y bit-exact vs golden, final w[] match.
+- /work/chip/dv/tt_um_anchor_tb.sv:226: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 953ms; walltime 34.212 s; speed 27.852 ms/s
+- Verilator: cpu 33.921 s on 1 threads; allocated 4 MB
+
