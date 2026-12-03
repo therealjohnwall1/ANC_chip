@@ -4,3 +4,8 @@
 **/.build/
 **/obj_dir/
 **/__pycache__/
+
+# Superseded exploratory output; authoritative results are committed separately.
+baseline-16k/preliminary-acceptance/
+spi-throughput/container-full/
+spi-throughput/container-full.log
