@@ -69,10 +69,9 @@ module spi_host_tb;
       pmod_sdi = fr[i];
       #(TSPI);
       pmod_sclk = 1'b1;  // rising edge: master samples MISO
-      #(TSPI / 2);
       if (i <= 15) dout = {dout[14:0], pmod_sdo};
-      #(TSPI / 2);
-      pmod_sclk = 1'b0;  // falling edge: slave updates MISO
+      #(TSPI);
+      pmod_sclk = 1'b0;
       #(TSPI);
     end
     pmod_cs_n = 1'b1;  // commit writes

@@ -46,8 +46,8 @@ module serial_bridge_tb;
     sdi = tx;
     repeat (SCLK_HALF) @(posedge clk);  // setup while sclk low
     sclk = 1'b1;
+    rx   = sdo;  // mode 0: sample at the external rising edge, not late in high
     repeat (SCLK_HALF) @(posedge clk);  // hold high
-    rx   = sdo;  // master samples on rising edge
     sclk = 1'b0;
     repeat (SCLK_HALF) @(posedge clk);  // hold low
   endtask
