@@ -1,0 +1,18 @@
+OpenROAD 26Q3-1867-g84e3ff1eb2 
+Features included (+) or not (-): +GPU +GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 2 thread(s).
+read_liberty /OpenROAD-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_db /work/runs/rate-25k/initial/work/results/sky130hd/tt_um_anchor/base/2_3_floorplan_tapcell.odb
+read_sdc /work/runs/rate-25k/initial/work/results/sky130hd/tt_um_anchor/base/2_1_floorplan.sdc
+source /OpenROAD-flow-scripts/flow/platforms/sky130hd/setRC.tcl
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_1).
+[WARNING PDN-1051] No instances found for grid (CORE_macro_grid_2).
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0500] Runtime: 1.83s
+Design area 306366 um^2 42% utilization.
+write_db /work/runs/rate-25k/initial/work/results/sky130hd/tt_um_anchor/base/2_4_floorplan_pdn.odb
+Elapsed time: 0:06.24[h:]min:sec. CPU time: user 2.80 sys 0.15 (47%). Peak memory: 205148KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+2_4_floorplan_pdn         .odb            6            200 6aa37afd2617cde0aa9c

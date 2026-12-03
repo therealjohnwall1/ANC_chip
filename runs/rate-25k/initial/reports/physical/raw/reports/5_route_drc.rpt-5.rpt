@@ -1,0 +1,9 @@
+violation type: Short
+	srcs: net:net1477 net:u_anchor.u_s_hat_fir.u_shat_mem.mem\[11\]\[12\]
+	bbox = (367.3700, 461.1400) - (367.4550, 461.2800) on Layer met1
+violation type: Short
+	srcs: net:net1477 net:u_anchor.u_s_hat_fir.u_shat_mem.mem\[11\]\[12\]
+	bbox = (367.3700, 461.1400) - (367.5100, 461.2800) on Layer met1
+violation type: Metal Spacing
+	srcs: net:net1436
+	bbox = (369.2250, 460.6000) - (369.4500, 460.6500) on Layer met1

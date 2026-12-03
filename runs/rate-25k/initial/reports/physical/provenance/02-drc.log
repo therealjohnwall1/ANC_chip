@@ -1,0 +1,1720 @@
+OPENROAD: /OpenROAD-flow-scripts/tools/OpenROAD
+make: Entering directory '/OpenROAD-flow-scripts/flow'
+/opt/anchor-venv/bin/python3 /OpenROAD-flow-scripts/flow/scripts/run_command.py --log /work/runs/rate-25k/initial/work/logs/sky130hd/tt_um_anchor/base/6_drc.log --tee -- \
+        /OpenROAD-flow-scripts/flow/scripts/klayout.sh -zz -rd in_gds="/work/runs/rate-25k/initial/work/results/sky130hd/tt_um_anchor/base/6_final.gds" \
+        -rd report_file=/work/runs/rate-25k/initial/work/reports/sky130hd/tt_um_anchor/base/6_drc.lyrdb \
+        -r /OpenROAD-flow-scripts/flow/platforms/sky130hd/drc/sky130hd.lydrc
+KLayout 0.30.12
+"input" in: sky130hd.lydrc:71
+    Polygons (raw): 94381 (flat)  425 (hierarchical)
+    Elapsed: 0.080s  Memory: 515.00M
+"polygons" in: sky130hd.lydrc:72
+    Polygons (raw): 19214 (flat)  2 (hierarchical)
+    Elapsed: 0.060s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:73
+    Polygons (raw): 94934 (flat)  154 (hierarchical)
+    Elapsed: 0.050s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:74
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:75
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:76
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:77
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:78
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:79
+    Polygons (raw): 94950 (flat)  155 (hierarchical)
+    Elapsed: 0.040s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:80
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:81
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:82
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:83
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:84
+    Polygons (raw): 248836 (flat)  1039 (hierarchical)
+    Elapsed: 0.050s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:85
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:86
+    Polygons (raw): 104541 (flat)  155 (hierarchical)
+    Elapsed: 0.050s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:87
+    Polygons (raw): 114851 (flat)  158 (hierarchical)
+    Elapsed: 0.040s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:88
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:89
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:90
+    Polygons (raw): 52469 (flat)  173 (hierarchical)
+    Elapsed: 0.060s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:91
+    Polygons (raw): 779766 (flat)  4627 (hierarchical)
+    Elapsed: 0.050s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:93
+    Polygons (raw): 790443 (flat)  3239 (hierarchical)
+    Elapsed: 0.040s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:94
+    Polygons (raw): 1323975 (flat)  2722 (hierarchical)
+    Elapsed: 0.050s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:96
+    Polygons (raw): 716399 (flat)  109888 (hierarchical)
+    Elapsed: 0.120s  Memory: 522.00M
+"polygons" in: sky130hd.lydrc:97
+    Polygons (raw): 141234 (flat)  7 (hierarchical)
+    Elapsed: 0.060s  Memory: 526.00M
+"polygons" in: sky130hd.lydrc:99
+    Polygons (raw): 198244 (flat)  78308 (hierarchical)
+    Elapsed: 0.110s  Memory: 526.00M
+"polygons" in: sky130hd.lydrc:100
+    Polygons (raw): 46845 (flat)  5 (hierarchical)
+    Elapsed: 0.040s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:102
+    Polygons (raw): 45103 (flat)  16140 (hierarchical)
+    Elapsed: 0.060s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:103
+    Polygons (raw): 40526 (flat)  5 (hierarchical)
+    Elapsed: 0.050s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:105
+    Polygons (raw): 14288 (flat)  1030 (hierarchical)
+    Elapsed: 0.060s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:106
+    Polygons (raw): 1938 (flat)  2 (hierarchical)
+    Elapsed: 0.040s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:108
+    Polygons (raw): 2070 (flat)  134 (hierarchical)
+    Elapsed: 0.050s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:110
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:111
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:112
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:113
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:114
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:115
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:116
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:117
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:118
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:119
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:120
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:121
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:122
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:123
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:124
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:125
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:126
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:127
+    Polygons (raw): 94934 (flat)  154 (hierarchical)
+    Elapsed: 0.050s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:128
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:129
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:130
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:131
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:132
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:133
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:134
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:135
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:136
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:137
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:138
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:139
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:140
+    Polygons (raw): 25 (flat)  1 (hierarchical)
+    Elapsed: 0.050s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:141
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:142
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:143
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:144
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:145
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:146
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:147
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:148
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:149
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:150
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:151
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:152
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:153
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:154
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:155
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:156
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:157
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:158
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:159
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:160
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:161
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+"polygons" in: sky130hd.lydrc:162
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 528.00M
+DRC section
+BEOL section
+"polygons" in: sky130hd.lydrc:427
+    Polygons (raw): 790443 (flat)  3239 (hierarchical)
+    Elapsed: 0.040s  Memory: 528.00M
+"width" in: sky130hd.lydrc:428
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 3.300s  Memory: 659.00M
+"output" in: sky130hd.lydrc:428
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 659.00M
+"-" in: sky130hd.lydrc:430
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 659.00M
+"width" in: sky130hd.lydrc:431
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 659.00M
+"output" in: sky130hd.lydrc:431
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 659.00M
+"space" in: sky130hd.lydrc:435
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 188.690s  Memory: 798.00M
+"output" in: sky130hd.lydrc:435
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 792.00M
+"space" in: sky130hd.lydrc:436
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 792.00M
+"output" in: sky130hd.lydrc:436
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 792.00M
+"enclosing" in: sky130hd.lydrc:437
+    Edge pairs: 1050215 (flat)  20411 (hierarchical)
+    Elapsed: 37.280s  Memory: 899.00M
+"polygons" in: sky130hd.lydrc:437
+    Polygons (raw): 532192 (flat)  12274 (hierarchical)
+    Elapsed: 0.040s  Memory: 880.00M
+"interacting" in: sky130hd.lydrc:437
+    Polygons (raw): 371080 (flat)  2383 (hierarchical)
+    Elapsed: 0.600s  Memory: 880.00M
+"enclosing" in: sky130hd.lydrc:438
+    Edge pairs: 1020087 (flat)  17777 (hierarchical)
+    Elapsed: 37.360s  Memory: 885.00M
+"second_edges" in: sky130hd.lydrc:438
+    Edges: 1020087 (flat)  17777 (hierarchical)
+    Elapsed: 0.030s  Memory: 881.00M
+"edges" in: sky130hd.lydrc:439
+    Edges: 3098328 (flat)  18236 (hierarchical)
+    Elapsed: 0.000s  Memory: 881.00M
+"-" in: sky130hd.lydrc:439
+    Edges: 2133162 (flat)  14068 (hierarchical)
+    Elapsed: 0.560s  Memory: 881.00M
+"width" in: sky130hd.lydrc:439
+    Edge pairs: 878439 (flat)  6274 (hierarchical)
+    Elapsed: 0.740s  Memory: 889.00M
+"polygons" in: sky130hd.lydrc:439
+    Polygons (raw): 878439 (flat)  6274 (hierarchical)
+    Elapsed: 0.040s  Memory: 889.00M
+"not_interacting" in: sky130hd.lydrc:440
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.420s  Memory: 896.00M
+"output" in: sky130hd.lydrc:440
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.130s  Memory: 896.00M
+"with_area" in: sky130hd.lydrc:441
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 4.610s  Memory: 906.00M
+"output" in: sky130hd.lydrc:441
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.090s  Memory: 906.00M
+"edges" in: sky130hd.lydrc:444
+    Edges: 5282084 (flat)  10760 (hierarchical)
+    Elapsed: 14.480s  Memory: 991.00M
+"without_length" in: sky130hd.lydrc:444
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 34.320s  Memory: 2655.00M
+"output" in: sky130hd.lydrc:444
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.120s  Memory: 2655.00M
+"space" in: sky130hd.lydrc:445
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 17.750s  Memory: 2732.00M
+"output" in: sky130hd.lydrc:445
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.100s  Memory: 2710.00M
+"-" in: sky130hd.lydrc:447
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 12.970s  Memory: 2777.00M
+"output" in: sky130hd.lydrc:447
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2777.00M
+"width" in: sky130hd.lydrc:454
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 5.250s  Memory: 2777.00M
+"output" in: sky130hd.lydrc:454
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2777.00M
+"sized" in: sky130hd.lydrc:456
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 1.660s  Memory: 2777.00M
+"sized" in: sky130hd.lydrc:456
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2777.00M
+"-" in: sky130hd.lydrc:457
+    Polygons (raw): 716399 (flat)  109888 (hierarchical)
+    Elapsed: 0.060s  Memory: 2777.00M
+"space" in: sky130hd.lydrc:459
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 34.020s  Memory: 2904.00M
+"output" in: sky130hd.lydrc:459
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2816.00M
+"separation" in: sky130hd.lydrc:461
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2816.00M
+"space" in: sky130hd.lydrc:461
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2816.00M
+"+" in: sky130hd.lydrc:461
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2816.00M
+"output" in: sky130hd.lydrc:461
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2816.00M
+"input" in: sky130hd.lydrc:464
+    Polygons (raw): 716399 (flat)  109888 (hierarchical)
+    Elapsed: 0.200s  Memory: 2816.00M
+"enclosing" in: sky130hd.lydrc:465
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 55.030s  Memory: 3030.00M
+"output" in: sky130hd.lydrc:465
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 2880.00M
+"input" in: sky130hd.lydrc:467
+    Polygons (raw): 716399 (flat)  109888 (hierarchical)
+    Elapsed: 0.210s  Memory: 2880.00M
+"enclosing" in: sky130hd.lydrc:468
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 53.320s  Memory: 3099.00M
+"output" in: sky130hd.lydrc:468
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 2880.00M
+"with_area" in: sky130hd.lydrc:469
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.150s  Memory: 2880.00M
+"output" in: sky130hd.lydrc:469
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2880.00M
+"holes" in: sky130hd.lydrc:470
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2880.00M
+"with_area" in: sky130hd.lydrc:470
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2880.00M
+"output" in: sky130hd.lydrc:470
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2880.00M
+"enclosing" in: sky130hd.lydrc:472
+    Edge pairs: 181629 (flat)  110367 (hierarchical)
+    Elapsed: 31.620s  Memory: 2955.00M
+"polygons" in: sky130hd.lydrc:472
+    Polygons (raw): 174015 (flat)  108228 (hierarchical)
+    Elapsed: 0.140s  Memory: 2955.00M
+"interacting" in: sky130hd.lydrc:472
+    Polygons (raw): 1015 (flat)  1015 (hierarchical)
+    Elapsed: 12.340s  Memory: 2974.00M
+"enclosing" in: sky130hd.lydrc:473
+    Edge pairs: 332715 (flat)  211041 (hierarchical)
+    Elapsed: 59.600s  Memory: 3103.00M
+"second_edges" in: sky130hd.lydrc:473
+    Edges: 332715 (flat)  211041 (hierarchical)
+    Elapsed: 0.050s  Memory: 2917.00M
+"edges" in: sky130hd.lydrc:474
+    Edges: 2963300 (flat)  2333944 (hierarchical)
+    Elapsed: 0.290s  Memory: 2917.00M
+"-" in: sky130hd.lydrc:474
+    Edges: 2662613 (flat)  2347935 (hierarchical)
+    Elapsed: 5.690s  Memory: 2905.00M
+"width" in: sky130hd.lydrc:474
+    Edge pairs: 1325649 (flat)  1168310 (hierarchical)
+    Elapsed: 19.630s  Memory: 3325.00M
+"polygons" in: sky130hd.lydrc:474
+    Polygons (raw): 1325649 (flat)  1168310 (hierarchical)
+    Elapsed: 0.880s  Memory: 3325.00M
+"not_interacting" in: sky130hd.lydrc:475
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.840s  Memory: 3357.00M
+"output" in: sky130hd.lydrc:475
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.100s  Memory: 3357.00M
+"-" in: sky130hd.lydrc:486
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 2.970s  Memory: 3357.00M
+"output" in: sky130hd.lydrc:486
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 3357.00M
+"-" in: sky130hd.lydrc:488
+    Polygons (raw): 141234 (flat)  7 (hierarchical)
+    Elapsed: 0.040s  Memory: 3357.00M
+"edges" in: sky130hd.lydrc:488
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.720s  Memory: 3357.00M
+"without_length" in: sky130hd.lydrc:488
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.300s  Memory: 3357.00M
+"output" in: sky130hd.lydrc:488
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 3357.00M
+"&" in: sky130hd.lydrc:489
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 3357.00M
+"&" in: sky130hd.lydrc:489
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.200s  Memory: 3357.00M
+"edges" in: sky130hd.lydrc:489
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 3357.00M
+"without_length" in: sky130hd.lydrc:489
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.130s  Memory: 3357.00M
+"&" in: sky130hd.lydrc:489
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 3357.00M
+"edges" in: sky130hd.lydrc:489
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 3357.00M
+"without_length" in: sky130hd.lydrc:489
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.110s  Memory: 3357.00M
+"or" in: sky130hd.lydrc:489
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 3357.00M
+"&" in: sky130hd.lydrc:489
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 3357.00M
+"edges" in: sky130hd.lydrc:489
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 3357.00M
+"without_length" in: sky130hd.lydrc:489
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.110s  Memory: 3357.00M
+"or" in: sky130hd.lydrc:489
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 3357.00M
+"not_interacting" in: sky130hd.lydrc:489
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 3357.00M
+"output" in: sky130hd.lydrc:489
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 3357.00M
+"isolated" in: sky130hd.lydrc:490
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.960s  Memory: 3357.00M
+"output" in: sky130hd.lydrc:490
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.110s  Memory: 3357.00M
+"edges" in: sky130hd.lydrc:491
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.000s  Memory: 3357.00M
+"without_length" in: sky130hd.lydrc:491
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 3357.00M
+"not_interacting" in: sky130hd.lydrc:491
+    Polygons (raw): 141234 (flat)  7 (hierarchical)
+    Elapsed: 0.050s  Memory: 3357.00M
+"enclosing" in: sky130hd.lydrc:491
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 27.820s  Memory: 3039.00M
+"output" in: sky130hd.lydrc:491
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.120s  Memory: 3039.00M
+"edges" in: sky130hd.lydrc:492
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.000s  Memory: 3039.00M
+"without_length" in: sky130hd.lydrc:492
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.060s  Memory: 3039.00M
+"not_interacting" in: sky130hd.lydrc:492
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 1.040s  Memory: 3039.00M
+"enclosing" in: sky130hd.lydrc:492
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.210s  Memory: 3039.00M
+"output" in: sky130hd.lydrc:492
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.110s  Memory: 3039.00M
+"edges" in: sky130hd.lydrc:493
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.000s  Memory: 3039.00M
+"without_length" in: sky130hd.lydrc:493
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 3039.00M
+"not_interacting" in: sky130hd.lydrc:493
+    Polygons (raw): 141234 (flat)  7 (hierarchical)
+    Elapsed: 0.030s  Memory: 3039.00M
+"enclosing" in: sky130hd.lydrc:493
+    Edge pairs: 189950 (flat)  189950 (hierarchical)
+    Elapsed: 28.640s  Memory: 3158.00M
+"second_edges" in: sky130hd.lydrc:493
+    Edges: 189950 (flat)  189950 (hierarchical)
+    Elapsed: 0.030s  Memory: 3158.00M
+"edges" in: sky130hd.lydrc:494
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.000s  Memory: 3158.00M
+"without_length" in: sky130hd.lydrc:494
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 3158.00M
+"not_interacting" in: sky130hd.lydrc:494
+    Polygons (raw): 141234 (flat)  7 (hierarchical)
+    Elapsed: 0.030s  Memory: 3158.00M
+"edges" in: sky130hd.lydrc:494
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.000s  Memory: 3158.00M
+"-" in: sky130hd.lydrc:494
+    Edges: 384710 (flat)  4926 (hierarchical)
+    Elapsed: 1.390s  Memory: 3158.00M
+"width" in: sky130hd.lydrc:494
+    Edge pairs: 190264 (flat)  372 (hierarchical)
+    Elapsed: 1.330s  Memory: 3158.00M
+"polygons" in: sky130hd.lydrc:494
+    Polygons (raw): 190264 (flat)  372 (hierarchical)
+    Elapsed: 0.020s  Memory: 3158.00M
+"edges" in: sky130hd.lydrc:495
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.000s  Memory: 3158.00M
+"without_length" in: sky130hd.lydrc:495
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 3158.00M
+"not_interacting" in: sky130hd.lydrc:495
+    Polygons (raw): 141234 (flat)  7 (hierarchical)
+    Elapsed: 0.030s  Memory: 3158.00M
+"not_interacting" in: sky130hd.lydrc:495
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.480s  Memory: 3158.00M
+"output" in: sky130hd.lydrc:495
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.120s  Memory: 3158.00M
+"edges" in: sky130hd.lydrc:496
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.000s  Memory: 3158.00M
+"without_length" in: sky130hd.lydrc:496
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.030s  Memory: 3158.00M
+"not_interacting" in: sky130hd.lydrc:496
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.660s  Memory: 3158.00M
+"enclosing" in: sky130hd.lydrc:496
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.130s  Memory: 3158.00M
+"second_edges" in: sky130hd.lydrc:496
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3158.00M
+"edges" in: sky130hd.lydrc:497
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.000s  Memory: 3158.00M
+"without_length" in: sky130hd.lydrc:497
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.030s  Memory: 3158.00M
+"not_interacting" in: sky130hd.lydrc:497
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.410s  Memory: 3158.00M
+"edges" in: sky130hd.lydrc:497
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.130s  Memory: 3158.00M
+"-" in: sky130hd.lydrc:497
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 3158.00M
+"width" in: sky130hd.lydrc:497
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.140s  Memory: 3158.00M
+"polygons" in: sky130hd.lydrc:497
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 3158.00M
+"edges" in: sky130hd.lydrc:498
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.000s  Memory: 3158.00M
+"without_length" in: sky130hd.lydrc:498
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.060s  Memory: 3158.00M
+"not_interacting" in: sky130hd.lydrc:498
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.590s  Memory: 3158.00M
+"not_interacting" in: sky130hd.lydrc:498
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.100s  Memory: 3158.00M
+"output" in: sky130hd.lydrc:498
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 3158.00M
+"width" in: sky130hd.lydrc:511
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 2.010s  Memory: 3158.00M
+"output" in: sky130hd.lydrc:511
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 3158.00M
+"sized" in: sky130hd.lydrc:513
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.710s  Memory: 3158.00M
+"sized" in: sky130hd.lydrc:513
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 3158.00M
+"-" in: sky130hd.lydrc:514
+    Polygons (raw): 198244 (flat)  78308 (hierarchical)
+    Elapsed: 0.030s  Memory: 3158.00M
+"space" in: sky130hd.lydrc:516
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 4.190s  Memory: 3001.00M
+"output" in: sky130hd.lydrc:516
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 3001.00M
+"separation" in: sky130hd.lydrc:518
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 3001.00M
+"space" in: sky130hd.lydrc:518
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 3001.00M
+"+" in: sky130hd.lydrc:518
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 3001.00M
+"output" in: sky130hd.lydrc:518
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 3001.00M
+"with_area" in: sky130hd.lydrc:521
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 3001.00M
+"output" in: sky130hd.lydrc:521
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 3001.00M
+"holes" in: sky130hd.lydrc:522
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 3001.00M
+"with_area" in: sky130hd.lydrc:522
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 3001.00M
+"output" in: sky130hd.lydrc:522
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 3001.00M
+"-" in: sky130hd.lydrc:523
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 1.210s  Memory: 3016.00M
+"output" in: sky130hd.lydrc:523
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2973.00M
+"enclosing" in: sky130hd.lydrc:525
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 5.150s  Memory: 3028.00M
+"output" in: sky130hd.lydrc:525
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 3028.00M
+"enclosing" in: sky130hd.lydrc:526
+    Edge pairs: 232041 (flat)  212575 (hierarchical)
+    Elapsed: 5.230s  Memory: 3028.00M
+"second_edges" in: sky130hd.lydrc:526
+    Edges: 232041 (flat)  212575 (hierarchical)
+    Elapsed: 0.030s  Memory: 3028.00M
+"edges" in: sky130hd.lydrc:527
+    Edges: 564936 (flat)  28 (hierarchical)
+    Elapsed: 0.000s  Memory: 3028.00M
+"-" in: sky130hd.lydrc:527
+    Edges: 364038 (flat)  3720 (hierarchical)
+    Elapsed: 1.440s  Memory: 3028.00M
+"width" in: sky130hd.lydrc:527
+    Edge pairs: 170472 (flat)  46 (hierarchical)
+    Elapsed: 1.190s  Memory: 3028.00M
+"polygons" in: sky130hd.lydrc:527
+    Polygons (raw): 170472 (flat)  46 (hierarchical)
+    Elapsed: 0.030s  Memory: 3028.00M
+"not_interacting" in: sky130hd.lydrc:528
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.850s  Memory: 3028.00M
+"output" in: sky130hd.lydrc:528
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.150s  Memory: 3028.00M
+"-" in: sky130hd.lydrc:539
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.610s  Memory: 3034.00M
+"output" in: sky130hd.lydrc:539
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 3034.00M
+"-" in: sky130hd.lydrc:541
+    Polygons (raw): 46845 (flat)  5 (hierarchical)
+    Elapsed: 0.030s  Memory: 3034.00M
+"edges" in: sky130hd.lydrc:541
+    Edges: 187380 (flat)  20 (hierarchical)
+    Elapsed: 0.220s  Memory: 2820.00M
+"without_length" in: sky130hd.lydrc:541
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.270s  Memory: 2820.00M
+"output" in: sky130hd.lydrc:541
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2820.00M
+"&" in: sky130hd.lydrc:542
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2820.00M
+"&" in: sky130hd.lydrc:542
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2820.00M
+"edges" in: sky130hd.lydrc:542
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.130s  Memory: 2820.00M
+"without_length" in: sky130hd.lydrc:542
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.100s  Memory: 2820.00M
+"&" in: sky130hd.lydrc:542
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2820.00M
+"edges" in: sky130hd.lydrc:542
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2820.00M
+"without_length" in: sky130hd.lydrc:542
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 2820.00M
+"or" in: sky130hd.lydrc:542
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2820.00M
+"&" in: sky130hd.lydrc:542
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2820.00M
+"edges" in: sky130hd.lydrc:542
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2820.00M
+"without_length" in: sky130hd.lydrc:542
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 2820.00M
+"or" in: sky130hd.lydrc:542
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2820.00M
+"not_interacting" in: sky130hd.lydrc:542
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2820.00M
+"output" in: sky130hd.lydrc:542
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2820.00M
+"isolated" in: sky130hd.lydrc:543
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.240s  Memory: 2820.00M
+"output" in: sky130hd.lydrc:543
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2820.00M
+"enclosing" in: sky130hd.lydrc:544
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 3.130s  Memory: 2866.00M
+"output" in: sky130hd.lydrc:544
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2814.00M
+"edges" in: sky130hd.lydrc:545
+    Edges: 187380 (flat)  20 (hierarchical)
+    Elapsed: 0.000s  Memory: 2814.00M
+"without_length" in: sky130hd.lydrc:545
+    Edges: 187380 (flat)  20 (hierarchical)
+    Elapsed: 0.020s  Memory: 2814.00M
+"not_interacting" in: sky130hd.lydrc:545
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.100s  Memory: 2814.00M
+"enclosing" in: sky130hd.lydrc:545
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2814.00M
+"output" in: sky130hd.lydrc:545
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2814.00M
+"enclosing" in: sky130hd.lydrc:546
+    Edge pairs: 54863 (flat)  35397 (hierarchical)
+    Elapsed: 3.290s  Memory: 2761.00M
+"second_edges" in: sky130hd.lydrc:546
+    Edges: 54863 (flat)  35397 (hierarchical)
+    Elapsed: 0.020s  Memory: 2761.00M
+"edges" in: sky130hd.lydrc:547
+    Edges: 187380 (flat)  20 (hierarchical)
+    Elapsed: 0.000s  Memory: 2761.00M
+"-" in: sky130hd.lydrc:547
+    Edges: 152213 (flat)  135 (hierarchical)
+    Elapsed: 0.400s  Memory: 2761.00M
+"width" in: sky130hd.lydrc:547
+    Edge pairs: 66314 (flat)  8 (hierarchical)
+    Elapsed: 0.470s  Memory: 2761.00M
+"polygons" in: sky130hd.lydrc:547
+    Polygons (raw): 66314 (flat)  8 (hierarchical)
+    Elapsed: 0.020s  Memory: 2761.00M
+"not_interacting" in: sky130hd.lydrc:548
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.120s  Memory: 2761.00M
+"output" in: sky130hd.lydrc:548
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2761.00M
+"width" in: sky130hd.lydrc:559
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.500s  Memory: 2761.00M
+"output" in: sky130hd.lydrc:559
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.130s  Memory: 2761.00M
+"sized" in: sky130hd.lydrc:561
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.140s  Memory: 2761.00M
+"sized" in: sky130hd.lydrc:561
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2761.00M
+"-" in: sky130hd.lydrc:562
+    Polygons (raw): 45103 (flat)  16140 (hierarchical)
+    Elapsed: 0.040s  Memory: 2761.00M
+"space" in: sky130hd.lydrc:564
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.830s  Memory: 2763.00M
+"output" in: sky130hd.lydrc:564
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2763.00M
+"separation" in: sky130hd.lydrc:566
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2763.00M
+"space" in: sky130hd.lydrc:566
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2763.00M
+"+" in: sky130hd.lydrc:566
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2763.00M
+"output" in: sky130hd.lydrc:566
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2763.00M
+"with_area" in: sky130hd.lydrc:569
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2763.00M
+"output" in: sky130hd.lydrc:569
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2763.00M
+"-" in: sky130hd.lydrc:570
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.290s  Memory: 2769.00M
+"output" in: sky130hd.lydrc:570
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2769.00M
+"enclosing" in: sky130hd.lydrc:572
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 1.370s  Memory: 2769.00M
+"output" in: sky130hd.lydrc:572
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 2769.00M
+"enclosing" in: sky130hd.lydrc:573
+    Edge pairs: 178652 (flat)  100788 (hierarchical)
+    Elapsed: 1.830s  Memory: 2774.00M
+"second_edges" in: sky130hd.lydrc:573
+    Edges: 178652 (flat)  100788 (hierarchical)
+    Elapsed: 0.020s  Memory: 2774.00M
+"-" in: sky130hd.lydrc:588
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.310s  Memory: 2775.00M
+"output" in: sky130hd.lydrc:588
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.140s  Memory: 2775.00M
+"-" in: sky130hd.lydrc:590
+    Polygons (raw): 40526 (flat)  5 (hierarchical)
+    Elapsed: 0.050s  Memory: 2775.00M
+"edges" in: sky130hd.lydrc:590
+    Edges: 162104 (flat)  20 (hierarchical)
+    Elapsed: 0.210s  Memory: 2775.00M
+"without_length" in: sky130hd.lydrc:590
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.270s  Memory: 2775.00M
+"output" in: sky130hd.lydrc:590
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 2775.00M
+"&" in: sky130hd.lydrc:591
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2775.00M
+"&" in: sky130hd.lydrc:591
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2775.00M
+"edges" in: sky130hd.lydrc:591
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.160s  Memory: 2775.00M
+"without_length" in: sky130hd.lydrc:591
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.110s  Memory: 2775.00M
+"&" in: sky130hd.lydrc:591
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2775.00M
+"edges" in: sky130hd.lydrc:591
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2775.00M
+"without_length" in: sky130hd.lydrc:591
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.150s  Memory: 2775.00M
+"or" in: sky130hd.lydrc:591
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2775.00M
+"not_interacting" in: sky130hd.lydrc:591
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2775.00M
+"output" in: sky130hd.lydrc:591
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 2775.00M
+"isolated" in: sky130hd.lydrc:592
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.420s  Memory: 2776.00M
+"output" in: sky130hd.lydrc:592
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.090s  Memory: 2776.00M
+"enclosing" in: sky130hd.lydrc:593
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 1.520s  Memory: 2779.00M
+"output" in: sky130hd.lydrc:593
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.100s  Memory: 2779.00M
+"enclosing" in: sky130hd.lydrc:594
+    Edge pairs: 159629 (flat)  81765 (hierarchical)
+    Elapsed: 1.890s  Memory: 2783.00M
+"second_edges" in: sky130hd.lydrc:594
+    Edges: 159629 (flat)  81765 (hierarchical)
+    Elapsed: 0.030s  Memory: 2783.00M
+"edges" in: sky130hd.lydrc:595
+    Edges: 162104 (flat)  20 (hierarchical)
+    Elapsed: 0.000s  Memory: 2783.00M
+"-" in: sky130hd.lydrc:595
+    Edges: 81077 (flat)  35 (hierarchical)
+    Elapsed: 0.570s  Memory: 2783.00M
+"width" in: sky130hd.lydrc:595
+    Edge pairs: 40527 (flat)  6 (hierarchical)
+    Elapsed: 0.450s  Memory: 2783.00M
+"polygons" in: sky130hd.lydrc:595
+    Polygons (raw): 40527 (flat)  6 (hierarchical)
+    Elapsed: 0.020s  Memory: 2783.00M
+"not_interacting" in: sky130hd.lydrc:596
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.130s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:596
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2783.00M
+"width" in: sky130hd.lydrc:607
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.300s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:607
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.160s  Memory: 2783.00M
+"sized" in: sky130hd.lydrc:609
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2783.00M
+"sized" in: sky130hd.lydrc:609
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2783.00M
+"-" in: sky130hd.lydrc:610
+    Polygons (raw): 14288 (flat)  1030 (hierarchical)
+    Elapsed: 0.060s  Memory: 2783.00M
+"space" in: sky130hd.lydrc:612
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.520s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:612
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.100s  Memory: 2783.00M
+"separation" in: sky130hd.lydrc:614
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2783.00M
+"space" in: sky130hd.lydrc:614
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 2783.00M
+"+" in: sky130hd.lydrc:614
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:614
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2783.00M
+"with_area" in: sky130hd.lydrc:616
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:616
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.090s  Memory: 2783.00M
+"-" in: sky130hd.lydrc:617
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.260s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:617
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 2783.00M
+"enclosing" in: sky130hd.lydrc:619
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.870s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:619
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 2783.00M
+"edges" in: sky130hd.lydrc:635
+    Edges: 7752 (flat)  8 (hierarchical)
+    Elapsed: 0.120s  Memory: 2783.00M
+"without_length" in: sky130hd.lydrc:635
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.210s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:635
+    Edges: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.190s  Memory: 2783.00M
+"isolated" in: sky130hd.lydrc:636
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.230s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:636
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2783.00M
+"enclosing" in: sky130hd.lydrc:638
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.500s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:638
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 2783.00M
+"-" in: sky130hd.lydrc:639
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.220s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:639
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 2783.00M
+"width" in: sky130hd.lydrc:645
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.150s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:645
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2783.00M
+"space" in: sky130hd.lydrc:647
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.170s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:647
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2783.00M
+"-" in: sky130hd.lydrc:649
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.170s  Memory: 2783.00M
+"output" in: sky130hd.lydrc:649
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2783.00M
+"enclosing" in: sky130hd.lydrc:650
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.200s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:650
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2784.00M
+"width" in: sky130hd.lydrc:653
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:653
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"isolated" in: sky130hd.lydrc:654
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:654
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"enclosing" in: sky130hd.lydrc:655
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:655
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"enclosing" in: sky130hd.lydrc:656
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:656
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"enclosing" in: sky130hd.lydrc:657
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:657
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"enclosing" in: sky130hd.lydrc:658
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:658
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"enclosing" in: sky130hd.lydrc:659
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:659
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2784.00M
+"enclosing" in: sky130hd.lydrc:660
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:660
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"enclosing" in: sky130hd.lydrc:661
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:661
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"enclosing" in: sky130hd.lydrc:662
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:662
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"enclosing" in: sky130hd.lydrc:663
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:663
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"enclosing" in: sky130hd.lydrc:664
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:664
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"separation" in: sky130hd.lydrc:666
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:666
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"separation" in: sky130hd.lydrc:667
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:667
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"separation" in: sky130hd.lydrc:668
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:668
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"separation" in: sky130hd.lydrc:669
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:669
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"separation" in: sky130hd.lydrc:670
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:670
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"separation" in: sky130hd.lydrc:671
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:671
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"separation" in: sky130hd.lydrc:672
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:672
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"separation" in: sky130hd.lydrc:673
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:673
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"separation" in: sky130hd.lydrc:674
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:674
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"separation" in: sky130hd.lydrc:675
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:675
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"isolated" in: sky130hd.lydrc:679
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:679
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+OFFGRID-ANGLES section
+"ongrid" in: sky130hd.lydrc:823
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:823
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:824
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:824
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:825
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.970s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:825
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:826
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:826
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:827
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:827
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:828
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:828
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:829
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:829
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:830
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:830
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:831
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.980s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:831
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:832
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:832
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:833
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:833
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:834
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:834
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:835
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:835
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:836
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:836
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:837
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:837
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:838
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:838
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:839
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.180s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:839
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:840
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.160s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:840
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2784.00M
+"&" in: sky130hd.lydrc:841
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"-" in: sky130hd.lydrc:841
+    Polygons (raw): 94381 (flat)  425 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:841
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:841
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"&" in: sky130hd.lydrc:842
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.120s  Memory: 2784.00M
+"&" in: sky130hd.lydrc:842
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:842
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:842
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"&" in: sky130hd.lydrc:843
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"-" in: sky130hd.lydrc:843
+    Polygons (raw): 19214 (flat)  2 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:843
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:843
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"&" in: sky130hd.lydrc:844
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"&" in: sky130hd.lydrc:844
+    Polygons (raw): 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:844
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:844
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:845
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:845
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:846
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.090s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:846
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:847
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.180s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:847
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:848
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:848
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:849
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:849
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:850
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:850
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:851
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.430s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:851
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:852
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:852
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:853
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 1.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:853
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:854
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:854
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:855
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 1.180s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:855
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:856
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:856
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:857
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:857
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:858
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:858
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:859
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:859
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:860
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:860
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:861
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.160s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:861
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:862
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.170s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:862
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.060s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:863
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:863
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:864
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:864
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:865
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.080s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:865
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:866
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:866
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:867
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:867
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:868
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:868
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:869
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:869
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:870
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:870
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:871
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:871
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:872
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:872
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:873
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:873
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:874
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:874
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:875
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:875
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:876
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:876
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:877
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:877
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:878
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:878
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:879
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:879
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:880
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:880
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:881
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:881
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:882
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:882
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:883
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:883
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:884
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.010s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:884
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:885
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:885
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:886
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:886
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:887
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:887
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:888
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:888
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:889
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:889
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:890
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:890
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:891
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:891
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:892
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:892
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:893
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:893
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:894
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:894
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:895
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.020s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:895
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:896
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:896
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.050s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:897
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:897
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+"with_angle" in: sky130hd.lydrc:898
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.030s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:898
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.070s  Memory: 2784.00M
+"ongrid" in: sky130hd.lydrc:899
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.040s  Memory: 2784.00M
+"output" in: sky130hd.lydrc:899
+    Edge pairs: 0 (flat)  0 (hierarchical)
+    Elapsed: 0.000s  Memory: 2784.00M
+Writing report database: /work/runs/rate-25k/initial/work/reports/sky130hd/tt_um_anchor/base/6_drc.lyrdb ..
+Total elapsed: 795.190s  Memory: 2777.00M
+Elapsed time: 9:53.94[h:]min:sec. CPU time: user 780.99 sys 15.72 (134%). Peak memory: 3728648KB.
+# Hacky way of getting DRV count (don't error on no matches)
+grep -c "<value>" /work/runs/rate-25k/initial/work/reports/sky130hd/tt_um_anchor/base/6_drc.lyrdb > /work/runs/rate-25k/initial/work/reports/sky130hd/tt_um_anchor/base/6_drc_count.rpt || [[ $? == 1 ]]
+make: Leaving directory '/OpenROAD-flow-scripts/flow'

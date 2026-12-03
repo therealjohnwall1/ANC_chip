@@ -1,0 +1,451 @@
+VERSION 5.8 ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+UNITS
+    DATABASE MICRONS 1000 ;
+END UNITS
+
+MACRO tt_um_anchor
+  FOREIGN tt_um_anchor 0 0 ;
+  CLASS BLOCK ;
+  SIZE 867.28 BY 867.28 ;
+  PIN clk
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT  0 854.27 0.8 854.57 ;
+    END
+  END clk
+  PIN ena
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  469.36 0 469.5 0.485 ;
+    END
+  END ena
+  PIN rst_n
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  470.28 0 470.42 0.485 ;
+    END
+  END rst_n
+  PIN ui_in[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  314.8 0 314.94 0.485 ;
+    END
+  END ui_in[0]
+  PIN ui_in[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  313.88 0 314.02 0.485 ;
+    END
+  END ui_in[1]
+  PIN ui_in[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT  0 370.11 0.8 370.41 ;
+    END
+  END ui_in[2]
+  PIN ui_in[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  2 0 2.14 0.485 ;
+    END
+  END ui_in[3]
+  PIN ui_in[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  2.92 0 3.06 0.485 ;
+    END
+  END ui_in[4]
+  PIN ui_in[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  3.84 0 3.98 0.485 ;
+    END
+  END ui_in[5]
+  PIN ui_in[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  4.76 0 4.9 0.485 ;
+    END
+  END ui_in[6]
+  PIN ui_in[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  5.68 0 5.82 0.485 ;
+    END
+  END ui_in[7]
+  PIN uio_in[0]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  6.6 0 6.74 0.485 ;
+    END
+  END uio_in[0]
+  PIN uio_in[1]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  7.52 0 7.66 0.485 ;
+    END
+  END uio_in[1]
+  PIN uio_in[2]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  8.44 0 8.58 0.485 ;
+    END
+  END uio_in[2]
+  PIN uio_in[3]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  9.36 0 9.5 0.485 ;
+    END
+  END uio_in[3]
+  PIN uio_in[4]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  10.28 0 10.42 0.485 ;
+    END
+  END uio_in[4]
+  PIN uio_in[5]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  11.2 0 11.34 0.485 ;
+    END
+  END uio_in[5]
+  PIN uio_in[6]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  12.12 0 12.26 0.485 ;
+    END
+  END uio_in[6]
+  PIN uio_in[7]
+    DIRECTION INPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  13.04 0 13.18 0.485 ;
+    END
+  END uio_in[7]
+  PIN uio_oe[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT  866.48 580.91 867.28 581.21 ;
+    END
+  END uio_oe[0]
+  PIN uio_oe[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  661.64 866.795 661.78 867.28 ;
+    END
+  END uio_oe[1]
+  PIN uio_oe[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT  866.48 725.07 867.28 725.37 ;
+    END
+  END uio_oe[2]
+  PIN uio_oe[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  566.88 866.795 567.02 867.28 ;
+    END
+  END uio_oe[3]
+  PIN uio_oe[4]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  680.96 866.795 681.1 867.28 ;
+    END
+  END uio_oe[4]
+  PIN uio_oe[5]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT  866.48 723.71 867.28 724.01 ;
+    END
+  END uio_oe[5]
+  PIN uio_oe[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  715.92 866.795 716.06 867.28 ;
+    END
+  END uio_oe[6]
+  PIN uio_oe[7]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT  866.48 722.35 867.28 722.65 ;
+    END
+  END uio_oe[7]
+  PIN uio_out[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT  866.48 643.47 867.28 643.77 ;
+    END
+  END uio_out[0]
+  PIN uio_out[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  855.76 0 855.9 0.485 ;
+    END
+  END uio_out[1]
+  PIN uio_out[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT  866.48 851.55 867.28 851.85 ;
+    END
+  END uio_out[2]
+  PIN uio_out[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  624.84 866.795 624.98 867.28 ;
+    END
+  END uio_out[3]
+  PIN uio_out[4]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  691.08 866.795 691.22 867.28 ;
+    END
+  END uio_out[4]
+  PIN uio_out[5]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  622.08 866.795 622.22 867.28 ;
+    END
+  END uio_out[5]
+  PIN uio_out[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  764.68 866.795 764.82 867.28 ;
+    END
+  END uio_out[6]
+  PIN uio_out[7]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  856.68 0 856.82 0.485 ;
+    END
+  END uio_out[7]
+  PIN uo_out[0]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  344.24 0 344.38 0.485 ;
+    END
+  END uo_out[0]
+  PIN uo_out[1]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met3 ;
+        RECT  0 378.27 0.8 378.57 ;
+    END
+  END uo_out[1]
+  PIN uo_out[2]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  451.88 0 452.02 0.485 ;
+    END
+  END uo_out[2]
+  PIN uo_out[3]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  383.8 0 383.94 0.485 ;
+    END
+  END uo_out[3]
+  PIN uo_out[4]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  449.12 0 449.26 0.485 ;
+    END
+  END uo_out[4]
+  PIN uo_out[5]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  450.04 0 450.18 0.485 ;
+    END
+  END uo_out[5]
+  PIN uo_out[6]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  586.2 866.795 586.34 867.28 ;
+    END
+  END uo_out[6]
+  PIN uo_out[7]
+    DIRECTION OUTPUT ;
+    USE SIGNAL ;
+    PORT
+      LAYER met2 ;
+        RECT  579.76 866.795 579.9 867.28 ;
+    END
+  END uo_out[7]
+  PIN VDD
+    DIRECTION INOUT ;
+    USE POWER ;
+    PORT
+      LAYER met5 ;
+        RECT  6.44 850.56 861.12 852.16 ;
+        RECT  6.44 823.36 861.12 824.96 ;
+        RECT  6.44 796.16 861.12 797.76 ;
+        RECT  6.44 768.96 861.12 770.56 ;
+        RECT  6.44 741.76 861.12 743.36 ;
+        RECT  6.44 714.56 861.12 716.16 ;
+        RECT  6.44 687.36 861.12 688.96 ;
+        RECT  6.44 660.16 861.12 661.76 ;
+        RECT  6.44 632.96 861.12 634.56 ;
+        RECT  6.44 605.76 861.12 607.36 ;
+        RECT  6.44 578.56 861.12 580.16 ;
+        RECT  6.44 551.36 861.12 552.96 ;
+        RECT  6.44 524.16 861.12 525.76 ;
+        RECT  6.44 496.96 861.12 498.56 ;
+        RECT  6.44 469.76 861.12 471.36 ;
+        RECT  6.44 442.56 861.12 444.16 ;
+        RECT  6.44 415.36 861.12 416.96 ;
+        RECT  6.44 388.16 861.12 389.76 ;
+        RECT  6.44 360.96 861.12 362.56 ;
+        RECT  6.44 333.76 861.12 335.36 ;
+        RECT  6.44 306.56 861.12 308.16 ;
+        RECT  6.44 279.36 861.12 280.96 ;
+        RECT  6.44 252.16 861.12 253.76 ;
+        RECT  6.44 224.96 861.12 226.56 ;
+        RECT  6.44 197.76 861.12 199.36 ;
+        RECT  6.44 170.56 861.12 172.16 ;
+        RECT  6.44 143.36 861.12 144.96 ;
+        RECT  6.44 116.16 861.12 117.76 ;
+        RECT  6.44 88.96 861.12 90.56 ;
+        RECT  6.44 61.76 861.12 63.36 ;
+        RECT  6.44 34.56 861.12 36.16 ;
+    END
+  END VDD
+  PIN VSS
+    DIRECTION INOUT ;
+    USE GROUND ;
+    PORT
+      LAYER met5 ;
+        RECT  6.44 836.96 861.12 838.56 ;
+        RECT  6.44 809.76 861.12 811.36 ;
+        RECT  6.44 782.56 861.12 784.16 ;
+        RECT  6.44 755.36 861.12 756.96 ;
+        RECT  6.44 728.16 861.12 729.76 ;
+        RECT  6.44 700.96 861.12 702.56 ;
+        RECT  6.44 673.76 861.12 675.36 ;
+        RECT  6.44 646.56 861.12 648.16 ;
+        RECT  6.44 619.36 861.12 620.96 ;
+        RECT  6.44 592.16 861.12 593.76 ;
+        RECT  6.44 564.96 861.12 566.56 ;
+        RECT  6.44 537.76 861.12 539.36 ;
+        RECT  6.44 510.56 861.12 512.16 ;
+        RECT  6.44 483.36 861.12 484.96 ;
+        RECT  6.44 456.16 861.12 457.76 ;
+        RECT  6.44 428.96 861.12 430.56 ;
+        RECT  6.44 401.76 861.12 403.36 ;
+        RECT  6.44 374.56 861.12 376.16 ;
+        RECT  6.44 347.36 861.12 348.96 ;
+        RECT  6.44 320.16 861.12 321.76 ;
+        RECT  6.44 292.96 861.12 294.56 ;
+        RECT  6.44 265.76 861.12 267.36 ;
+        RECT  6.44 238.56 861.12 240.16 ;
+        RECT  6.44 211.36 861.12 212.96 ;
+        RECT  6.44 184.16 861.12 185.76 ;
+        RECT  6.44 156.96 861.12 158.56 ;
+        RECT  6.44 129.76 861.12 131.36 ;
+        RECT  6.44 102.56 861.12 104.16 ;
+        RECT  6.44 75.36 861.12 76.96 ;
+        RECT  6.44 48.16 861.12 49.76 ;
+        RECT  6.44 20.96 861.12 22.56 ;
+    END
+  END VSS
+  OBS
+    LAYER nwell ;
+     RECT  0 0 867.28 867.28 ;
+    LAYER pwell ;
+     RECT  0 0 867.28 867.28 ;
+    LAYER li1 ;
+     RECT  0 0 867.28 867.28 ;
+    LAYER met1 ;
+     RECT  0 0 867.28 867.28 ;
+    LAYER met2 ;
+     RECT  0 0 867.28 867.28 ;
+    LAYER met3 ;
+     RECT  0 0 867.28 867.28 ;
+    LAYER met4 ;
+     RECT  0 0 867.28 867.28 ;
+    LAYER met5 ;
+     RECT  0 0 867.28 867.28 ;
+  END
+END tt_um_anchor
+END LIBRARY
