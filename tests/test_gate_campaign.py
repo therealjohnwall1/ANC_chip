@@ -94,6 +94,16 @@ class SynthScriptTests(unittest.TestCase):
 
 
 class ParsePassTests(unittest.TestCase):
+    MARKER = ("GATE_CAMPAIGN_PASS commands=1807 transactions=1818 "
+              "comparisons=988 resets=2 polls=112\n")
+
+    def parse(self, text):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            log = Path(tmp) / "run.log"
+            log.write_text(text)
+            return rg.parse_pass(log)
+
     def test_extracts_counts(self):
         import tempfile
         with tempfile.TemporaryDirectory() as tmp:
@@ -113,6 +123,60 @@ class ParsePassTests(unittest.TestCase):
             log.write_text("command 1 read[01]=000d expected=0009\n")
             counts, _ = rg.parse_pass(log)
             self.assertIsNone(counts)
+
+    def test_pass_then_fatal_is_rejected(self):
+        counts, errors = self.parse(self.MARKER + "%Fatal: missing end\n")
+        result = {"rc": 0, "counts": counts, "fatal_lines": errors}
+        self.assertEqual(rg.verdict({"rtl": result, "gate": result}, 0, [], 0)[0],
+                         "fail")
+
+    def test_duplicate_marker_is_rejected(self):
+        counts, _ = self.parse(self.MARKER * 2)
+        self.assertIsNone(counts)
+
+    def test_error_line_is_detected(self):
+        _, errors = self.parse(self.MARKER + "ERROR: failed\n")
+        self.assertTrue(errors)
+
+
+class VerdictTests(unittest.TestCase):
+    def setUp(self):
+        self.good = {"rc": 0, "counts": {"comparisons": 2}, "fatal_lines": []}
+        self.results = {"rtl": dict(self.good), "gate": dict(self.good)}
+
+    def status(self, audit=0, violations=None, power=0):
+        return rg.verdict(self.results, audit, violations or [], power)
+
+    def test_both_clean(self):
+        self.assertEqual(self.status()[0], "pass")
+
+    def test_nonzero_rc_with_pass_is_failure(self):
+        self.results["rtl"]["rc"] = 1
+        self.assertEqual(self.status()[0], "fail")
+
+    def test_each_skipped_side_is_partial(self):
+        for side in ("rtl", "gate"):
+            with self.subTest(side=side):
+                self.results[side] = {"skipped": True}
+                status, sides, _ = self.status()
+                self.assertEqual(status, "partial")
+                self.assertEqual(sides[side], "skipped")
+                self.results[side] = dict(self.good)
+
+    def test_missing_side_is_partial(self):
+        del self.results["gate"]
+        self.assertEqual(self.status()[0], "partial")
+
+    def test_audits_are_required(self):
+        self.assertEqual(self.status(audit=1)[0], "fail")
+        self.assertEqual(self.status(audit=None)[0], "fail")
+        self.assertEqual(self.status(violations=["bad"])[0], "fail")
+        self.assertEqual(self.status(power=1)[0], "fail")
+        self.assertEqual(self.status(power=None)[0], "fail")
+
+    def test_counts_must_match(self):
+        self.results["gate"]["counts"] = {"comparisons": 3}
+        self.assertEqual(self.status()[0], "fail")
 
 
 if __name__ == "__main__":
