@@ -1,0 +1,61 @@
+# ANC optimization leaderboard
+
+Objective: minimize die area for each `span2ms` configuration while keeping
+`HARDWARE_CLEAN: YES`. This means explicit zero electrical/antenna/DRC counts,
+one valid canonical LVS match, matching evidence hashes, and **no measured
+failure in acceptance, base verification, or available PVT reports**. It does
+not mean signoff-clean: blocked FEOL DRC, LVS binding, extracted-timing/PVT
+coverage, and functional adapters remain unresolved.
+
+Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. The agent hit
+its provider usage limit on December 4 and no EDA jobs were active at 18:08 UTC;
+this document does not schedule further runs. Plan:
+`chip/doc/optimization_campaign.md`.
+
+The table was revalidated with the strict checker on 2026-12-04. "Best" means
+the smallest measured-clean candidate explored so far, not a proven optimum.
+
+| Rate | Taps | Best clean run | Util / density | Die area (µm²) | Baseline die (µm²) | Reduction |
+| ---: | ---: | --- | --- | ---: | ---: | ---: |
+| 16 kHz | 32/32 | `runs/optimization-16k-55-20261204c` | 55% / 0.60 | 416,896.21 | 570,092.95 | 26.9% |
+| 20 kHz | 40/40 | `runs/optimization-20k-59-d65-20261204d` | 59% / 0.65 | 482,108.04 | 706,776.49 | 31.8% |
+| 25 kHz | 50/50 | `runs/optimization-25k-49-20261204c` | 49% / 0.60 | 615,832.56 | 752,174.60 | 18.1% |
+| 30 kHz | 60/60 | `runs/optimization-30k-52-20261204b` | 52% / 0.60 | 611,735.16 | 792,251.31 | 22.8% |
+| 35 kHz | 70/70 | `runs/optimization-35k-58-20261204b` | 58% / 0.60 | 784,384.78 | 1,132,138.56 | 30.7% |
+| 40 kHz | 80/80 | `runs/piserver-rate-40k-clean50` | 50% / 0.60 | 933,117.36 | 1,163,345.60 | 19.8% |
+
+Density-0.65 ties with the same die area are not treated as additional area
+wins. The 20 kHz density-0.65 run is selected because its density-0.60
+counterpart has a measured SS hold failure.
+
+## Rejected candidates (retained, not deleted)
+
+| Run | Floorplan | Rejection reason |
+| --- | --- | --- |
+| `runs/optimization-16k-50-20261204b` | 50% / 0.60 | FF hold −0.001424 ns / 1 endpoint |
+| `runs/piserver-rate-20k-clean50` | 50% / 0.60 | FF hold −0.021294 ns / 1 endpoint |
+| `runs/optimization-20k-59-20261204c` | 59% / 0.60 | SS hold −0.073071 ns / 1 endpoint |
+| `runs/piserver-rate-25k` | 50% / 0.60 | 3 slew/cap violations |
+| `runs/optimization-30k-55-20261204` | 55% / 0.60 | 3 slew/cap violations (smaller but not clean) |
+| `runs/optimization-30k-53-20261204c` | 53% / 0.60 | 5 slew/cap violations (smaller but not clean) |
+| `runs/piserver-rate-35k-clean50` | 50% / 0.60 | 9 slew/cap violations |
+| `runs/piserver-rate-35k-clean55` | 55% / 0.60 | 1 slew + 1 capacitance violation |
+| `runs/optimization-35k-56-20261204` | 56% / 0.60 | 2 slew/cap violations |
+| `runs/piserver-rate-35k-clean57` | 57% / 0.60 | SS setup −1.525443 ns / 15 endpoints; FF hold −0.004663 ns / 2 endpoints |
+| `runs/optimization-35k-58-d65-20261204d` | 58% / 0.65 | 3 slew/cap violations |
+| `runs/optimization-35k-59-20261204c` | 59% / 0.60 | 21 slew/cap violations (smaller but not clean) |
+| `runs/piserver-rate-35k-clean60` | 60% / 0.60 | 18 electrical violations and SS setup −0.222464 ns / 13 endpoints |
+| `runs/optimization-40k-51-20261204c` | 51% / 0.60 | 10 slew/cap violations and FF hold −0.001022 ns / 1 endpoint |
+| `runs/optimization-40k-52-20261204b` | 52% / 0.60 | 3 slew/cap violations |
+| `runs/optimization-40k-55-20261204` | 55% / 0.60 | 3 slew/cap violations and SS hold −0.088555 ns / 2 endpoints |
+
+All area numbers come from packaged `acceptance.json`
+(`geometry.die_area_um2`). No candidate is signoff or a proven optimum.
+
+## Committed evidence scope
+
+For each best run, Git contains only the curated acceptance/verdict/configuration
+files and canonical reports needed to rerun `check_hardware_clean.py`. Large
+`work/` trees, ODB/LVS databases, layouts, and rejected-run outputs remain local.
+The inventory also records omitted raw evidence; its presence does not imply
+those omitted files are committed.

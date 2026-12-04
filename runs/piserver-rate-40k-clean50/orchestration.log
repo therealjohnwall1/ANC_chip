@@ -1,0 +1,26 @@
+2026-12-04T07:52:10Z BEGIN clean-build candidate rate=40000 util=50.0 density=0.60 image=8f6b11316e9a5bda65fea46e7631454f1f3a3f6806204639e04de1ccb95682ad cpus=2 memory=6g
+2026-12-04T07:52:10Z START final: python3 scripts/pd_campaign.py --rate 40000 --tap-policy span2ms --run-dir runs/piserver-rate-40k-clean50 --target final --utilization 50.0 --density 0.60
+2026-12-04T08:51:32Z END   final: exit=0
+2026-12-04T08:51:32Z START drc: python3 scripts/pd_campaign.py --rate 40000 --tap-policy span2ms --run-dir runs/piserver-rate-40k-clean50 --resume --target drc
+2026-12-04T08:51:32Z END   drc: exit=2
+2026-12-04T08:51:36Z RESUME from drc rate=40000 util=50.0 density=0.60 image=8f6b11316e9a5bda65fea46e7631454f1f3a3f6806204639e04de1ccb95682ad cpus=2 memory=6g
+2026-12-04T08:51:36Z START drc: python3 scripts/pd_campaign.py --rate 40000 --tap-policy span2ms --run-dir runs/piserver-rate-40k-clean50 --utilization 50.0 --density 0.60 --resume --target drc
+2026-12-04T08:57:24Z END   drc: exit=0
+2026-12-04T08:57:24Z START lvs: python3 scripts/pd_campaign.py --rate 40000 --tap-policy span2ms --run-dir runs/piserver-rate-40k-clean50 --utilization 50.0 --density 0.60 --resume --target lvs
+2026-12-04T09:04:11Z END   lvs: exit=0
+2026-12-04T09:04:11Z START verify: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/piserver-rate-40k-clean50/inputs/config.mk WORK_HOME=/work/runs/piserver-rate-40k-clean50/work FLOW_VARIANT=base run RUN_SCRIPT=/work/chip/syn/campaign/verify.tcl RUN_LOG_NAME_STEM=verify
+2026-12-04T09:04:49Z END   verify: exit=0
+2026-12-04T09:04:49Z START pvt-tt: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/piserver-rate-40k-clean50/inputs/config.mk WORK_HOME=/work/runs/piserver-rate-40k-clean50/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__tt_025C_1v80.lib PVT_NAME=tt run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-tt
+2026-12-04T09:05:09Z END   pvt-tt: exit=0
+2026-12-04T09:05:09Z START pvt-ss: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/piserver-rate-40k-clean50/inputs/config.mk WORK_HOME=/work/runs/piserver-rate-40k-clean50/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__ss_100C_1v60.lib PVT_NAME=ss run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-ss
+2026-12-04T09:05:28Z END   pvt-ss: exit=0
+2026-12-04T09:05:28Z START pvt-ff: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/piserver-rate-40k-clean50/inputs/config.mk WORK_HOME=/work/runs/piserver-rate-40k-clean50/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__ff_n40C_1v95.lib PVT_NAME=ff run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-ff
+2026-12-04T09:05:48Z END   pvt-ff: exit=0
+2026-12-04T09:05:48Z START generate-abstract: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/piserver-rate-40k-clean50/inputs/config.mk WORK_HOME=/work/runs/piserver-rate-40k-clean50/work FLOW_VARIANT=base generate_abstract
+2026-12-04T09:06:02Z END   generate-abstract: exit=0
+2026-12-04T09:06:02Z START package: python3 scripts/physical_reports.py --run-dir runs/piserver-rate-40k-clean50
+2026-12-04T09:06:15Z END   package: exit=0
+2026-12-04T09:06:15Z START gate: python3 scripts/check_acceptance.py runs/piserver-rate-40k-clean50/acceptance.json
+2026-12-04T09:06:15Z END   gate: exit=1
+2026-12-04T09:06:15Z WARN gate (expected while functional adapters are missing)
+2026-12-04T09:06:15Z DONE run: runs/piserver-rate-40k-clean50 electrical_status: passed electrical_violations: 0 antenna_status: passed antenna_violations: 0 drc_marker_count: 0 lvs_netlists_match_log: 03-lvs.log physical_signoff: not-established HARDWARE_CLEAN: YES note: FEOL DRC, bound LVS, extracted timing coverage and functional checks remain separate evidence gaps. 
