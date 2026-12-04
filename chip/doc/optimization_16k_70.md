@@ -52,8 +52,29 @@ placement target; this is required for legal placement and does not change the
 The first detailed-route invocation saturated its two-CPU quota (about 197% CPU)
 while using only about 1.5 GiB of its 6 GiB memory allowance. At the user's
 request it was paused and the execution infrastructure was changed to a shared
-resource queue. The unfinished route must be relaunched because its existing
-OpenROAD process was started with `-threads 2`; the completed stages are reused.
+resource queue. The unfinished route was relaunched because its existing
+OpenROAD process was started with `-threads 2`; the completed stages were reused.
+The resumed flow and all subsequent DRC/LVS/verification/package stages passed.
+
+**Result: objective reached.** The strict checker independently returned
+`HARDWARE_CLEAN: YES` with zero electrical and antenna violations, zero DRC
+markers, and a canonical LVS match.
+
+| Measurement | Result |
+| --- | ---: |
+| Requested core utilization / placement density | 70% / 0.60 |
+| Die area | 329,120.2161 um2 |
+| Core area | 312,925.120 um2 |
+| Final standard-cell area | 236,886 um2 |
+| Final standard-cell utilization | 75.70% |
+| TT setup / hold slack | +22.481026 / +0.157209 ns |
+| SS setup / hold slack | +3.755332 / +0.244978 ns |
+| FF setup / hold slack | +28.227789 / +0.023763 ns |
+
+The die is 21.05% smaller than the previous clean 55% candidate and 42.27%
+smaller than the original 40% baseline. Final utilization exceeds the initial
+70% setting because CTS and physical repair add cells. The FF hold margin is
+positive but small; it must not be described as signoff margin.
 
 ## Validation
 

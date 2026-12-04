@@ -31,7 +31,7 @@ best clean points so far:
 
 | Rate | Best clean floorplan | Packaged die area (µm²) |
 | ---: | --- | ---: |
-| 16 kHz | 55% / 0.60 | 416,896.21 |
+| 16 kHz | 70% / 0.60 | 329,120.22 |
 | 20 kHz | 59% / 0.65 | 482,108.04 |
 | 25 kHz | 49% / 0.60 | 615,832.56 |
 | 30 kHz | 52% / 0.60 | 611,735.16 |
@@ -47,7 +47,11 @@ leaderboard for exact rejection reasons.
 ## Execution rules
 
 - Every EDA invocation is containerized with the exact inspected image
-  `8f6b11316e9a…`, `ANC_CPUS=2`, `ANC_MEMORY=6g`, offline (`--network=none`).
+  `8f6b11316e9a…`, offline (`--network=none`). Earlier candidates used
+  `ANC_CPUS=2`, `ANC_MEMORY=6g`. Subsequent candidates use the repository EDA
+  queue with `ANC_CPUS=auto`, `ANC_MEMORY=0` by default: one invocation at a
+  time, sharing the host CPU/memory pool. The orchestration log records the
+  resource policy for each candidate.
 - Use `scripts/orchestrate_clean_candidate.sh RATE UTIL DENSITY RUN_DIR` for a
   new candidate; it runs `final → drc → lvs → verify → PVT → abstract → package →
   gate → HARDWARE_VERDICT.txt`. If `final` was run separately, use

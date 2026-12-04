@@ -17,7 +17,7 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 
 | Rate | Taps | Best clean run | Util / density | Die area (µm²) | Baseline die (µm²) | Reduction |
 | ---: | ---: | --- | --- | ---: | ---: | ---: |
-| 16 kHz | 32/32 | `runs/optimization-16k-55-20261204c` | 55% / 0.60 | 416,896.21 | 570,092.95 | 26.9% |
+| 16 kHz | 32/32 | `runs/optimization-16k-70-20261204a` | 70% / 0.60 | 329,120.22 | 570,092.95 | 42.3% |
 | 20 kHz | 40/40 | `runs/optimization-20k-59-d65-20261204d` | 59% / 0.65 | 482,108.04 | 706,776.49 | 31.8% |
 | 25 kHz | 50/50 | `runs/optimization-25k-49-20261204c` | 49% / 0.60 | 615,832.56 | 752,174.60 | 18.1% |
 | 30 kHz | 60/60 | `runs/optimization-30k-52-20261204b` | 52% / 0.60 | 611,735.16 | 792,251.31 | 22.8% |
