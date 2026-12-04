@@ -43,16 +43,25 @@ bash scripts/orchestrate_clean_candidate.sh \
   16000 70 0.6 runs/optimization-16k-70-20261204a
 ```
 
-Status: running. Synthesis and floorplanning completed. OpenROAD reported a
-312,925.120 um2 core and a 0.75 minimum feasible placement density after the
-initial setup repair. Its density lower-bound logic consequently overrides the
-requested 0.60 placement target; this is required for legal placement and does
-not change the 70% core-utilization setting. Final routed evidence is pending.
+Synthesis and floorplanning completed. OpenROAD reported a 312,925.120 um2 core
+and a 0.75 minimum feasible placement density after the initial setup repair.
+Its density lower-bound logic consequently overrides the requested 0.60
+placement target; this is required for legal placement and does not change the
+70% core-utilization setting.
+
+The first detailed-route invocation saturated its two-CPU quota (about 197% CPU)
+while using only about 1.5 GiB of its 6 GiB memory allowance. At the user's
+request it was paused and the execution infrastructure was changed to a shared
+resource queue. The unfinished route must be relaunched because its existing
+OpenROAD process was started with `-threads 2`; the completed stages are reused.
 
 ## Validation
 
-On the branch base, `python3 -m pytest scripts -q` completed with 72 passed.
-No RTL, constraints, tap counts, or acceptance rules have been changed.
+`python3 -m pytest scripts -q` completed with 72 passed before and after the
+queue change. Both shell drivers and `containers/run.sh` pass `bash -n`. A
+default container probe reported `NUM_CORES=16`, `cpu.max=max`, and
+`memory.max=max`. No RTL, constraints, tap counts, or acceptance rules have been
+changed.
 
 ## Reproduction and evidence policy
 

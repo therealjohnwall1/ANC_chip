@@ -10,8 +10,8 @@ DENS="${3:?density}"
 RUN_DIR="${4:?run dir}"
 
 cd /home/mechanism/projects/ANC_chip
-export ANC_CPUS=2
-export ANC_MEMORY=6g
+export ANC_CPUS="${ANC_CPUS:-auto}"
+export ANC_MEMORY="${ANC_MEMORY:-0}"
 export ANC_IMAGE=8f6b11316e9a5bda65fea46e7631454f1f3a3f6806204639e04de1ccb95682ad
 R="$(realpath -m --relative-to="$PWD" "$RUN_DIR")"
 case "$R" in

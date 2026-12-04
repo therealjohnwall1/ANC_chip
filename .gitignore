@@ -21,6 +21,7 @@ fpga/tb/run/
 
 # OpenROAD-flow-scripts outputs
 chip/syn/work/
+runs/.eda-queue.lock
 
 *.gds
 

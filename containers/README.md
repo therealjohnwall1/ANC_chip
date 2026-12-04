@@ -20,9 +20,13 @@ output in each run's provenance. Reusing that exact built image is stronger
 reproducibility than rebuilding its mutable apt dependencies.
 
 Runtime has no network, elevated privileges or hardware access. Only the
-repository is mounted. The default per-container resource budget is two CPUs
-and 8 GiB; `ANC_CPUS`, `ANC_MEMORY`, and `ANC_IMAGE` override those settings.
-The parent campaign must also limit aggregate concurrent physical runs.
+repository is mounted. EDA invocations are serialized by the host-side
+`runs/.eda-queue.lock` flock, then share the host CPU and memory pool without a
+per-container quota. `NUM_CORES` follows the online host CPU count so OpenROAD
+can use the available cores. Set `ANC_CPUS` to a positive integer to restore a
+CPU quota and matching OpenROAD thread count, or `ANC_MEMORY` to a Podman memory
+limit such as `8g` for a memory cap. `ANC_QUEUE_LOCK` can coordinate a different
+set of repositories; `ANC_IMAGE` still selects the image.
 
 The flow includes the PDK collateral supplied by the pinned ORFS image, not
 an automatically updated host PDK. Record hashes of the actual libraries and
