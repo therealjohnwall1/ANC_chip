@@ -46,10 +46,21 @@ bash scripts/orchestrate_clean_candidate.sh \
   16000 80 0.6 runs/optimization-16k-80-20261204
 ```
 
-Status: running with the repository EDA queue and shared host resources.
-OpenROAD may raise its effective placement-density target above the requested
-0.60 when required by its minimum feasible density. That lower-bound adjustment
-is recorded in the flow log and does not change the 80% core-utilization setting.
+Result: rejected before detailed routing. Global placement reached 82%
+utilization and CTS increased it to 86%. Global routing then failed with
+`GRT-0116`: 23 total congestion overflows, concentrated on met2 and met4. No
+final layout or clean verdict was produced. The candidate is retained locally
+as the default-placement-seed comparison.
+
+### `runs/optimization-16k-80-s2-20261204`
+
+Changed one coherent factor: `GPL_RANDOM_SEED=2` in the captured input config.
+Utilization, requested density, RTL, constraints, and tap counts are unchanged.
+The candidate is running with the repository EDA queue and shared host
+resources. OpenROAD may raise its effective placement-density target above the
+requested 0.60 when required by its minimum feasible density. That lower-bound
+adjustment is recorded in the flow log and does not change the 80%
+core-utilization setting.
 
 ## Evidence policy
 
