@@ -29,14 +29,32 @@ if {([llength [$block getInsts]] != $before_inst_count) ||
 }
 
 # Cell dimensions may change even with matching footprints. Legalize and reroute
-# all nets dirtied by resizing/placement using the same detailed-route arguments
-# as the enclosing ORFS stage (all_args is in this source scope).
+# all nets dirtied by resizing/placement. Hook sourcing does not expose the
+# enclosing stage's local all_args, so reconstruct its standard arguments.
 global_route -start_incremental
 detailed_placement
 global_route -end_incremental \
   -congestion_report_file $::env(REPORTS_DIR)/congestion_post_extracted_repair.rpt
 check_placement -verbose
-detailed_route {*}$all_args
+set repair_route_args ""
+append_env_var repair_route_args dbProcessNode -db_process_node 1
+append_env_var repair_route_args OR_SEED -or_seed 1
+append_env_var repair_route_args OR_K -or_k 1
+append_env_var repair_route_args VIA_IN_PIN_MIN_LAYER -via_in_pin_bottom_layer 1
+append_env_var repair_route_args VIA_IN_PIN_MAX_LAYER -via_in_pin_top_layer 1
+append_env_var repair_route_args DISABLE_VIA_GEN -disable_via_gen 0
+append_env_var repair_route_args REPAIR_PDN_VIA_LAYER -repair_pdn_vias 1
+append_env_var repair_route_args DETAILED_ROUTE_END_ITERATION -droute_end_iter 1
+append repair_route_args " -verbose 1"
+if {[env_var_exists_and_non_empty DETAILED_ROUTE_ARGS]} {
+  set repair_route_args $::env(DETAILED_ROUTE_ARGS)
+} else {
+  lappend repair_route_args -drc_report_iter_step 5
+}
+set repair_route_args [concat [list \
+  -output_drc $::env(REPORTS_DIR)/5_route_drc.rpt \
+  -output_maze $::env(RESULTS_DIR)/maze.log] $repair_route_args]
+log_cmd detailed_route {*}$repair_route_args
 if {![design_is_routed]} {
   error "post-route incremental detailed routing left the design unrouted"
 }

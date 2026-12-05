@@ -91,7 +91,20 @@ Adds `chip/syn/campaign/post_detail_route_repair.tcl` as ORFS's
 `repair_design` with the same 10% margins, incremental global routing, detailed
 placement, and detailed routing. It rejects instance/net topology changes in
 this first version. Final DRC, LVS, antenna, electrical, and PVT checks remain
-authoritative. Status: running.
+authoritative.
+
+Result: rejected on a hook integration error after the repair and placement
+legalization succeeded. The routed-RC pass resized 24 instances and its
+post-repair electrical report was empty; detailed placement converged to zero
+violations. ORFS does not expose its enclosing stage's local `all_args` variable
+to the hook, so the final reroute command could not be constructed. No final
+layout was produced.
+
+### `runs/optimization-16k-80-s2-em10-xrepair2-20261204`
+
+Reconstructs detailed-route arguments directly from the documented ORFS
+environment variables instead of reading `all_args`. All physical settings are
+unchanged. Status: running in a fresh provenance-captured run directory.
 
 ## Evidence policy
 
