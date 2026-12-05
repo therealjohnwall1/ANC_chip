@@ -81,6 +81,9 @@ if {[env_var_exists_and_non_empty DETAILED_ROUTE_ARGS]} {
 } else {
   lappend repair_route_args -drc_report_iter_step 5
 }
+# Incremental rerouting can leave sub-minimum-area patch wires even when the
+# detailed router reports zero DRVs. Remove them before final connectivity/DRC.
+lappend repair_route_args -clean_patches
 set repair_route_args [concat [list \
   -output_drc $::env(REPORTS_DIR)/5_route_drc.rpt \
   -output_maze $::env(RESULTS_DIR)/maze.log] $repair_route_args]

@@ -126,7 +126,18 @@ candidate is therefore required for meaningful integration validation.
 
 Uses the bounded electrical/antenna convergence hook in the official
 pre-fill, in-process detailed-route stage. All physical settings are unchanged.
-Status: running.
+
+Result: electrical and antenna checks both pass with zero violations, all PVT
+checks pass, and LVS matches. The candidate is nevertheless rejected: final
+KLayout reports 702 met3 minimum-area (`m3.6`) markers on tiny incremental-route
+patches, and ODB has 1007 disconnected-net flags. The detailed router itself
+reported zero DRVs. This is not a clean layout.
+
+### `runs/optimization-16k-80-s2-em10-converge-cp-20261204`
+
+Adds OpenROAD's `-clean_patches` option to every hook-driven detailed-route
+pass, removing the residual patch wires before final DRC/connectivity checks.
+No physical constraint or acceptance rule is changed. Status: running.
 
 ## Evidence policy
 
