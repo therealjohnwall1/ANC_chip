@@ -32,11 +32,11 @@ best clean points so far:
 | Rate | Best clean floorplan | Packaged die area (µm²) |
 | ---: | --- | ---: |
 | 16 kHz | 80% / 0.60 | 288,814.88 |
-| 20 kHz | 59% / 0.65 | 482,108.04 |
-| 25 kHz | 49% / 0.65 | 615,832.56 |
-| 30 kHz | 52% / 0.60 | 611,735.16 |
-| 35 kHz | 58% / 0.60 | 784,384.78 |
-| 40 kHz | 50% / 0.65 | 933,117.36 |
+| 20 kHz | 60% / 0.65 | 474,211.28 |
+| 25 kHz | 50% / 0.65 | 603,705.69 |
+| 30 kHz | 55% / 0.60 | 578,869.90 |
+| 35 kHz | 59% / 0.60 | 771,270.37 |
+| 40 kHz | 52% / 0.60 | 897,670.98 |
 
 Rejected points are retained as evidence. In addition to electrical regressions,
 these include measured timing failures: 16 kHz 50% failed FF hold; 20 kHz 50%

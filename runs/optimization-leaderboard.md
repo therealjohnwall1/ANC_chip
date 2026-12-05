@@ -9,9 +9,10 @@ coverage, and functional adapters remain unresolved.
 
 Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
-the repository queue (`containers/run.sh`). Current experiment: multi-rate
-repair batch at the next utilization point per rate (30k 55%, 40k 52%, 25k 50%,
-35k 59%, 20k 60%). Plan: `chip/doc/optimization_campaign.md`.
+the repository queue (`containers/run.sh`). Current experiment: second
+multi-rate utilization probe beyond the repaired points (20k 62/65%, 25k
+52/55%, 30k 57/59%, 35k 60%, 40k 53/55%). Plan:
+`chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
 the smallest measured-clean candidate explored so far, not a proven optimum.
@@ -19,11 +20,15 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | Rate | Taps | Best clean run | Util / density | Die area (µm²) | Baseline die (µm²) | Reduction |
 | ---: | ---: | --- | --- | ---: | ---: | ---: |
 | 16 kHz | 32/32 | `runs/optimization-16k-80-s2-em10-targeted-grt-20261205` | 80% / 0.60 | 288,814.88 | 570,092.95 | 49.3% |
-| 20 kHz | 40/40 | `runs/optimization-20k-59-d65-20261204d` | 59% / 0.65 | 482,108.04 | 706,776.49 | 31.8% |
-| 25 kHz | 50/50 | `runs/optimization-25k-49-d65-20261204d` | 49% / 0.65 | 615,832.56 | 752,174.60 | 18.1% |
-| 30 kHz | 60/60 | `runs/optimization-30k-52-20261204b` | 52% / 0.60 | 611,735.16 | 792,251.31 | 22.8% |
-| 35 kHz | 70/70 | `runs/optimization-35k-58-20261204b` | 58% / 0.60 | 784,384.78 | 1,132,138.56 | 30.7% |
-| 40 kHz | 80/80 | `runs/optimization-40k-50-d65-20261204d` | 50% / 0.65 | 933,117.36 | 1,163,345.60 | 19.8% |
+| 20 kHz | 40/40 | `runs/optimization-20k-60-repair-20261205` | 60% / 0.65 | 474,211.28 | 706,776.49 | 32.9% |
+| 25 kHz | 50/50 | `runs/optimization-25k-50-repair-20261205` | 50% / 0.65 | 603,705.69 | 752,174.60 | 19.7% |
+| 30 kHz | 60/60 | `runs/optimization-30k-55-repair-20261205` | 55% / 0.60 | 578,869.90 | 792,251.31 | 26.9% |
+| 35 kHz | 70/70 | `runs/optimization-35k-59-repair-20261205` | 59% / 0.60 | 771,270.37 | 1,132,138.56 | 31.9% |
+| 40 kHz | 80/80 | `runs/optimization-40k-52-repair-20261205` | 52% / 0.60 | 897,670.98 | 1,163,345.60 | 22.8% |
+
+The 10% electrical margins cleared all five previously dirty points at their
+next utilization step, producing new clean bests for 20/25/30/35/40 kHz. Those
+candidates were rebuilt at the same utilization with default placement.
 
 Density-0.65 ties with the same die area are not treated as additional area
 wins, but they break ties on hold slack. Selected density-0.65 runs: 20 kHz
