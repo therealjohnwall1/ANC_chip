@@ -7,26 +7,29 @@ failure in acceptance, base verification, or available PVT reports**. It does
 not mean signoff-clean: blocked FEOL DRC, LVS binding, extracted-timing/PVT
 coverage, and functional adapters remain unresolved.
 
-Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. The agent hit
-its provider usage limit on December 4 and no EDA jobs were active at 18:08 UTC;
-this document does not schedule further runs. Plan:
-`chip/doc/optimization_campaign.md`.
+Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
+2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
+the repository queue (`containers/run.sh`). Current experiment: multi-rate
+repair batch at the next utilization point per rate (30k 55%, 40k 52%, 25k 50%,
+35k 59%, 20k 60%). Plan: `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
 the smallest measured-clean candidate explored so far, not a proven optimum.
 
 | Rate | Taps | Best clean run | Util / density | Die area (µm²) | Baseline die (µm²) | Reduction |
 | ---: | ---: | --- | --- | ---: | ---: | ---: |
-| 16 kHz | 32/32 | `runs/optimization-16k-70-20261204a` | 70% / 0.60 | 329,120.22 | 570,092.95 | 42.3% |
+| 16 kHz | 32/32 | `runs/optimization-16k-80-s2-em10-targeted-grt-20261205` | 80% / 0.60 | 288,814.88 | 570,092.95 | 49.3% |
 | 20 kHz | 40/40 | `runs/optimization-20k-59-d65-20261204d` | 59% / 0.65 | 482,108.04 | 706,776.49 | 31.8% |
-| 25 kHz | 50/50 | `runs/optimization-25k-49-20261204c` | 49% / 0.60 | 615,832.56 | 752,174.60 | 18.1% |
+| 25 kHz | 50/50 | `runs/optimization-25k-49-d65-20261204d` | 49% / 0.65 | 615,832.56 | 752,174.60 | 18.1% |
 | 30 kHz | 60/60 | `runs/optimization-30k-52-20261204b` | 52% / 0.60 | 611,735.16 | 792,251.31 | 22.8% |
 | 35 kHz | 70/70 | `runs/optimization-35k-58-20261204b` | 58% / 0.60 | 784,384.78 | 1,132,138.56 | 30.7% |
-| 40 kHz | 80/80 | `runs/piserver-rate-40k-clean50` | 50% / 0.60 | 933,117.36 | 1,163,345.60 | 19.8% |
+| 40 kHz | 80/80 | `runs/optimization-40k-50-d65-20261204d` | 50% / 0.65 | 933,117.36 | 1,163,345.60 | 19.8% |
 
 Density-0.65 ties with the same die area are not treated as additional area
-wins. The 20 kHz density-0.65 run is selected because its density-0.60
-counterpart has a measured SS hold failure.
+wins, but they break ties on hold slack. Selected density-0.65 runs: 20 kHz
+(density-0.60 counterpart has a measured SS hold failure), 25 kHz (hold
++0.163 vs +0.126 ns), and 40 kHz (hold +0.145 vs +0.136 ns). The 30 kHz
+density-0.60 run is retained because its hold is better (+0.134 vs +0.124 ns).
 
 ## Rejected candidates (retained, not deleted)
 
@@ -35,6 +38,11 @@ counterpart has a measured SS hold failure.
 | `runs/optimization-16k-50-20261204b` | 50% / 0.60 | FF hold −0.001424 ns / 1 endpoint |
 | `runs/optimization-16k-80-s2-20261204` | 80% / 0.60, seed 2 | 124 slew + 8 capacitance violations; timing/DRC/LVS otherwise measured clean |
 | `runs/optimization-16k-80-s2-em10-20261204` | 80% / 0.60, seed 2, 10% electrical margins | 68 slew + 6 capacitance violations; timing/DRC/LVS otherwise measured clean |
+| `runs/optimization-16k-80-s2-em10-xrepair2-20261204` | 80% / 0.60, seed 2, extracted-RC repair | 7 antenna violations; electrical/timing/DRC/LVS otherwise measured clean |
+| `runs/optimization-16k-80-s2-em10-xrepair-20261204` | 80% / 0.60, seed 2, post-route repair v1 | no layout: ORFS hook could not read enclosing `all_args`; repair and legalization had succeeded |
+| `runs/optimization-16k-80-s2-em10-xrepair2-20261204` | 80% / 0.60, seed 2, post-route repair v2 | 7 antenna violations introduced by the post-DRT reroute; electrical 0, DRC 0, LVS match, PVT pass (die 288,815 µm²) |
+| `runs/optimization-16k-80-s2-em10-converge-20261204` | 80% / 0.60, seed 2, electrical+antenna convergence | 702 met3 minimum-area markers and 1007 disconnected-net flags; electrical/antenna 0 (die 288,815 µm²) |
+| `runs/optimization-16k-80-s2-em10-converge-cp-20261204` | 80% / 0.60, seed 2, convergence + clean patches | 713 met3 minimum-area markers and 891 disconnected-net flags; electrical/antenna 0 (die 288,815 µm²) |
 | `runs/piserver-rate-20k-clean50` | 50% / 0.60 | FF hold −0.021294 ns / 1 endpoint |
 | `runs/optimization-20k-59-20261204c` | 59% / 0.60 | SS hold −0.073071 ns / 1 endpoint |
 | `runs/piserver-rate-25k` | 50% / 0.60 | 3 slew/cap violations |

@@ -150,7 +150,14 @@ Replaces the post-DRT convergence hook with 24 guarded drive-strength swaps in
 and every expected source master is checked. Incremental global routing and
 legalization happen before the normal detailed-route and antenna-repair stages.
 A representative pre-DRT probe applied all 24 swaps and legalized to zero
-violations without modifying the source ODB. Status: full flow running.
+violations without modifying the source ODB.
+
+Result: `HARDWARE_CLEAN: YES`. Final routed-SPEF electrical violations,
+antenna violations, and DRC markers are all zero; LVS matches; all TT/SS/FF
+setup and hold checks pass. Die area is 288,814.882225 um2, final cell area is
+236,414 um2, and the strict checker exit code is 0. This is the new best clean
+16 kHz point; the 70% layout remains the fallback. Measured-clean only, not
+signoff.
 
 ## Evidence policy
 
