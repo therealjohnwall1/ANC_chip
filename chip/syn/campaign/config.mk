@@ -22,10 +22,9 @@ export CORE_UTILIZATION ?= 40
 export CORE_ASPECT_RATIO ?= 1
 export CORE_MARGIN ?= 6
 export PLACE_DENSITY ?= 0.60
-# Perturb high-utilization placement without changing the die or constraints.
-export GPL_RANDOM_SEED ?= 2
 # Leave headroom for routed-SPEF electrical checks after estimated repairs.
+# The 16 kHz 80% candidate used seed 2 plus a targeted post-GRT swap hook;
+# both are removed here so other rates keep their known default placement.
 export SLEW_MARGIN ?= 10
 export CAP_MARGIN ?= 10
-export POST_GLOBAL_ROUTE_TCL ?= /work/chip/syn/campaign/post_global_route_repair.tcl
 export TNS_END_PERCENT = 100
