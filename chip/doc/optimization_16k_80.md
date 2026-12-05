@@ -104,7 +104,29 @@ layout was produced.
 
 Reconstructs detailed-route arguments directly from the documented ORFS
 environment variables instead of reading `all_args`. All physical settings are
-unchanged. Status: running in a fresh provenance-captured run directory.
+unchanged.
+
+Result: electrical repair succeeded, but the candidate remains rejected. Final
+routed-SPEF electrical violations are zero, DRC markers are zero, LVS matches,
+and all PVT setup/hold checks pass. Die area is 288,814.882225 um2 and final
+cell area is 236,414 um2. The repair reroute introduced 7 antenna violations;
+`HARDWARE_CLEAN: NO`.
+
+### Bounded electrical/antenna convergence probe
+
+The hook now performs routed-RC electrical repair, antenna repair, and a second
+routed-RC electrical pass. A separate probe confirmed that OpenRCX can extract
+twice in one process. Saved-final-ODB probes were not representative of the
+official pre-fill, in-process hook: one included fixed filler cells and the
+pre-fill reload hit `DRT-1010` on existing non-orthogonal wires. The successful
+official xrepair2 reroute did not have these reload artifacts. A fresh full
+candidate is therefore required for meaningful integration validation.
+
+### `runs/optimization-16k-80-s2-em10-converge-20261204`
+
+Uses the bounded electrical/antenna convergence hook in the official
+pre-fill, in-process detailed-route stage. All physical settings are unchanged.
+Status: running.
 
 ## Evidence policy
 

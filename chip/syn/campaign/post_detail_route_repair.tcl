@@ -1,41 +1,71 @@
-# Repair residual routed-SPEF electrical violations, then legalize and
-# incrementally reroute the affected nets. This hook runs after detailed-route
-# antenna repair and before ORFS writes 5_2_route.odb. The measured candidate
-# needs only drive-strength swaps, so reject topology changes rather than
-# silently accepting an unreviewed netlist transformation.
-set block [ord::get_db_block]
-set before_inst_count [llength [$block getInsts]]
-set before_nets [llength [$block getNets]]
+# Converge residual routed-SPEF electrical and antenna violations after the
+# normal detailed-route antenna pass. Final ORFS extraction and the strict
+# packaged checks remain authoritative.
 
-# Use the same OpenRCX model as final_report.tcl so repair sees routed RC rather
-# than optimistic global-route estimates. Final reporting extracts afresh from
-# the saved routed database after this hook returns.
-define_process_corner -ext_model_index 0 X
-set_extraction_rules_file $::env(RCX_RULES)
-extract_parasitics
-write_spef $::env(RESULTS_DIR)/5_2_route_for_electrical_repair.spef
-read_spef $::env(RESULTS_DIR)/5_2_route_for_electrical_repair.spef
-report_check_types -max_slew -max_capacitance -max_fanout -violators \
-  > $::env(REPORTS_DIR)/5_route_electrical_before_post_repair.rpt
-
-repair_design -verbose -cap_margin $::env(CAP_MARGIN) \
-  -slew_margin $::env(SLEW_MARGIN) -match_cell_footprint
-
-report_check_types -max_slew -max_capacitance -max_fanout -violators \
-  > $::env(REPORTS_DIR)/5_route_electrical_after_post_repair.rpt
-if {([llength [$block getInsts]] != $before_inst_count) ||
-    ([llength [$block getNets]] != $before_nets)} {
-  error "post-route repair changed topology; reviewed incremental netlist handling is required"
+proc anc_legalize_and_route {route_args} {
+  global env
+  global_route -start_incremental
+  detailed_placement
+  global_route -end_incremental \
+    -congestion_report_file $::env(REPORTS_DIR)/congestion_post_extracted_repair.rpt
+  check_placement -verbose
+  log_cmd detailed_route {*}$route_args
+  if {![design_is_routed]} {
+    error "post-route incremental detailed routing left the design unrouted"
+  }
 }
 
-# Cell dimensions may change even with matching footprints. Legalize and reroute
-# all nets dirtied by resizing/placement. Hook sourcing does not expose the
-# enclosing stage's local all_args, so reconstruct its standard arguments.
-global_route -start_incremental
-detailed_placement
-global_route -end_incremental \
-  -congestion_report_file $::env(REPORTS_DIR)/congestion_post_extracted_repair.rpt
-check_placement -verbose
+proc anc_repair_antennas {route_args} {
+  global env
+  set max_iterations 5
+  if {[env_var_exists_and_non_empty MAX_REPAIR_ANTENNAS_ITER_DRT]} {
+    set max_iterations $::env(MAX_REPAIR_ANTENNAS_ITER_DRT)
+  }
+  set iteration 0
+  while {[check_antennas] && $iteration < $max_iterations} {
+    repair_antennas
+    log_cmd detailed_route {*}$route_args
+    incr iteration
+  }
+  if {![design_is_routed]} {
+    error "post-route antenna repair left the design unrouted"
+  }
+  puts "POST_ROUTE_ANTENNA_PASS: iterations=$iteration"
+}
+
+proc anc_extracted_electrical_repair {pass route_args} {
+  global env
+  extract_parasitics
+  set spef $::env(RESULTS_DIR)/5_2_route_${pass}_electrical.spef
+  write_spef $spef
+  read_spef $spef
+  report_check_types -max_slew -max_capacitance -max_fanout -violators \
+    > $::env(REPORTS_DIR)/5_route_${pass}_electrical_before.rpt
+  set violations [expr {[sta::max_slew_violation_count]
+                        + [sta::max_capacitance_violation_count]
+                        + [sta::max_fanout_violation_count]}]
+  if {$violations == 0} {
+    puts "POST_ROUTE_ELECTRICAL_PASS: pass=$pass violations=0; no repair needed"
+    return
+  }
+
+  set block [ord::get_db_block]
+  set before_inst_count [llength [$block getInsts]]
+  set before_net_count [llength [$block getNets]]
+  repair_design -verbose -cap_margin $::env(CAP_MARGIN) \
+    -slew_margin $::env(SLEW_MARGIN) -match_cell_footprint
+  report_check_types -max_slew -max_capacitance -max_fanout -violators \
+    > $::env(REPORTS_DIR)/5_route_${pass}_electrical_after.rpt
+  if {([llength [$block getInsts]] != $before_inst_count) ||
+      ([llength [$block getNets]] != $before_net_count)} {
+    error "post-route electrical repair changed topology; reviewed netlist handling is required"
+  }
+  puts "POST_ROUTE_ELECTRICAL_PASS: pass=$pass repaired_violations=$violations"
+  anc_legalize_and_route $route_args
+}
+
+# Reconstruct the enclosing detailed-route stage's arguments; hook sourcing does
+# not expose its local all_args variable.
 set repair_route_args ""
 append_env_var repair_route_args dbProcessNode -db_process_node 1
 append_env_var repair_route_args OR_SEED -or_seed 1
@@ -54,8 +84,11 @@ if {[env_var_exists_and_non_empty DETAILED_ROUTE_ARGS]} {
 set repair_route_args [concat [list \
   -output_drc $::env(REPORTS_DIR)/5_route_drc.rpt \
   -output_maze $::env(RESULTS_DIR)/maze.log] $repair_route_args]
-log_cmd detailed_route {*}$repair_route_args
-if {![design_is_routed]} {
-  error "post-route incremental detailed routing left the design unrouted"
-}
-puts "POST_ROUTE_REPAIR: extracted-RC electrical repair, legalization, and incremental routing completed"
+
+define_process_corner -ext_model_index 0 X
+set_extraction_rules_file $::env(RCX_RULES)
+anc_extracted_electrical_repair initial $repair_route_args
+anc_repair_antennas $repair_route_args
+anc_extracted_electrical_repair post_antenna $repair_route_args
+anc_repair_antennas $repair_route_args
+puts "POST_ROUTE_REPAIR: bounded electrical/antenna convergence completed"
