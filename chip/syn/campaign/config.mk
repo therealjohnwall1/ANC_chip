@@ -27,5 +27,5 @@ export GPL_RANDOM_SEED ?= 2
 # Leave headroom for routed-SPEF electrical checks after estimated repairs.
 export SLEW_MARGIN ?= 10
 export CAP_MARGIN ?= 10
-export POST_DETAIL_ROUTE_TCL ?= /work/chip/syn/campaign/post_detail_route_repair.tcl
+export POST_GLOBAL_ROUTE_TCL ?= /work/chip/syn/campaign/post_global_route_repair.tcl
 export TNS_END_PERCENT = 100

@@ -137,7 +137,20 @@ reported zero DRVs. This is not a clean layout.
 
 Adds OpenROAD's `-clean_patches` option to every hook-driven detailed-route
 pass, removing the residual patch wires before final DRC/connectivity checks.
-No physical constraint or acceptance rule is changed. Status: running.
+No physical constraint or acceptance rule is changed.
+
+Result: rejected with the same failure class: 713 met3 minimum-area markers and
+891 disconnected-net flags despite zero electrical/antenna violations. Patch
+cleanup does not address the post-custom-reroute antenna-ordering problem.
+
+### `runs/optimization-16k-80-s2-em10-targeted-grt-20261205`
+
+Replaces the post-DRT convergence hook with 24 guarded drive-strength swaps in
+`POST_GLOBAL_ROUTE_TCL`. The swaps are derived from the routed-SPEF repair probe
+and every expected source master is checked. Incremental global routing and
+legalization happen before the normal detailed-route and antenna-repair stages.
+A representative pre-DRT probe applied all 24 swaps and legalized to zero
+violations without modifying the source ODB. Status: full flow running.
 
 ## Evidence policy
 
