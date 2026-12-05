@@ -9,9 +9,10 @@ coverage, and functional adapters remain unresolved.
 
 Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
-the repository queue (`containers/run.sh`). Current experiment: third
-multi-rate utilization probe (20k 68%, 25k 58%, 30k 62%, 40k 54%, plus 40k/35k
-higher-density hold attempts). Plan: `chip/doc/optimization_campaign.md`.
+the repository queue (`containers/run.sh`). Current experiment: targeted
+pre-detailed-route repairs for points whose only measured failures are
+electrical (30k 62%, 40k 54%, 40k 55% at density 0.70, 35k 60% at density
+0.70). Plan: `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
 the smallest measured-clean candidate explored so far, not a proven optimum.
@@ -19,8 +20,8 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | Rate | Taps | Best clean run | Util / density | Die area (µm²) | Baseline die (µm²) | Reduction |
 | ---: | ---: | --- | --- | ---: | ---: | ---: |
 | 16 kHz | 32/32 | `runs/optimization-16k-80-s2-em10-targeted-grt-20261205` | 80% / 0.60 | 288,814.88 | 570,092.95 | 49.3% |
-| 20 kHz | 40/40 | `runs/optimization-20k-65-repair-20261205` | 65% / 0.65 | 438,356.55 | 706,776.49 | 38.0% |
-| 25 kHz | 50/50 | `runs/optimization-25k-55-repair-20261205` | 55% / 0.65 | 549,651.72 | 752,174.60 | 26.9% |
+| 20 kHz | 40/40 | `runs/optimization-20k-68-repair-20261205` | 68% / 0.65 | 419,366.33 | 706,776.49 | 40.7% |
+| 25 kHz | 50/50 | `runs/optimization-25k-58-repair-20261205` | 58% / 0.65 | 521,673.95 | 752,174.60 | 30.6% |
 | 30 kHz | 60/60 | `runs/optimization-30k-59-repair-20261205` | 59% / 0.60 | 540,232.35 | 792,251.31 | 31.8% |
 | 35 kHz | 70/70 | `runs/optimization-35k-59-repair-20261205` | 59% / 0.60 | 771,270.37 | 1,132,138.56 | 31.9% |
 | 40 kHz | 80/80 | `runs/optimization-40k-53-repair-20261205` | 53% / 0.65 | 880,951.19 | 1,163,345.60 | 24.3% |
@@ -28,6 +29,14 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 The 10% electrical margins cleared all five previously dirty points at their
 next utilization step, producing new clean bests for 20/25/30/35/40 kHz. Those
 candidates were rebuilt at the same utilization with default placement.
+
+The third utilization probe pushed 20 kHz to 68% and 25 kHz to 58% clean. Six
+higher points missed only electrical limits (30 kHz 62%: one capacitance;
+40 kHz 54%: two slew + one capacitance; 40 kHz 55% and 35 kHz 60% at density
+0.70: five to seven slew/capacitance). In-memory probes on the failed final
+databases confirmed that a single guarded drive-strength swap per point clears
+the 30 kHz 62% and 40 kHz 54% violations, and the density-0.70 hold attempts
+passed FF hold, so repaired rebuilds are in flight.
 
 Density-0.65 ties with the same die area are not treated as additional area
 wins, but they break ties on hold slack. Selected density-0.65 runs: 20 kHz
@@ -64,6 +73,10 @@ density-0.60 run is retained because its hold is better (+0.134 vs +0.124 ns).
 | `runs/optimization-40k-55-20261204` | 55% / 0.60 | 3 slew/cap violations and SS hold −0.088555 ns / 2 endpoints |
 | `runs/optimization-40k-55-repair-20261205` | 55% / 0.65 | FF hold −0.000646 ns / 1 endpoint; electrical/antenna/DRC clean (die 849,319 µm²) |
 | `runs/optimization-35k-60-repair-20261205` | 60% / 0.65 | FF hold −0.009108 ns / 2 endpoints; electrical/antenna/DRC clean (die 758,589 µm²) |
+| `runs/optimization-30k-62-repair-20261205` | 62% / 0.60 | 1 capacitance violation; antenna/DRC/LVS/timing clean (die 514,512 µm²) |
+| `runs/optimization-40k-54-repair-20261205` | 54% / 0.65 | 2 slew + 1 capacitance violation; antenna/DRC/LVS/timing clean (die 864,844 µm²) |
+| `runs/optimization-40k-55-d70-20261205` | 55% / 0.70 | 5 slew + 2 capacitance violations; antenna/DRC/LVS clean, FF/SS/TT hold pass (die 849,319 µm²) |
+| `runs/optimization-35k-60-d70-20261205` | 60% / 0.70 | 3 slew + 2 capacitance violations; antenna/DRC/LVS clean, FF/SS/TT hold pass (die 758,589 µm²) |
 
 All area numbers come from packaged `acceptance.json`
 (`geometry.die_area_um2`). No candidate is signoff or a proven optimum.

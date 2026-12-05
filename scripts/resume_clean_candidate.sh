@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 # Continue a clean-build candidate from DRC onward with the exact floorplan
 # configuration captured at creation. Usage:
-#   resume_clean_candidate.sh RATE UTILIZATION DENSITY RUN_DIR
+#   resume_clean_candidate.sh RATE UTILIZATION DENSITY RUN_DIR \
+#     [POST_GLOBAL_ROUTE_TCL] [PLACE_SEED]
 set -u
 
 RATE="${1:?rate}"
 UTIL="${2:?utilization}"
 DENS="${3:?density}"
 RUN_DIR="${4:?run dir}"
+POST_GRT="${5:-}"
+SEED="${6:-}"
 
 cd /home/mechanism/projects/ANC_chip
 export ANC_CPUS="${ANC_CPUS:-auto}"
@@ -37,7 +40,10 @@ stage() {
   return "$rc"
 }
 
-COMMON=(python3 scripts/pd_campaign.py --rate "$RATE" --tap-policy span2ms --run-dir "$R" --utilization "$UTIL" --density "$DENS")
+EXTRA=()
+[[ -n "$POST_GRT" ]] && EXTRA+=(--post-global-route-tcl "$POST_GRT")
+[[ -n "$SEED" ]] && EXTRA+=(--place-seed "$SEED")
+COMMON=(python3 scripts/pd_campaign.py --rate "$RATE" --tap-policy span2ms --run-dir "$R" --utilization "$UTIL" --density "$DENS" "${EXTRA[@]}")
 
 say "RESUME from drc rate=$RATE util=$UTIL density=$DENS image=$ANC_IMAGE cpus=$ANC_CPUS memory=$ANC_MEMORY"
 

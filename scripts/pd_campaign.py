@@ -56,12 +56,22 @@ def main(argv=None):
     parser.add_argument("--utilization", type=float, default=40.0)
     parser.add_argument("--density", type=float, default=0.60)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--place-seed", type=int, default=None,
+                        help="optional GPL_RANDOM_SEED for placement")
+    parser.add_argument("--post-global-route-tcl", default=None,
+                        help="optional repository-relative TCL sourced after global route")
     args = parser.parse_args(argv)
     if not 0 < args.utilization < 100 or not 0 < args.density <= 1:
         parser.error("utilization must be (0,100), density must be (0,1]")
     out = (ROOT / args.run_dir).resolve()
     if not out.is_relative_to(ROOT / "runs") or out == ROOT / "runs":
         parser.error("--run-dir must be a child of runs/")
+    hook_rel = None
+    if args.post_global_route_tcl:
+        hook = (ROOT / args.post_global_route_tcl).resolve()
+        if not hook.is_file() or not hook.is_relative_to(ROOT):
+            parser.error("--post-global-route-tcl must be an existing repository file")
+        hook_rel = str(hook.relative_to(ROOT))
     count = taps_for(args.rate, args.tap_policy)
     config = dict(
         top="tt_um_anchor", platform="sky130hd", clock_hz=25000000,
@@ -72,6 +82,10 @@ def main(argv=None):
         tile_count=None,
         tile_note="No shuttle-specific tile envelope has been selected.",
     )
+    if args.place_seed is not None:
+        config["place_seed"] = args.place_seed
+    if hook_rel:
+        config["post_global_route_tcl"] = hook_rel
     manifest_path = out / "manifest.json"
     image = os.environ.get("ANC_IMAGE", "localhost/anchor-eda:campaign")
     image_info = json.loads(capture("podman", "image", "inspect", image))[0]
@@ -107,6 +121,13 @@ def main(argv=None):
         make_config = make_config.replace(
             "/work/chip/syn/campaign/constraint.sdc", f"{container_out}/inputs/constraint.sdc"
         )
+        extras = []
+        if args.place_seed is not None:
+            extras.append(f"export GPL_RANDOM_SEED ?= {args.place_seed}")
+        if hook_rel:
+            extras.append(f"export POST_GLOBAL_ROUTE_TCL ?= /work/{hook_rel}")
+        if extras:
+            make_config = make_config.rstrip("\n") + "\n" + "\n".join(extras) + "\n"
         (inputs / "config.mk").write_text(make_config)
         manifest["input_sha256"] = {
             str(p.relative_to(out)): digest(p) for p in sorted(inputs.rglob("*")) if p.is_file()

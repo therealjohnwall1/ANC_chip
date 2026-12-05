@@ -32,8 +32,8 @@ best clean points so far:
 | Rate | Best clean floorplan | Packaged die area (µm²) |
 | ---: | --- | ---: |
 | 16 kHz | 80% / 0.60 | 288,814.88 |
-| 20 kHz | 65% / 0.65 | 438,356.55 |
-| 25 kHz | 55% / 0.65 | 549,651.72 |
+| 20 kHz | 68% / 0.65 | 419,366.33 |
+| 25 kHz | 58% / 0.65 | 521,673.95 |
 | 30 kHz | 59% / 0.60 | 540,232.35 |
 | 35 kHz | 59% / 0.60 | 771,270.37 |
 | 40 kHz | 53% / 0.65 | 880,951.19 |
@@ -52,11 +52,14 @@ leaderboard for exact rejection reasons.
   queue with `ANC_CPUS=auto`, `ANC_MEMORY=0` by default: one invocation at a
   time, sharing the host CPU/memory pool. The orchestration log records the
   resource policy for each candidate.
-- Use `scripts/orchestrate_clean_candidate.sh RATE UTIL DENSITY RUN_DIR` for a
-  new candidate; it runs `final → drc → lvs → verify → PVT → abstract → package →
-  gate → HARDWARE_VERDICT.txt`. If `final` was run separately, use
-  `scripts/resume_clean_candidate.sh` with the **same** utilization/density so
-  `pd_campaign.py` resume checks pass.
+- Use `scripts/orchestrate_clean_candidate.sh RATE UTIL DENSITY RUN_DIR
+  [POST_GLOBAL_ROUTE_TCL] [PLACE_SEED]` for a new candidate; it runs
+  `final → drc → lvs → verify → PVT → abstract → package → gate →
+  HARDWARE_VERDICT.txt`. If `final` was run separately, use
+  `scripts/resume_clean_candidate.sh` with the **same** utilization/density and
+  hook/seed arguments so `pd_campaign.py` resume checks pass. Targeted hooks are
+  read-only derived swap lists under `chip/syn/campaign/`, applied after global
+  route so the normal detailed route and antenna repair still run.
 - New unique run directories under `runs/optimization-<rate>-<util>-<timestamp>`;
   never overwrite a clean baseline or a retained candidate.
 - Compare candidates only from the same packaged `acceptance.json` metrics;
