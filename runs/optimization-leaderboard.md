@@ -9,10 +9,9 @@ coverage, and functional adapters remain unresolved.
 
 Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
-the repository queue (`containers/run.sh`). Current experiment: second
-multi-rate utilization probe beyond the repaired points (20k 62/65%, 25k
-52/55%, 30k 57/59%, 35k 60%, 40k 53/55%). Plan:
-`chip/doc/optimization_campaign.md`.
+the repository queue (`containers/run.sh`). Current experiment: third
+multi-rate utilization probe (20k 68%, 25k 58%, 30k 62%, 40k 54%, plus 40k/35k
+higher-density hold attempts). Plan: `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
 the smallest measured-clean candidate explored so far, not a proven optimum.
@@ -20,11 +19,11 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | Rate | Taps | Best clean run | Util / density | Die area (µm²) | Baseline die (µm²) | Reduction |
 | ---: | ---: | --- | --- | ---: | ---: | ---: |
 | 16 kHz | 32/32 | `runs/optimization-16k-80-s2-em10-targeted-grt-20261205` | 80% / 0.60 | 288,814.88 | 570,092.95 | 49.3% |
-| 20 kHz | 40/40 | `runs/optimization-20k-60-repair-20261205` | 60% / 0.65 | 474,211.28 | 706,776.49 | 32.9% |
-| 25 kHz | 50/50 | `runs/optimization-25k-50-repair-20261205` | 50% / 0.65 | 603,705.69 | 752,174.60 | 19.7% |
-| 30 kHz | 60/60 | `runs/optimization-30k-55-repair-20261205` | 55% / 0.60 | 578,869.90 | 792,251.31 | 26.9% |
+| 20 kHz | 40/40 | `runs/optimization-20k-65-repair-20261205` | 65% / 0.65 | 438,356.55 | 706,776.49 | 38.0% |
+| 25 kHz | 50/50 | `runs/optimization-25k-55-repair-20261205` | 55% / 0.65 | 549,651.72 | 752,174.60 | 26.9% |
+| 30 kHz | 60/60 | `runs/optimization-30k-59-repair-20261205` | 59% / 0.60 | 540,232.35 | 792,251.31 | 31.8% |
 | 35 kHz | 70/70 | `runs/optimization-35k-59-repair-20261205` | 59% / 0.60 | 771,270.37 | 1,132,138.56 | 31.9% |
-| 40 kHz | 80/80 | `runs/optimization-40k-52-repair-20261205` | 52% / 0.60 | 897,670.98 | 1,163,345.60 | 22.8% |
+| 40 kHz | 80/80 | `runs/optimization-40k-53-repair-20261205` | 53% / 0.65 | 880,951.19 | 1,163,345.60 | 24.3% |
 
 The 10% electrical margins cleared all five previously dirty points at their
 next utilization step, producing new clean bests for 20/25/30/35/40 kHz. Those
@@ -63,6 +62,8 @@ density-0.60 run is retained because its hold is better (+0.134 vs +0.124 ns).
 | `runs/optimization-40k-51-20261204c` | 51% / 0.60 | 10 slew/cap violations and FF hold −0.001022 ns / 1 endpoint |
 | `runs/optimization-40k-52-20261204b` | 52% / 0.60 | 3 slew/cap violations |
 | `runs/optimization-40k-55-20261204` | 55% / 0.60 | 3 slew/cap violations and SS hold −0.088555 ns / 2 endpoints |
+| `runs/optimization-40k-55-repair-20261205` | 55% / 0.65 | FF hold −0.000646 ns / 1 endpoint; electrical/antenna/DRC clean (die 849,319 µm²) |
+| `runs/optimization-35k-60-repair-20261205` | 60% / 0.65 | FF hold −0.009108 ns / 2 endpoints; electrical/antenna/DRC clean (die 758,589 µm²) |
 
 All area numbers come from packaged `acceptance.json`
 (`geometry.die_area_um2`). No candidate is signoff or a proven optimum.
