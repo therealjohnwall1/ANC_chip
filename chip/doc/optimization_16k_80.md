@@ -152,12 +152,28 @@ legalization happen before the normal detailed-route and antenna-repair stages.
 A representative pre-DRT probe applied all 24 swaps and legalized to zero
 violations without modifying the source ODB.
 
-Result: `HARDWARE_CLEAN: YES`. Final routed-SPEF electrical violations,
-antenna violations, and DRC markers are all zero; LVS matches; all TT/SS/FF
-setup and hold checks pass. Die area is 288,814.882225 um2, final cell area is
-236,414 um2, and the strict checker exit code is 0. This is the new best clean
-16 kHz point; the 70% layout remains the fallback. Measured-clean only, not
-signoff.
+**Result: objective reached.** The complete flow finished and an independent
+strict-checker invocation returned `HARDWARE_CLEAN: YES`. Electrical, antenna,
+DRC, and disconnected-net violation counts are all zero; LVS matches. All PVT
+setup/hold checks pass with zero violating endpoints.
+
+| Measurement | Result |
+| --- | ---: |
+| Requested core utilization / placement density | 80% / 0.60 |
+| Die area | 288,814.882225 um2 |
+| Core area | 274,102.8864 um2 |
+| Final standard-cell area | 236,444 um2 |
+| Final standard-cell utilization | 86.26% |
+| Disconnected-net flags | 0 |
+| TT setup / hold slack | +21.720164 / +0.129501 ns |
+| SS setup / hold slack | +2.424486 / +0.468759 ns |
+| FF setup / hold slack | +28.775397 / +0.003659 ns |
+
+The die is 12.25% smaller than the clean 70% candidate and 49.34% smaller than
+the original 40% baseline. Final utilization exceeds the initial 80% setting
+because CTS and physical repair add cells. FF hold remains positive but small;
+this is measured-clean evidence, not physical signoff or a proven optimum. The
+70% layout remains the fallback.
 
 ## Evidence policy
 
