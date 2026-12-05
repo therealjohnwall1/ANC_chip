@@ -56,11 +56,25 @@ as the default-placement-seed comparison.
 
 Changed one coherent factor: `GPL_RANDOM_SEED=2` in the captured input config.
 Utilization, requested density, RTL, constraints, and tap counts are unchanged.
-The candidate is running with the repository EDA queue and shared host
-resources. OpenROAD may raise its effective placement-density target above the
-requested 0.60 when required by its minimum feasible density. That lower-bound
-adjustment is recorded in the flow log and does not change the 80%
+OpenROAD raised its effective placement-density target above the requested 0.60
+when required by its minimum feasible density, without changing the 80%
 core-utilization setting.
+
+Result: routed and packaged, but rejected by the strict checker. Die area is
+288,814.882225 um2 and final cell utilization is about 86%. DRC markers,
+antenna violations, and fanout violations are zero; LVS matches. All TT/SS/FF
+setup and hold checks pass, including SS setup +2.626610 ns and FF hold
++0.001777 ns. However, routed-SPEF analysis found 124 max-slew and 8
+max-capacitance violations. The worst slew is 1.56 ns against a 1.49 ns limit
+(about 4.7% over). `HARDWARE_CLEAN: NO`; this is retained as the seed-2 baseline.
+
+### `runs/optimization-16k-80-s2-em10-20261204`
+
+Changed one coherent electrical-repair factor: `SLEW_MARGIN=10` and
+`CAP_MARGIN=10`. These direct estimated repairs to leave 10% headroom for final
+routed-SPEF checks; they do not change library limits or suppress violations.
+Seed, utilization, requested density, RTL, constraints, and tap counts remain
+unchanged. Status: running with the repository EDA queue and shared resources.
 
 ## Evidence policy
 

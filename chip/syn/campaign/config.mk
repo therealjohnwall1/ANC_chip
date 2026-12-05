@@ -24,4 +24,7 @@ export CORE_MARGIN ?= 6
 export PLACE_DENSITY ?= 0.60
 # Perturb high-utilization placement without changing the die or constraints.
 export GPL_RANDOM_SEED ?= 2
+# Leave headroom for routed-SPEF electrical checks after estimated repairs.
+export SLEW_MARGIN ?= 10
+export CAP_MARGIN ?= 10
 export TNS_END_PERCENT = 100
