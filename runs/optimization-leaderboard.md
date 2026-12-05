@@ -34,6 +34,7 @@ counterpart has a measured SS hold failure.
 | --- | --- | --- |
 | `runs/optimization-16k-50-20261204b` | 50% / 0.60 | FF hold −0.001424 ns / 1 endpoint |
 | `runs/optimization-16k-80-s2-20261204` | 80% / 0.60, seed 2 | 124 slew + 8 capacitance violations; timing/DRC/LVS otherwise measured clean |
+| `runs/optimization-16k-80-s2-em10-20261204` | 80% / 0.60, seed 2, 10% electrical margins | 68 slew + 6 capacitance violations; timing/DRC/LVS otherwise measured clean |
 | `runs/piserver-rate-20k-clean50` | 50% / 0.60 | FF hold −0.021294 ns / 1 endpoint |
 | `runs/optimization-20k-59-20261204c` | 59% / 0.60 | SS hold −0.073071 ns / 1 endpoint |
 | `runs/piserver-rate-25k` | 50% / 0.60 | 3 slew/cap violations |

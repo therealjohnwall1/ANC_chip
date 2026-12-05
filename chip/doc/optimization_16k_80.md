@@ -74,7 +74,24 @@ Changed one coherent electrical-repair factor: `SLEW_MARGIN=10` and
 `CAP_MARGIN=10`. These direct estimated repairs to leave 10% headroom for final
 routed-SPEF checks; they do not change library limits or suppress violations.
 Seed, utilization, requested density, RTL, constraints, and tap counts remain
-unchanged. Status: running with the repository EDA queue and shared resources.
+unchanged.
+
+Result: routed and packaged, but still rejected. Violations decreased from 132
+to 74 (68 slew and 6 capacitance), die area and all PVT timing passes were
+retained, and DRC/LVS/antenna checks remained clean. Several remaining nets
+were created or changed by post-repair antenna-diode insertion; the worst had
+2.41 ns slew against a 1.50 ns limit. A read-only extracted-SPEF repair probe
+then resized 24 instances, inserted no buffers, added 91 um2 of cell area, and
+removed all 74 reported violations in memory. No database was overwritten.
+
+### `runs/optimization-16k-80-s2-em10-xrepair-20261204`
+
+Adds `chip/syn/campaign/post_detail_route_repair.tcl` as ORFS's
+`POST_DETAIL_ROUTE_TCL`. The hook performs OpenRCX extraction, routed-RC
+`repair_design` with the same 10% margins, incremental global routing, detailed
+placement, and detailed routing. It rejects instance/net topology changes in
+this first version. Final DRC, LVS, antenna, electrical, and PVT checks remain
+authoritative. Status: running.
 
 ## Evidence policy
 
