@@ -9,10 +9,11 @@ coverage, and functional adapters remain unresolved.
 
 Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
-the repository queue (`containers/run.sh`). Current experiment: batch 7 has
-30k 68% and 25k 66% clean; 20k 76% (one capacitor) and 40k 57% (four
-slew/capacitance) need single-driver repairs. 35k 61% and the 16k 84% placement
-bisection are still running. Plan: `chip/doc/optimization_campaign.md`.
+the repository queue (`containers/run.sh`). Current experiment: batch 7
+finished with 30k 68% and 25k 66% clean. 20k 76%, 40k 57%, and 35k 61% each
+missed on small single-driver electrical clusters and have probed repairs
+queued. 16k 84% legalized placement but failed global routing on congestion.
+Plan: `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
 the smallest measured-clean candidate explored so far, not a proven optimum.
@@ -91,6 +92,8 @@ density-0.60 run is retained because its hold is better (+0.134 vs +0.124 ns).
 | `runs/optimization-35k-60-d70-hook-20261205` | 60% / 0.70, two-swap repair | 3 slew + 1 capacitance violation at `_33871_/Y` after rebuild; antenna/DRC/LVS/timing clean (die 758,589 µm²) |
 | `runs/optimization-16k-85-s1-20261206` | 85% / 0.60, seed 1 | CTS detailed placement failed (DPL-0033: 18 padding violations); no layout |
 | `runs/optimization-30k-68-repair-20261206` | 68% / 0.60 | 2 slew + 1 capacitance violation at `_29146_/Y`; antenna/DRC/LVS/timing clean (die 469,855 µm²) |
+| `runs/optimization-16k-84-s2-20261206` | 84% / 0.60, seed 2 | Placement legalized, but global routing failed with congestion (GRT-0116); no layout |
+| `runs/optimization-35k-61-d70-20261206` | 61% / 0.70 | 4 slew + 2 capacitance violations at `_34659_/Y` and `_36355_/Y`; antenna/DRC/LVS/timing clean (die 746,323 µm²) |
 | `runs/optimization-20k-76-repair-20261206` | 76% / 0.65 | 1 capacitance violation at `_29381_/Y`; antenna/DRC/LVS/timing clean (die 376,014 µm²) |
 | `runs/optimization-40k-57-d70-20261206` | 57% / 0.70 | 2 slew + 2 capacitance violations at `_35011_/Y` and `_35361_/Y`; antenna/DRC/LVS/timing clean (die 819,903 µm²) |
 
