@@ -9,10 +9,10 @@ coverage, and functional adapters remain unresolved.
 
 Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
-the repository queue (`containers/run.sh`). Current experiment: batch 5
-finished with 40k 55% (density 0.70), 20k 72%, 25k 62%, and 30k 66% clean.
-35k 60% (density 0.70) needs one more swap, and 16k 85% failed CTS placement
-legality at both density 0.60 and 0.55. Plan:
+the repository queue (`containers/run.sh`). Current experiment: batch 6
+finished with 35k 60% (density 0.70), 40k 56% (density 0.70), 20k 74%, and
+25k 64% clean. 30k 68% needs one swap, and 16k 85% failed CTS placement at
+seeds 1 and 2, so utilization is being bisected. Plan:
 `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
@@ -21,11 +21,11 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | Rate | Taps | Best clean run | Util / density | Die area (µm²) | Baseline die (µm²) | Reduction |
 | ---: | ---: | --- | --- | ---: | ---: | ---: |
 | 16 kHz | 32/32 | `runs/optimization-16k-80-s2-em10-targeted-grt-20261205` | 80% / 0.60 | 288,814.88 | 570,092.95 | 49.3% |
-| 20 kHz | 40/40 | `runs/optimization-20k-72-repair-20261205` | 72% / 0.65 | 396,490.61 | 706,776.49 | 43.9% |
-| 25 kHz | 50/50 | `runs/optimization-25k-62-repair-20261205` | 62% / 0.65 | 488,566.05 | 752,174.60 | 35.0% |
+| 20 kHz | 40/40 | `runs/optimization-20k-74-repair-20261206` | 74% / 0.65 | 385,976.41 | 706,776.49 | 45.4% |
+| 25 kHz | 50/50 | `runs/optimization-25k-64-repair-20261206` | 64% / 0.65 | 473,557.30 | 752,174.60 | 37.0% |
 | 30 kHz | 60/60 | `runs/optimization-30k-66-repair-20261205` | 66% / 0.60 | 483,845.45 | 792,251.31 | 38.9% |
-| 35 kHz | 70/70 | `runs/optimization-35k-59-repair-20261205` | 59% / 0.60 | 771,270.37 | 1,132,138.56 | 31.9% |
-| 40 kHz | 80/80 | `runs/optimization-40k-55-d70-hook-20261205` | 55% / 0.70 | 849,318.91 | 1,163,345.60 | 27.0% |
+| 35 kHz | 70/70 | `runs/optimization-35k-60-d70-hook-v2-20261206` | 60% / 0.70 | 758,588.74 | 1,132,138.56 | 33.0% |
+| 40 kHz | 80/80 | `runs/optimization-40k-56-d70-20261206` | 56% / 0.70 | 834,354.36 | 1,163,345.60 | 28.3% |
 
 The 10% electrical margins cleared all five previously dirty points at their
 next utilization step, producing new clean bests for 20/25/30/35/40 kHz. Those
@@ -39,9 +39,12 @@ guarded drive-strength swap per point clears the 30 kHz 62% and 40 kHz 54%
 violations; both repaired rebuilds came back clean, and 20 kHz 70%, 25 kHz 60%,
 and 30 kHz 64% also landed clean. The density-0.70 hold attempts passed FF hold;
 the 40 kHz 55% repair is clean, while the 35 kHz 60% repair rebuilt with four
-residual violations at a different driver. A 16 kHz 85% seed-2 attempt failed
-CTS placement legality at both density 0.60 and 0.55, with the identical eight
-overlaps, so placement density is not the lever there.
+residual violations at a different driver. The three-swap 35 kHz 60% rebuild is
+clean, as are 40 kHz 56% and 20 kHz 74% / 25 kHz 64%. A 16 kHz 85% seed-2
+attempt failed CTS placement legality at both density 0.60 and 0.55, with the
+identical eight overlaps; seed 1 at 85% also failed, with 18 padding violations
+and a different overlap set. Placement density is not the lever there, so
+utilization is being bisected.
 
 Density-0.65 ties with the same die area are not treated as additional area
 wins, but they break ties on hold slack. Selected density-0.65 runs: 20 kHz
@@ -85,6 +88,8 @@ density-0.60 run is retained because its hold is better (+0.134 vs +0.124 ns).
 | `runs/optimization-16k-85-s2-20261205` | 85% / 0.60, seed 2 | CTS detailed placement failed (DPL-0033: 16 violations, 8 overlaps); no layout |
 | `runs/optimization-16k-85-s2-d55-20261205` | 85% / 0.55, seed 2 | Same CTS placement failure as the density-0.60 attempt (16 violations, 8 identical overlaps); no layout |
 | `runs/optimization-35k-60-d70-hook-20261205` | 60% / 0.70, two-swap repair | 3 slew + 1 capacitance violation at `_33871_/Y` after rebuild; antenna/DRC/LVS/timing clean (die 758,589 µm²) |
+| `runs/optimization-16k-85-s1-20261206` | 85% / 0.60, seed 1 | CTS detailed placement failed (DPL-0033: 18 padding violations); no layout |
+| `runs/optimization-30k-68-repair-20261206` | 68% / 0.60 | 2 slew + 1 capacitance violation at `_29146_/Y`; antenna/DRC/LVS/timing clean (die 469,855 µm²) |
 
 All area numbers come from packaged `acceptance.json`
 (`geometry.die_area_um2`). No candidate is signoff or a proven optimum.
