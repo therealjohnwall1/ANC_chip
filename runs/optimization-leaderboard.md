@@ -13,8 +13,10 @@ the repository queue (`containers/run.sh`). Current experiment: batch 9
 finished with 20k 78% and 35k 62% clean. 30k 70% and 40k 59% repairs each
 shifted to one new driver and have v2 probes queued. 25k 68% failed PVT hold
 identically at density 0.65 and 0.70 because the placer clamps both to the
-0.72 minimum feasible density. 16k 81% passed global routing and is in
-detailed routing. Plan: `chip/doc/optimization_campaign.md`.
+0.72 minimum feasible density. 16k 81% passed global routing but detailed
+routing never converged (stuck at 355 violations through 37 iterations for
+6.5 h) and was aborted to free the queue; effective placement density at
+16k 80% is already 0.84. Plan: `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
 the smallest measured-clean candidate explored so far, not a proven optimum.
@@ -104,6 +106,7 @@ density-0.60 run is retained because its hold is better (+0.134 vs +0.124 ns).
 | `runs/optimization-30k-70-hook-20261206` | 70% / 0.60, two-swap repair | 2 slew + 1 capacitance violation at `_28177_/Y` after rebuild; antenna/DRC/LVS/timing clean (die 456,665 µm²) |
 | `runs/optimization-25k-68-d70-20261206` | 68% / 0.70 | Same PVT hold failure as density 0.65 (FF −0.001788 ns, SS −0.061472 ns, one endpoint each); density clamped to 0.72 in both; electrical/antenna/DRC/LVS clean (die 446,184 µm²) |
 | `runs/optimization-40k-59-d70-20261206` | 59% / 0.70 | 1 slew + 1 capacitance violation at `_34737_/Y`; antenna/DRC/LVS/timing clean (die 792,474 µm²) |
+| `runs/optimization-16k-81-s2-20261206` | 81% / 0.60, seed 2 | Aborted after 6.5 h: detailed routing stuck at 355 violations across 37 optimization iterations; no layout (effective placement density 0.84 at 80%) |
 
 All area numbers come from packaged `acceptance.json`
 (`geometry.die_area_um2`). No candidate is signoff or a proven optimum.
