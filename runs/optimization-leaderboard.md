@@ -9,12 +9,12 @@ coverage, and functional adapters remain unresolved.
 
 Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
-the repository queue (`containers/run.sh`). Current experiment: batch 8
-finished with 20k 76%, 40k 57%, and 35k 61% repairs clean and 40k 58% clean.
-25k 68% is electrically clean but failed PVT hold at density 0.65, so it is
-being retried at density 0.70. 30k 70% and 20k 78% have probed repairs queued.
-16k 82% failed global routing on congestion. Plan:
-`chip/doc/optimization_campaign.md`.
+the repository queue (`containers/run.sh`). Current experiment: batch 9
+finished with 20k 78% and 35k 62% clean. 30k 70% and 40k 59% repairs each
+shifted to one new driver and have v2 probes queued. 25k 68% failed PVT hold
+identically at density 0.65 and 0.70 because the placer clamps both to the
+0.72 minimum feasible density. 16k 81% passed global routing and is in
+detailed routing. Plan: `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
 the smallest measured-clean candidate explored so far, not a proven optimum.
@@ -22,10 +22,10 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | Rate | Taps | Best clean run | Util / density | Die area (µm²) | Baseline die (µm²) | Reduction |
 | ---: | ---: | --- | --- | ---: | ---: | ---: |
 | 16 kHz | 32/32 | `runs/optimization-16k-80-s2-em10-targeted-grt-20261205` | 80% / 0.60 | 288,814.88 | 570,092.95 | 49.3% |
-| 20 kHz | 40/40 | `runs/optimization-20k-76-hook-20261206` | 76% / 0.65 | 376,014.24 | 706,776.49 | 46.8% |
+| 20 kHz | 40/40 | `runs/optimization-20k-78-hook-20261206` | 78% / 0.65 | 366,563.65 | 706,776.49 | 48.1% |
 | 25 kHz | 50/50 | `runs/optimization-25k-66-repair-20261206` | 66% / 0.65 | 459,460.29 | 752,174.60 | 38.9% |
 | 30 kHz | 60/60 | `runs/optimization-30k-68-hook-20261206` | 68% / 0.60 | 469,855.41 | 792,251.31 | 40.7% |
-| 35 kHz | 70/70 | `runs/optimization-35k-61-d70-hook-20261206` | 61% / 0.70 | 746,323.21 | 1,132,138.56 | 34.1% |
+| 35 kHz | 70/70 | `runs/optimization-35k-62-d70-20261206` | 62% / 0.70 | 734,449.00 | 1,132,138.56 | 35.1% |
 | 40 kHz | 80/80 | `runs/optimization-40k-58-d70-20261206` | 58% / 0.70 | 805,955.06 | 1,163,345.60 | 30.7% |
 
 The 10% electrical margins cleared all five previously dirty points at their
@@ -101,6 +101,9 @@ density-0.60 run is retained because its hold is better (+0.134 vs +0.124 ns).
 | `runs/optimization-30k-70-repair-20261206` | 70% / 0.60 | 4 slew + 2 capacitance violations at `_29272_/Y` and `_29502_/Y`; antenna/DRC/LVS/timing clean (die 456,665 µm²) |
 | `runs/optimization-20k-78-repair-20261206` | 78% / 0.65 | 5 slew + 2 capacitance violations at `_28383_/Y` and `_28368_/Y`; antenna/DRC/LVS/timing clean (die 366,564 µm²) |
 | `runs/optimization-16k-82-s2-20261206` | 82% / 0.60, seed 2 | Global routing failed with congestion (GRT-0232); no layout |
+| `runs/optimization-30k-70-hook-20261206` | 70% / 0.60, two-swap repair | 2 slew + 1 capacitance violation at `_28177_/Y` after rebuild; antenna/DRC/LVS/timing clean (die 456,665 µm²) |
+| `runs/optimization-25k-68-d70-20261206` | 68% / 0.70 | Same PVT hold failure as density 0.65 (FF −0.001788 ns, SS −0.061472 ns, one endpoint each); density clamped to 0.72 in both; electrical/antenna/DRC/LVS clean (die 446,184 µm²) |
+| `runs/optimization-40k-59-d70-20261206` | 59% / 0.70 | 1 slew + 1 capacitance violation at `_34737_/Y`; antenna/DRC/LVS/timing clean (die 792,474 µm²) |
 
 All area numbers come from packaged `acceptance.json`
 (`geometry.die_area_um2`). No candidate is signoff or a proven optimum.
