@@ -9,14 +9,13 @@ coverage, and functional adapters remain unresolved.
 
 Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
-the repository queue (`containers/run.sh`). Current experiment: batch 9
-finished with 20k 78% and 35k 62% clean. 30k 70% and 40k 59% repairs each
-shifted to one new driver and have v2 probes queued. 25k 68% failed PVT hold
-identically at density 0.65 and 0.70 because the placer clamps both to the
-0.72 minimum feasible density. 16k 81% passed global routing but detailed
-routing never converged (stuck at 355 violations through 37 iterations for
-6.5 h) and was aborted to free the queue; effective placement density at
-16k 80% is already 0.84. Plan: `chip/doc/optimization_campaign.md`.
+the repository queue (`containers/run.sh`). Current experiment: batch 10
+finished with 30k 70% (v2 repair), 40k 59% (repair), and 25k 67% clean. 20k
+80% failed detailed placement legality at 13 overlaps, so 79% is the next
+probe. 35k 63% has one shared-driver repair queued. Effective placement
+density is clamped well above nominal for 16-30 kHz (0.84 at 16k 80%, 0.83 at
+20k 78%), so those rates are near their routing/legalization ceilings. Plan:
+`chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
 the smallest measured-clean candidate explored so far, not a proven optimum.
@@ -25,10 +24,10 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | ---: | ---: | --- | --- | ---: | ---: | ---: |
 | 16 kHz | 32/32 | `runs/optimization-16k-80-s2-em10-targeted-grt-20261205` | 80% / 0.60 | 288,814.88 | 570,092.95 | 49.3% |
 | 20 kHz | 40/40 | `runs/optimization-20k-78-hook-20261206` | 78% / 0.65 | 366,563.65 | 706,776.49 | 48.1% |
-| 25 kHz | 50/50 | `runs/optimization-25k-66-repair-20261206` | 66% / 0.65 | 459,460.29 | 752,174.60 | 38.9% |
-| 30 kHz | 60/60 | `runs/optimization-30k-68-hook-20261206` | 68% / 0.60 | 469,855.41 | 792,251.31 | 40.7% |
+| 25 kHz | 50/50 | `runs/optimization-25k-67-repair-20261206` | 67% / 0.65 | 452,720.39 | 752,174.60 | 39.8% |
+| 30 kHz | 60/60 | `runs/optimization-30k-70-hook-v2-20261206` | 70% / 0.60 | 456,665.09 | 792,251.31 | 42.4% |
 | 35 kHz | 70/70 | `runs/optimization-35k-62-d70-20261206` | 62% / 0.70 | 734,449.00 | 1,132,138.56 | 35.1% |
-| 40 kHz | 80/80 | `runs/optimization-40k-58-d70-20261206` | 58% / 0.70 | 805,955.06 | 1,163,345.60 | 30.7% |
+| 40 kHz | 80/80 | `runs/optimization-40k-59-d70-hook-20261206` | 59% / 0.70 | 792,473.84 | 1,163,345.60 | 31.9% |
 
 The 10% electrical margins cleared all five previously dirty points at their
 next utilization step, producing new clean bests for 20/25/30/35/40 kHz. Those
@@ -107,6 +106,8 @@ density-0.60 run is retained because its hold is better (+0.134 vs +0.124 ns).
 | `runs/optimization-25k-68-d70-20261206` | 68% / 0.70 | Same PVT hold failure as density 0.65 (FF −0.001788 ns, SS −0.061472 ns, one endpoint each); density clamped to 0.72 in both; electrical/antenna/DRC/LVS clean (die 446,184 µm²) |
 | `runs/optimization-40k-59-d70-20261206` | 59% / 0.70 | 1 slew + 1 capacitance violation at `_34737_/Y`; antenna/DRC/LVS/timing clean (die 792,474 µm²) |
 | `runs/optimization-16k-81-s2-20261206` | 81% / 0.60, seed 2 | Aborted after 6.5 h: detailed routing stuck at 355 violations across 37 optimization iterations; no layout (effective placement density 0.84 at 80%) |
+| `runs/optimization-20k-80-repair-20261206` | 80% / 0.65 | Detailed placement legality failed (DPL-0033: 13 overlaps + 13 padding); no layout |
+| `runs/optimization-35k-63-d70-20261206` | 63% / 0.70 | 17 slew + 1 capacitance violation on shared net `_18275_`; antenna/DRC/LVS/timing clean (die 722,959 µm²) |
 
 All area numbers come from packaged `acceptance.json`
 (`geometry.die_area_um2`). No candidate is signoff or a proven optimum.
