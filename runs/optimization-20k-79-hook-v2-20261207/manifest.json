@@ -43,11 +43,57 @@
         "PLACE_DENSITY=0.65",
         "final"
       ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-07T04:52:23.974676+00:00",
+      "log": "runs/optimization-20k-79-hook-v2-20261207/01-final.log",
       "started_utc": "2026-12-07T03:16:29.681512+00:00",
-      "status": "running",
+      "status": "passed",
       "target": "final"
+    },
+    {
+      "command": [
+        "/home/mechanism/projects/ANC_chip/containers/run.sh",
+        "make",
+        "-C",
+        "/OpenROAD-flow-scripts/flow",
+        "DESIGN_CONFIG=/work/runs/optimization-20k-79-hook-v2-20261207/inputs/config.mk",
+        "WORK_HOME=/work/runs/optimization-20k-79-hook-v2-20261207/work",
+        "FLOW_VARIANT=base",
+        "ANC_TAP_COUNT=40",
+        "CORE_UTILIZATION=79.0",
+        "PLACE_DENSITY=0.65",
+        "drc"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-07T06:28:43.801224+00:00",
+      "log": "runs/optimization-20k-79-hook-v2-20261207/02-drc.log",
+      "started_utc": "2026-12-07T04:52:24.069926+00:00",
+      "status": "passed",
+      "target": "drc"
+    },
+    {
+      "command": [
+        "/home/mechanism/projects/ANC_chip/containers/run.sh",
+        "make",
+        "-C",
+        "/OpenROAD-flow-scripts/flow",
+        "DESIGN_CONFIG=/work/runs/optimization-20k-79-hook-v2-20261207/inputs/config.mk",
+        "WORK_HOME=/work/runs/optimization-20k-79-hook-v2-20261207/work",
+        "FLOW_VARIANT=base",
+        "ANC_TAP_COUNT=40",
+        "CORE_UTILIZATION=79.0",
+        "PLACE_DENSITY=0.65",
+        "lvs"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-07T06:29:46.656991+00:00",
+      "log": "runs/optimization-20k-79-hook-v2-20261207/03-lvs.log",
+      "started_utc": "2026-12-07T06:28:43.900738+00:00",
+      "status": "passed",
+      "target": "lvs"
     }
   ],
+  "physical_signoff": "not-established",
   "provenance": {
     "commit": "b636c6adbdea57c4b138f716f43be3297996c149",
     "image_id": "8f6b11316e9a5bda65fea46e7631454f1f3a3f6806204639e04de1ccb95682ad",
