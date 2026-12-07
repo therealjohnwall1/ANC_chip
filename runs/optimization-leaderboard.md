@@ -129,6 +129,7 @@ not a lever for recovering points that fail after legalization.
 | `runs/optimization-40k-61-d70-hook-20261207` | 61% / 0.70, two-swap repair | Repair cleared most electrical but left 2 slew + 1 capacitance at `_35862_/Y`; SS hold fails at one endpoint (-0.0339 ns); die 766,842 µm² |
 | `runs/optimization-35k-65-d70-20261207` | 65% / 0.70 | 2 slew + 1 capacitance violation at `_35959_/Y` (`a211oi_1`); antenna/DRC/LVS/timing clean (die 701,021 µm²) |
 | `runs/optimization-20k-795-hook-v3-20261207` | 79.5% / 0.65, one-swap repair | Aborted after 2.8 h: detailed routing stuck at 4 violations through 60 stubborn-tile iterations. The hook mistakenly kept only the newest swap instead of the cumulative three, so this build is not the intended repair; no layout |
+| `runs/optimization-16k-805-s2-20261207` | 80.5% / 0.60, seed 2 with 80% hook | Hook guard refused at GRT: expected `_26307_=nor2_2`, found `nor2_1` because margin repair chose different drives at this utilization; no layout |
 | `runs/optimization-20k-795-hook-v4-20261207` | 79.5% / 0.65, three-swap cumulative repair | Rebuild moved the cluster to `_29822_/Y` (18 slew + 1 capacitance, incl. `ANTENNA_13/DIODE`) plus a marginal `_29570_/Y`; antenna/DRC/LVS/timing clean (die 359,784 µm²) |
 
 All area numbers come from packaged `acceptance.json`
