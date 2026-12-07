@@ -9,11 +9,12 @@ coverage, and functional adapters remain unresolved.
 
 Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
-the repository queue (`containers/run.sh`). Current experiment: batch 11
-finished with 35k 63% (repair) and 30k 72% clean, giving new bests of 722,959
-and 444,202 µm². 40k 60% and 20k 79% each missed only a single-driver
-electrical cluster, and in-memory probes confirmed one upsizing clears both;
-their repaired rebuilds lead batch 12. 25k 68% with seed 1 reproduced a
+the repository queue (`containers/run.sh`). Current experiment: batch 12
+landed 30k 74% clean at 432,411 µm², the new 30k best. Four other candidates
+each exposed exactly one residual single-driver cluster, and in-memory probes
+confirmed one upsizing per point clears them all: 20k 79% (second driver),
+40k 60% (second driver), 35k 64%, and 25k 67.5%. Their repaired rebuilds lead
+batch 13, together with the 30k 76% step. 25k 68% with seed 1 reproduced a
 byte-identical `6_final.odb` and the identical PVT hold slack, so that point
 cannot be recovered by seeding. Effective placement density is clamped well
 above nominal for 16-30 kHz (0.84 at 16k 80%, 0.83 at 20k 78%), so those rates
@@ -28,7 +29,7 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | 16 kHz | 32/32 | `runs/optimization-16k-80-s2-em10-targeted-grt-20261205` | 80% / 0.60 | 288,814.88 | 570,092.95 | 49.3% |
 | 20 kHz | 40/40 | `runs/optimization-20k-78-hook-20261206` | 78% / 0.65 | 366,563.65 | 706,776.49 | 48.1% |
 | 25 kHz | 50/50 | `runs/optimization-25k-67-repair-20261206` | 67% / 0.65 | 452,720.39 | 752,174.60 | 39.8% |
-| 30 kHz | 60/60 | `runs/optimization-30k-72-repair-20261206` | 72% / 0.60 | 444,202.26 | 792,251.31 | 43.9% |
+| 30 kHz | 60/60 | `runs/optimization-30k-74-repair-20261206` | 74% / 0.60 | 432,411.46 | 792,251.31 | 45.4% |
 | 35 kHz | 70/70 | `runs/optimization-35k-63-d70-hook-20261206` | 63% / 0.70 | 722,959.07 | 1,132,138.56 | 36.1% |
 | 40 kHz | 80/80 | `runs/optimization-40k-59-d70-hook-20261206` | 59% / 0.70 | 792,473.84 | 1,163,345.60 | 31.9% |
 
@@ -117,6 +118,10 @@ not a lever for recovering points that fail after legalization.
 | `runs/optimization-25k-68-s1-20261206` | 68% / 0.65, seed 1 | Same PVT hold failure as the default seed; `6_final.odb` is byte-identical (GPL deterministic despite `-random_seed 1`); die 446,184 µm² |
 | `runs/optimization-40k-60-d70-20261206` | 60% / 0.70 | 1 slew + 1 capacitance violation at `_34645_/Y`; antenna/DRC/LVS/timing clean (die 779,451 µm²) |
 | `runs/optimization-20k-79-repair-20261206` | 79% / 0.65 | 3 slew + 1 capacitance violation at `_24880_/Y` feeding `_24881_/B`, `_25002_/A2`; antenna/DRC/LVS/timing clean (die 362,013 µm²) |
+| `runs/optimization-40k-60-d70-hook-20261206` | 60% / 0.70, one-swap repair | 2 slew + 1 capacitance violation at `_34606_/Y` after rebuild; antenna/DRC/LVS/timing clean (die 779,451 µm²) |
+| `runs/optimization-20k-79-repair-hook-20261206` | 79% / 0.65, one-swap repair | 1 capacitance violation at `_29430_/Y` after rebuild; antenna/DRC/LVS/timing clean (die 362,013 µm²) |
+| `runs/optimization-35k-64-d70-20261206` | 64% / 0.70 | 17 slew + 1 capacitance violation on shared net driven by `_38913_/Y`; antenna/DRC/LVS/timing clean (die 711,821 µm²) |
+| `runs/optimization-25k-675-repair-20261206` | 67.5% / 0.65 | 20 slew + 1 capacitance violation on shared net driven by `_31201_/Y`; antenna/DRC/LVS/timing clean (die 449,429 µm²) |
 
 All area numbers come from packaged `acceptance.json`
 (`geometry.die_area_um2`). No candidate is signoff or a proven optimum.
