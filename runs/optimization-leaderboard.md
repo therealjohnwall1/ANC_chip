@@ -9,15 +9,17 @@ coverage, and functional adapters remain unresolved.
 
 Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
-the repository queue (`containers/run.sh`). Current experiment: batch 14
-already landed the 30k 76% repair clean at **421,240 µm²**, a new 30k best.
-The 20k 79.5% step built to 359,784 µm² and missed only one shared tap
-cluster (19 slew/capacitance entries at `_29757_/Y` plus `_29722_/Y`, both
-`nor2_2`); an upsizing probe is queued. Batch 14 continues with 40k 61% (in
-DRC), 35k 65%, 25k 67.75%, and 16k 80.5% seed 2 using the validated 16k hook.
-Effective placement density is clamped well above nominal for 16-30 kHz
-(0.84 at 16k 80%, 0.83 at 20k 78%), so those rates are near their
-routing/legalization ceilings. Plan: `chip/doc/optimization_campaign.md`.
+the repository queue (`containers/run.sh`). Current experiment: 30k 76% and
+35k 65% are clean at **421,240** and **701,021 µm²**, and 25k 67.75% is clean
+at **447,795 µm²**, all new rate bests. 20k 79.5% builds to 359,784 µm²; each
+cumulative repair rebuild moved the single tap-decoder cluster one driver
+over (`_29757_`/`_29722_` → `_29873_` → `_29822_`/`_29570_`), and a five-swap
+v5 is staged. 40k 61% is a proven SS hold wall at one input endpoint
+(60.5% is the next step). Batch 19 probes 30k 78% and 35k 66%; 16k 80.5%
+seed 2 runs in parallel queue order. Effective placement density is clamped
+well above nominal for 16-30 kHz (0.84 at 16k 80%, 0.83 at 20k 78%), so those
+rates are near their routing/legalization ceilings. Plan:
+`chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
 the smallest measured-clean candidate explored so far, not a proven optimum.
@@ -26,9 +28,9 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | ---: | ---: | --- | --- | ---: | ---: | ---: |
 | 16 kHz | 32/32 | `runs/optimization-16k-80-s2-em10-targeted-grt-20261205` | 80% / 0.60 | 288,814.88 | 570,092.95 | 49.3% |
 | 20 kHz | 40/40 | `runs/optimization-20k-79-hook-v2-20261207` | 79% / 0.65 | 362,012.81 | 706,776.49 | 48.8% |
-| 25 kHz | 50/50 | `runs/optimization-25k-675-hook-20261207` | 67.5% / 0.65 | 449,429.46 | 752,174.60 | 40.2% |
+| 25 kHz | 50/50 | `runs/optimization-25k-6775-repair-20261207` | 67.75% / 0.65 | 447,795.18 | 752,174.60 | 40.5% |
 | 30 kHz | 60/60 | `runs/optimization-30k-76-hook-20261207` | 76% / 0.60 | 421,239.94 | 792,251.31 | 46.8% |
-| 35 kHz | 70/70 | `runs/optimization-35k-64-d70-hook-20261207` | 64% / 0.70 | 711,821.25 | 1,132,138.56 | 37.1% |
+| 35 kHz | 70/70 | `runs/optimization-35k-65-d70-hook-20261207` | 65% / 0.70 | 701,021.05 | 1,132,138.56 | 38.1% |
 | 40 kHz | 80/80 | `runs/optimization-40k-60-d70-hook-v2-20261207` | 60% / 0.70 | 779,450.61 | 1,163,345.60 | 33.0% |
 
 The 10% electrical margins cleared all five previously dirty points at their
@@ -122,6 +124,12 @@ not a lever for recovering points that fail after legalization.
 | `runs/optimization-25k-675-repair-20261206` | 67.5% / 0.65 | 20 slew + 1 capacitance violation on shared net driven by `_31201_/Y`; antenna/DRC/LVS/timing clean (die 449,429 µm²) |
 | `runs/optimization-30k-76-repair-20261207` | 76% / 0.60 | 2 slew + 1 capacitance violation at `_28917_/Y` feeding `_28918_/B1`; antenna/DRC/LVS/timing clean (die 421,240 µm²) |
 | `runs/optimization-20k-795-repair-20261207` | 79.5% / 0.65 | 17 slew + 2 capacitance violations on one shared net driven by `_29757_/Y` (plus `_29722_/Y`); antenna/DRC/LVS/timing clean (die 359,784 µm²) |
+| `runs/optimization-20k-795-hook-20261207` | 79.5% / 0.65, two-swap repair | Rebuild moved the cluster: 17 slew + 1 capacitance at `_29873_/Y` (single driver); antenna/DRC/LVS/timing clean (die 359,784 µm²) |
+| `runs/optimization-40k-61-d70-20261207` | 61% / 0.70 | 5 slew + 2 capacitance violations at `_34992_/Y` (incl. `ANTENNA_18/DIODE`) and `_35085_/Y`, both `nor3_1`; antenna/DRC/LVS clean, but SS hold fails at one endpoint (-0.0197 ns), so this point is hold-infeasible (die 766,842 µm²) |
+| `runs/optimization-40k-61-d70-hook-20261207` | 61% / 0.70, two-swap repair | Repair cleared most electrical but left 2 slew + 1 capacitance at `_35862_/Y`; SS hold fails at one endpoint (-0.0339 ns); die 766,842 µm² |
+| `runs/optimization-35k-65-d70-20261207` | 65% / 0.70 | 2 slew + 1 capacitance violation at `_35959_/Y` (`a211oi_1`); antenna/DRC/LVS/timing clean (die 701,021 µm²) |
+| `runs/optimization-20k-795-hook-v3-20261207` | 79.5% / 0.65, one-swap repair | Aborted after 2.8 h: detailed routing stuck at 4 violations through 60 stubborn-tile iterations. The hook mistakenly kept only the newest swap instead of the cumulative three, so this build is not the intended repair; no layout |
+| `runs/optimization-20k-795-hook-v4-20261207` | 79.5% / 0.65, three-swap cumulative repair | Rebuild moved the cluster to `_29822_/Y` (18 slew + 1 capacitance, incl. `ANTENNA_13/DIODE`) plus a marginal `_29570_/Y`; antenna/DRC/LVS/timing clean (die 359,784 µm²) |
 
 All area numbers come from packaged `acceptance.json`
 (`geometry.die_area_um2`). No candidate is signoff or a proven optimum.
