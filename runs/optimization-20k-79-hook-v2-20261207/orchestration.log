@@ -1,0 +1,2 @@
+2026-12-07T03:16:29Z BEGIN clean-build candidate rate=20000 util=79.0 density=0.65 image=8f6b11316e9a5bda65fea46e7631454f1f3a3f6806204639e04de1ccb95682ad cpus=auto memory=0
+2026-12-07T03:16:29Z START final: python3 scripts/pd_campaign.py --rate 20000 --tap-policy span2ms --run-dir runs/optimization-20k-79-hook-v2-20261207 --utilization 79.0 --density 0.65 --post-global-route-tcl chip/syn/campaign/post_global_route_repair_20k_79_v2.tcl --target final

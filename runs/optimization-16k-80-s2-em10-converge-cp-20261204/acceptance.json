@@ -1,0 +1,389 @@
+{
+  "artifacts": {
+    "cdl": {
+      "bytes": 2174791,
+      "encoding": "identity",
+      "path": "artifacts/6_final.cdl",
+      "sha256": "5f837a5211a2d158518b60ec35a123eab90a9a8de86c1690a1457f551a1eb4e8",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.cdl",
+      "source_sha256": "5f837a5211a2d158518b60ec35a123eab90a9a8de86c1690a1457f551a1eb4e8",
+      "status": "packaged"
+    },
+    "def": {
+      "bytes": 1570823,
+      "encoding": "gzip",
+      "path": "artifacts/6_final.def.gz",
+      "sha256": "1c9b00fda772c1db28b1a278a484c713141c9df3798db748d3576aed20d04e9a",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.def",
+      "source_sha256": "12e4dec3efbb07effb6729cbd98fd88b1de2a16140d81a539f4a46e29444e0c5",
+      "status": "packaged"
+    },
+    "gds": {
+      "bytes": 3277868,
+      "encoding": "gzip",
+      "path": "artifacts/6_final.gds.gz",
+      "sha256": "42767a59f9aa19dd84a59ad9ebfbaf642b50e6380fce4199dc4bcb3d34039685",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.gds",
+      "source_sha256": "355f3359b1325ef310104057d0684459abef189c7a077f2a4ee39244380939bf",
+      "status": "packaged"
+    },
+    "lef": {
+      "bytes": 8546,
+      "encoding": "identity",
+      "path": "artifacts/tt_um_anchor.lef",
+      "sha256": "8307576fc5367997d43e35cc146e7457fbd6a0118d930c7451d8a4a253375194",
+      "source": "work/results/sky130hd/tt_um_anchor/base/tt_um_anchor.lef",
+      "source_sha256": "8307576fc5367997d43e35cc146e7457fbd6a0118d930c7451d8a4a253375194",
+      "status": "packaged"
+    },
+    "netlist": {
+      "bytes": 2598476,
+      "encoding": "identity",
+      "path": "artifacts/6_final.v",
+      "sha256": "19c2f4cc790eacfbda50a72eb77c99b727c805203bd7cb4e129f90f0523ba0e2",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.v",
+      "source_sha256": "19c2f4cc790eacfbda50a72eb77c99b727c805203bd7cb4e129f90f0523ba0e2",
+      "status": "packaged"
+    },
+    "sdc": {
+      "bytes": 11163,
+      "encoding": "identity",
+      "path": "artifacts/6_final.sdc",
+      "sha256": "01215727ba8499bb9ae95ae868b527e166a94adaa1d4b6f763d410e022469430",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.sdc",
+      "source_sha256": "01215727ba8499bb9ae95ae868b527e166a94adaa1d4b6f763d410e022469430",
+      "status": "packaged"
+    },
+    "spef": {
+      "bytes": 7107795,
+      "encoding": "gzip",
+      "path": "artifacts/6_final.spef.gz",
+      "sha256": "7103b88ad641ddbb14242ac5e008ab382b033d3d5f3ec90d764a5656c7e6a41c",
+      "source": "work/results/sky130hd/tt_um_anchor/base/6_final.spef",
+      "source_sha256": "ebd8ddf1096fad677a7b62827f9c3c31f872f59a2c5b85565298b49c1ac166da",
+      "status": "packaged"
+    }
+  },
+  "checks": {
+    "antenna": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "72df78b4c6b8e71ea4c962d61119cf8b1f0c55c4734c109897544daf16cc8709"
+        }
+      ],
+      "reason": "zero violating nets under loaded LEF antenna rules",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules",
+      "status": "passed"
+    },
+    "closed_loop": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "datapath_throughput": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "drc": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/6_drc.lyrdb.gz",
+          "sha256": "2926a2ebabe99450ddd683094472f9e21757a044707b39855f58bff727d43846"
+        }
+      ],
+      "marker_count": 713,
+      "reason": "713 actual markers in KLayout database; available deck only",
+      "scope": "Available ORFS deck, not foundry signoff; inspect deck options",
+      "status": "failed"
+    },
+    "electrical": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "72df78b4c6b8e71ea4c962d61119cf8b1f0c55c4734c109897544daf16cc8709"
+        }
+      ],
+      "reason": "zero max slew/capacitance/fanout violations under loaded library/SDC limits",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules",
+      "status": "passed"
+    },
+    "extracted_hold": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "72df78b4c6b8e71ea4c962d61119cf8b1f0c55c4734c109897544daf16cc8709"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-parasitics.rpt",
+          "sha256": "85457c30577ac95238a1627b4e99e8d3a2c492ec7a41c2373bcc28ecaa159138"
+        }
+      ],
+      "reason": "363 drivers lack extracted parasitics; timed input/output/clock sink coverage is unproven",
+      "status": "blocked"
+    },
+    "extracted_setup": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "72df78b4c6b8e71ea4c962d61119cf8b1f0c55c4734c109897544daf16cc8709"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-parasitics.rpt",
+          "sha256": "85457c30577ac95238a1627b4e99e8d3a2c492ec7a41c2373bcc28ecaa159138"
+        }
+      ],
+      "reason": "363 drivers lack extracted parasitics; timed input/output/clock sink coverage is unproven",
+      "status": "blocked"
+    },
+    "floorplan": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "72df78b4c6b8e71ea4c962d61119cf8b1f0c55c4734c109897544daf16cc8709"
+        }
+      ],
+      "reason": "positive die/core bounds, cells inside core, placed pins inside die, check_placement completed",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules",
+      "status": "passed"
+    },
+    "golden": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "lvs": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/logs/6_lvs.log",
+          "sha256": "912ff5eb5f7ad20cf0d4d6a68c0e02650d150dd4f737e1744f215700779d4e97"
+        }
+      ],
+      "reason": "positive LVS log lacks immutable execution and input binding",
+      "scope": "Available ORFS comparison/extraction deck only",
+      "status": "blocked"
+    },
+    "power_connectivity": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "72df78b4c6b8e71ea4c962d61119cf8b1f0c55c4734c109897544daf16cc8709"
+        }
+      ],
+      "reason": "all typed supply nets pass check_power_grid; no null supply ITerms",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules",
+      "status": "passed"
+    },
+    "pvt_hold_ff": {
+      "corner": "ff",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ff.tsv",
+          "sha256": "e9b19f9db966eaa2fa8b23bf46f1d4a547afe699971f0847bc1b44bb7c847d79"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ff-parasitics.rpt",
+          "sha256": "85457c30577ac95238a1627b4e99e8d3a2c492ec7a41c2373bcc28ecaa159138"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "PVT ff: loaded liberty identity not proven",
+      "scope": "single extracted 6_final.spef with ff liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__ff_n40C_1v95.lib); one RC corner only, not full multi-corner max/min RC",
+      "status": "blocked"
+    },
+    "pvt_hold_ss": {
+      "corner": "ss",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ss.tsv",
+          "sha256": "b0cbfade02bb1c6cd11f387661a29d8fc698dbb22c85eb0d96b66f1079d0f071"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ss-parasitics.rpt",
+          "sha256": "85457c30577ac95238a1627b4e99e8d3a2c492ec7a41c2373bcc28ecaa159138"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "PVT ss: loaded liberty identity not proven",
+      "scope": "single extracted 6_final.spef with ss liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__ss_100C_1v60.lib); one RC corner only, not full multi-corner max/min RC",
+      "status": "blocked"
+    },
+    "pvt_hold_tt": {
+      "corner": "tt",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-tt.tsv",
+          "sha256": "f071e0cf61a298c0cfc066af3270e19efcfeeeaa0378c217bd3e6f3d70e4dfa5"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-tt-parasitics.rpt",
+          "sha256": "85457c30577ac95238a1627b4e99e8d3a2c492ec7a41c2373bcc28ecaa159138"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "PVT tt: loaded liberty identity not proven",
+      "scope": "single extracted 6_final.spef with tt liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__tt_025C_1v80.lib); one RC corner only, not full multi-corner max/min RC",
+      "status": "blocked"
+    },
+    "pvt_setup_ff": {
+      "corner": "ff",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ff.tsv",
+          "sha256": "e9b19f9db966eaa2fa8b23bf46f1d4a547afe699971f0847bc1b44bb7c847d79"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ff-parasitics.rpt",
+          "sha256": "85457c30577ac95238a1627b4e99e8d3a2c492ec7a41c2373bcc28ecaa159138"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "PVT ff: loaded liberty identity not proven",
+      "scope": "single extracted 6_final.spef with ff liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__ff_n40C_1v95.lib); one RC corner only, not full multi-corner max/min RC",
+      "status": "blocked"
+    },
+    "pvt_setup_ss": {
+      "corner": "ss",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ss.tsv",
+          "sha256": "b0cbfade02bb1c6cd11f387661a29d8fc698dbb22c85eb0d96b66f1079d0f071"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-ss-parasitics.rpt",
+          "sha256": "85457c30577ac95238a1627b4e99e8d3a2c492ec7a41c2373bcc28ecaa159138"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "PVT ss: loaded liberty identity not proven",
+      "scope": "single extracted 6_final.spef with ss liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__ss_100C_1v60.lib); one RC corner only, not full multi-corner max/min RC",
+      "status": "blocked"
+    },
+    "pvt_setup_tt": {
+      "corner": "tt",
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-tt.tsv",
+          "sha256": "f071e0cf61a298c0cfc066af3270e19efcfeeeaa0378c217bd3e6f3d70e4dfa5"
+        },
+        {
+          "path": "reports/physical/raw/reports/verify-pvt-tt-parasitics.rpt",
+          "sha256": "85457c30577ac95238a1627b4e99e8d3a2c492ec7a41c2373bcc28ecaa159138"
+        }
+      ],
+      "lib_count": "1",
+      "reason": "PVT tt: loaded liberty identity not proven",
+      "scope": "single extracted 6_final.spef with tt liberty (/opt/anchor-pdk/timing/sky130_fd_sc_hd__tt_025C_1v80.lib); one RC corner only, not full multi-corner max/min RC",
+      "status": "blocked"
+    },
+    "routed_connectivity": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "72df78b4c6b8e71ea4c962d61119cf8b1f0c55c4734c109897544daf16cc8709"
+        }
+      ],
+      "reason": "unrouted nets or ODB disconnected flags",
+      "status": "failed"
+    },
+    "rtl_dv": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "spi_throughput": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "synthesized_behavior": {
+      "evidence": [],
+      "reason": "functional evidence must be integrated by campaign owner",
+      "status": "not-run"
+    },
+    "unconstrained_paths": {
+      "evidence": [
+        {
+          "path": "reports/physical/raw/reports/verify.tsv",
+          "sha256": "72df78b4c6b8e71ea4c962d61119cf8b1f0c55c4734c109897544daf16cc8709"
+        }
+      ],
+      "reason": "all OpenSTA check_setup checks clear",
+      "scope": "ORFS loaded libraries; final extracted SPEF; platform RC rules",
+      "status": "passed"
+    }
+  },
+  "clock_hz": 25000000,
+  "configuration": {
+    "clock_hz": 25000000,
+    "core_utilization_percent": 80.0,
+    "minimum_cycles_per_sample": 1562,
+    "place_density": 0.6,
+    "platform": "sky130hd",
+    "sample_hz": 16000,
+    "shat_taps": 32,
+    "tap_policy": "span2ms",
+    "tile_count": null,
+    "tile_note": "No shuttle-specific tile envelope has been selected.",
+    "top": "tt_um_anchor",
+    "w_taps": 32
+  },
+  "generated_utc": "2026-12-05T11:35:55.569257+00:00",
+  "geometry": {
+    "core_area_um2": 274102.88639999996,
+    "die_area_um2": 288814.882225,
+    "instance_count": 31257
+  },
+  "limitations": [
+    "Packaging hashes are integrity evidence, not verification verdicts.",
+    "Functional checks require independent campaign evidence.",
+    "Routed connectivity is established only by a positive full-layout LVS match bound to the packaged GDS/CDL; ODB wire presence alone is insufficient.",
+    "Timing covers loaded libraries/RC model only, not foundry signoff.",
+    "KLayout deck scope/options must be reviewed; cached DRC deck disables FEOL (BEOL and offgrid stay enabled).",
+    "PVT STA (when present) is three single-RC SPEF corners, not full multi-corner max/min RC."
+  ],
+  "metric_issues": [],
+  "metrics": {
+    "final_cell_area_um2": {
+      "key": "finish__design__instance__area__stdcell",
+      "source": "6_report.json",
+      "value": 236432.0
+    },
+    "hold_violating_endpoints": {
+      "key": "finish__timing__drv__hold_violation_count",
+      "source": "6_report.json",
+      "value": 0
+    },
+    "hold_worst_slack_ns": {
+      "key": "finish__timing__hold__ws",
+      "source": "6_report.json",
+      "value": 0.129732
+    },
+    "setup_violating_endpoints": {
+      "key": "finish__timing__drv__setup_violation_count",
+      "source": "6_report.json",
+      "value": 0
+    },
+    "setup_worst_slack_ns": {
+      "key": "finish__timing__setup__ws",
+      "source": "6_report.json",
+      "value": 21.7532
+    },
+    "synthesis_cell_area_um2": {
+      "key": "synth__design__instance__area",
+      "source": "1_synth.json",
+      "value": 220848.0
+    },
+    "synthesis_instance_count": {
+      "key": "synth__design__instance__count",
+      "source": "1_synth.json",
+      "value": 17030
+    }
+  },
+  "physical_signoff": "not-established",
+  "provenance_issues": [],
+  "schema_version": 1,
+  "status": "partial",
+  "top": "tt_um_anchor"
+}

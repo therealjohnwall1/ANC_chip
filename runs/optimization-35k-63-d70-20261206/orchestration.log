@@ -1,0 +1,23 @@
+2026-12-06T18:45:17Z BEGIN clean-build candidate rate=35000 util=63.0 density=0.70 image=8f6b11316e9a5bda65fea46e7631454f1f3a3f6806204639e04de1ccb95682ad cpus=auto memory=0
+2026-12-06T18:45:17Z START final: python3 scripts/pd_campaign.py --rate 35000 --tap-policy span2ms --run-dir runs/optimization-35k-63-d70-20261206 --utilization 63.0 --density 0.70 --target final
+2026-12-06T19:01:51Z END   final: exit=0
+2026-12-06T19:01:51Z START drc: python3 scripts/pd_campaign.py --rate 35000 --tap-policy span2ms --run-dir runs/optimization-35k-63-d70-20261206 --utilization 63.0 --density 0.70 --resume --target drc
+2026-12-06T19:06:09Z END   drc: exit=0
+2026-12-06T19:06:09Z START lvs: python3 scripts/pd_campaign.py --rate 35000 --tap-policy span2ms --run-dir runs/optimization-35k-63-d70-20261206 --utilization 63.0 --density 0.70 --resume --target lvs
+2026-12-06T19:09:41Z END   lvs: exit=0
+2026-12-06T19:09:41Z START verify: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-35k-63-d70-20261206/inputs/config.mk WORK_HOME=/work/runs/optimization-35k-63-d70-20261206/work FLOW_VARIANT=base run RUN_SCRIPT=/work/chip/syn/campaign/verify.tcl RUN_LOG_NAME_STEM=verify
+2026-12-06T19:10:06Z END   verify: exit=0
+2026-12-06T19:10:06Z START pvt-tt: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-35k-63-d70-20261206/inputs/config.mk WORK_HOME=/work/runs/optimization-35k-63-d70-20261206/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__tt_025C_1v80.lib PVT_NAME=tt run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-tt
+2026-12-06T19:10:25Z END   pvt-tt: exit=0
+2026-12-06T19:10:25Z START pvt-ss: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-35k-63-d70-20261206/inputs/config.mk WORK_HOME=/work/runs/optimization-35k-63-d70-20261206/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__ss_100C_1v60.lib PVT_NAME=ss run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-ss
+2026-12-06T19:10:44Z END   pvt-ss: exit=0
+2026-12-06T19:10:44Z START pvt-ff: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-35k-63-d70-20261206/inputs/config.mk WORK_HOME=/work/runs/optimization-35k-63-d70-20261206/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__ff_n40C_1v95.lib PVT_NAME=ff run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-ff
+2026-12-06T19:11:03Z END   pvt-ff: exit=0
+2026-12-06T19:11:03Z START generate-abstract: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-35k-63-d70-20261206/inputs/config.mk WORK_HOME=/work/runs/optimization-35k-63-d70-20261206/work FLOW_VARIANT=base generate_abstract
+2026-12-06T19:11:16Z END   generate-abstract: exit=0
+2026-12-06T19:11:16Z START package: python3 scripts/physical_reports.py --run-dir runs/optimization-35k-63-d70-20261206
+2026-12-06T19:11:27Z END   package: exit=0
+2026-12-06T19:11:27Z START gate: python3 scripts/check_acceptance.py runs/optimization-35k-63-d70-20261206/acceptance.json
+2026-12-06T19:11:27Z END   gate: exit=1
+2026-12-06T19:11:27Z WARN acceptance not established; inspect failed and blocked checks
+2026-12-06T19:11:27Z DONE run: runs/optimization-35k-63-d70-20261206 electrical_status: failed electrical_violations: 18 antenna_status: passed antenna_violations: 0 drc_marker_count: 0 lvs_netlists_match_log: reports/physical/raw/logs/6_lvs.log physical_signoff: not-established evidence_error: electrical.slew: expected zero, got '17' evidence_error: electrical.capacitance: expected zero, got '1' evidence_error: electrical report contains 18 violations evidence_error: acceptance electrical status is not passed evidence_error: acceptance measured failure electrical: 18 slew/capacitance/fanout violations evidence_error: base verification measured failure: electrical.status HARDWARE_CLEAN: NO note: measured-clean only; FEOL DRC, bound LVS, blocked timing/PVT coverage and functional checks remain separate evidence gaps. 

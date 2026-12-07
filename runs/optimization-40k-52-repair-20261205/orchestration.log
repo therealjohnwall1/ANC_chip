@@ -1,0 +1,23 @@
+2026-12-05T15:18:29Z BEGIN clean-build candidate rate=40000 util=52.0 density=0.60 image=8f6b11316e9a5bda65fea46e7631454f1f3a3f6806204639e04de1ccb95682ad cpus=auto memory=0
+2026-12-05T15:18:29Z START final: python3 scripts/pd_campaign.py --rate 40000 --tap-policy span2ms --run-dir runs/optimization-40k-52-repair-20261205 --utilization 52.0 --density 0.60 --target final
+2026-12-05T15:34:44Z END   final: exit=0
+2026-12-05T15:34:44Z START drc: python3 scripts/pd_campaign.py --rate 40000 --tap-policy span2ms --run-dir runs/optimization-40k-52-repair-20261205 --utilization 52.0 --density 0.60 --resume --target drc
+2026-12-05T15:39:42Z END   drc: exit=0
+2026-12-05T15:39:42Z START lvs: python3 scripts/pd_campaign.py --rate 40000 --tap-policy span2ms --run-dir runs/optimization-40k-52-repair-20261205 --utilization 52.0 --density 0.60 --resume --target lvs
+2026-12-05T15:44:46Z END   lvs: exit=0
+2026-12-05T15:44:46Z START verify: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-40k-52-repair-20261205/inputs/config.mk WORK_HOME=/work/runs/optimization-40k-52-repair-20261205/work FLOW_VARIANT=base run RUN_SCRIPT=/work/chip/syn/campaign/verify.tcl RUN_LOG_NAME_STEM=verify
+2026-12-05T15:45:12Z END   verify: exit=0
+2026-12-05T15:45:12Z START pvt-tt: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-40k-52-repair-20261205/inputs/config.mk WORK_HOME=/work/runs/optimization-40k-52-repair-20261205/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__tt_025C_1v80.lib PVT_NAME=tt run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-tt
+2026-12-05T15:45:31Z END   pvt-tt: exit=0
+2026-12-05T15:45:31Z START pvt-ss: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-40k-52-repair-20261205/inputs/config.mk WORK_HOME=/work/runs/optimization-40k-52-repair-20261205/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__ss_100C_1v60.lib PVT_NAME=ss run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-ss
+2026-12-05T15:45:50Z END   pvt-ss: exit=0
+2026-12-05T15:45:50Z START pvt-ff: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-40k-52-repair-20261205/inputs/config.mk WORK_HOME=/work/runs/optimization-40k-52-repair-20261205/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__ff_n40C_1v95.lib PVT_NAME=ff run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-ff
+2026-12-05T15:46:10Z END   pvt-ff: exit=0
+2026-12-05T15:46:10Z START generate-abstract: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-40k-52-repair-20261205/inputs/config.mk WORK_HOME=/work/runs/optimization-40k-52-repair-20261205/work FLOW_VARIANT=base generate_abstract
+2026-12-05T15:46:23Z END   generate-abstract: exit=0
+2026-12-05T15:46:23Z START package: python3 scripts/physical_reports.py --run-dir runs/optimization-40k-52-repair-20261205
+2026-12-05T15:46:35Z END   package: exit=0
+2026-12-05T15:46:35Z START gate: python3 scripts/check_acceptance.py runs/optimization-40k-52-repair-20261205/acceptance.json
+2026-12-05T15:46:35Z END   gate: exit=1
+2026-12-05T15:46:35Z WARN acceptance not established; inspect failed and blocked checks
+2026-12-05T15:46:35Z DONE run: runs/optimization-40k-52-repair-20261205 electrical_status: passed electrical_violations: 0 antenna_status: passed antenna_violations: 0 drc_marker_count: 0 lvs_netlists_match_log: reports/physical/raw/logs/6_lvs.log physical_signoff: not-established HARDWARE_CLEAN: YES note: measured-clean only; FEOL DRC, bound LVS, blocked timing/PVT coverage and functional checks remain separate evidence gaps. 

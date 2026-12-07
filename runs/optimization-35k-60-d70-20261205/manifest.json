@@ -1,0 +1,130 @@
+{
+  "configuration": {
+    "clock_hz": 25000000,
+    "core_utilization_percent": 60.0,
+    "minimum_cycles_per_sample": 714,
+    "place_density": 0.7,
+    "platform": "sky130hd",
+    "sample_hz": 35000,
+    "shat_taps": 70,
+    "tap_policy": "span2ms",
+    "tile_count": null,
+    "tile_note": "No shuttle-specific tile envelope has been selected.",
+    "top": "tt_um_anchor",
+    "w_taps": 70
+  },
+  "input_sha256": {
+    "inputs/config.mk": "34a26bda4b4363428e617b1d5388ead52ff97255217405c60f25f3c3cd2781a1",
+    "inputs/constraint.sdc": "6f1a479d36319e2f578531d9d0cc66ad5976ea6d11e841e63e06aaff50bdfa0f",
+    "inputs/rtl/anchor_top.sv": "0e3161ad3b78505a344b4e6da8fc9d452874b91e7b2302a1656a308c5090d20c",
+    "inputs/rtl/anti_noise.sv": "a73f5fe17c3a9c351849da6a5bf284bafe24f6a78a3f0366a42ea675e6b2d7a5",
+    "inputs/rtl/error_block.sv": "e9bda57a286ee66c2a9ab75a000fcb25827fe23dbd3d9bc55755b1d74898f090",
+    "inputs/rtl/mmio_regs.sv": "444eab78e98d01a322ac5be3936a5f36822fedb85f88eeed14ea0ba3e5ba502c",
+    "inputs/rtl/pkg/globals.sv": "1f23751d5b1b43820edf2fd6ec206d0dd32ab98fec675fb0a141a582db984f4c",
+    "inputs/rtl/regfile.sv": "9bcb0a423bc67cdcf76244b122225ff26b6b3f2a7851a71b5bbe646422d0e75b",
+    "inputs/rtl/s_hat_fir.sv": "831d6e4f63880be02b6828a63648786e6ba1f5fdf0deca52c0afab31431ae236",
+    "inputs/rtl/sample_in.sv": "383ece37cf6e9aed9364452b3a0d0c0a6bbd1827f01029511dfb2725a111c48d",
+    "inputs/rtl/serial_bridge.sv": "b5262438b9882f9935c5e16cd1d876797d00c5f49597aef265b4bf7176202a26",
+    "inputs/rtl/tt_um_anchor.sv": "c0613d5280cf939f10af10d45d54293264bb6fc4d174265002904589d700a590"
+  },
+  "invocations": [
+    {
+      "command": [
+        "/home/mechanism/projects/ANC_chip/containers/run.sh",
+        "make",
+        "-C",
+        "/OpenROAD-flow-scripts/flow",
+        "DESIGN_CONFIG=/work/runs/optimization-35k-60-d70-20261205/inputs/config.mk",
+        "WORK_HOME=/work/runs/optimization-35k-60-d70-20261205/work",
+        "FLOW_VARIANT=base",
+        "ANC_TAP_COUNT=70",
+        "CORE_UTILIZATION=60.0",
+        "PLACE_DENSITY=0.7",
+        "final"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-05T22:10:05.816526+00:00",
+      "log": "runs/optimization-35k-60-d70-20261205/01-final.log",
+      "started_utc": "2026-12-05T21:49:56.449865+00:00",
+      "status": "passed",
+      "target": "final"
+    },
+    {
+      "command": [
+        "/home/mechanism/projects/ANC_chip/containers/run.sh",
+        "make",
+        "-C",
+        "/OpenROAD-flow-scripts/flow",
+        "DESIGN_CONFIG=/work/runs/optimization-35k-60-d70-20261205/inputs/config.mk",
+        "WORK_HOME=/work/runs/optimization-35k-60-d70-20261205/work",
+        "FLOW_VARIANT=base",
+        "ANC_TAP_COUNT=70",
+        "CORE_UTILIZATION=60.0",
+        "PLACE_DENSITY=0.7",
+        "drc"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-05T22:14:34.813402+00:00",
+      "log": "runs/optimization-35k-60-d70-20261205/02-drc.log",
+      "started_utc": "2026-12-05T22:10:05.913306+00:00",
+      "status": "passed",
+      "target": "drc"
+    },
+    {
+      "command": [
+        "/home/mechanism/projects/ANC_chip/containers/run.sh",
+        "make",
+        "-C",
+        "/OpenROAD-flow-scripts/flow",
+        "DESIGN_CONFIG=/work/runs/optimization-35k-60-d70-20261205/inputs/config.mk",
+        "WORK_HOME=/work/runs/optimization-35k-60-d70-20261205/work",
+        "FLOW_VARIANT=base",
+        "ANC_TAP_COUNT=70",
+        "CORE_UTILIZATION=60.0",
+        "PLACE_DENSITY=0.7",
+        "lvs"
+      ],
+      "exit_code": 0,
+      "finished_utc": "2026-12-05T22:18:28.404867+00:00",
+      "log": "runs/optimization-35k-60-d70-20261205/03-lvs.log",
+      "started_utc": "2026-12-05T22:14:34.888592+00:00",
+      "status": "passed",
+      "target": "lvs"
+    }
+  ],
+  "physical_signoff": "not-established",
+  "provenance": {
+    "commit": "30492403569b9fe2541fc27c0c404b1621448f6e",
+    "image_id": "8f6b11316e9a5bda65fea46e7631454f1f3a3f6806204639e04de1ccb95682ad",
+    "image_repo_digests": [
+      "localhost/anchor-eda@sha256:e0518b9054f61b9bf2a02325b03b34ae9857288ffc320a86b87f43c7e841b1fd"
+    ],
+    "source_sha256": {
+      "chip/rtl/anchor_top.sv": "0e3161ad3b78505a344b4e6da8fc9d452874b91e7b2302a1656a308c5090d20c",
+      "chip/rtl/anti_noise.sv": "a73f5fe17c3a9c351849da6a5bf284bafe24f6a78a3f0366a42ea675e6b2d7a5",
+      "chip/rtl/error_block.sv": "e9bda57a286ee66c2a9ab75a000fcb25827fe23dbd3d9bc55755b1d74898f090",
+      "chip/rtl/mmio_regs.sv": "444eab78e98d01a322ac5be3936a5f36822fedb85f88eeed14ea0ba3e5ba502c",
+      "chip/rtl/pkg/globals.sv": "1f23751d5b1b43820edf2fd6ec206d0dd32ab98fec675fb0a141a582db984f4c",
+      "chip/rtl/regfile.sv": "9bcb0a423bc67cdcf76244b122225ff26b6b3f2a7851a71b5bbe646422d0e75b",
+      "chip/rtl/s_hat_fir.sv": "831d6e4f63880be02b6828a63648786e6ba1f5fdf0deca52c0afab31431ae236",
+      "chip/rtl/sample_in.sv": "383ece37cf6e9aed9364452b3a0d0c0a6bbd1827f01029511dfb2725a111c48d",
+      "chip/rtl/serial_bridge.sv": "b5262438b9882f9935c5e16cd1d876797d00c5f49597aef265b4bf7176202a26",
+      "chip/rtl/tt_um_anchor.sv": "c0613d5280cf939f10af10d45d54293264bb6fc4d174265002904589d700a590",
+      "chip/syn/campaign/campaign.json": "3566ae4f1f1faa05c56724ece0e61bdf144995ec57db326c3f1df85c71240082",
+      "chip/syn/campaign/config.mk": "dcedd1ce35a8fac1bb3732b21fb31983ab729c23df2f0e3cd23ba2da43042d39",
+      "chip/syn/campaign/constraint.sdc": "6f1a479d36319e2f578531d9d0cc66ad5976ea6d11e841e63e06aaff50bdfa0f",
+      "chip/syn/campaign/parasitic_coverage.tcl": "5cb1cc9441ecdcc9366a5812131480132ce65a84ccf49bc9091e8d8804ca6f97",
+      "chip/syn/campaign/post_global_route_repair.tcl": "c2808867f52c72f38d01c775e0ea0c25c05e97655a9d4e5ebf1286670c1f5b0e",
+      "chip/syn/campaign/pvt.tcl": "af4228e3aab4290ef3fe465fbdc9e6cc9ebd62df3bf2a4caf0065c1e4fff9893",
+      "chip/syn/campaign/verify.tcl": "f49b286aff6620dde3e55101e5fef4be6375e27c5faf1e3d4a9a1475b097c1fb",
+      "containers/Containerfile": "f46a6bf8fbd7130b0f6bf456ff4a7c0f2d117269edee4bff5b3d88595630e497",
+      "containers/README.md": "4f51d8c7855b1203cbf2e1079f364cee27dc04218225dfaed81105fe84ee1569",
+      "containers/entrypoint.sh": "efb33d9ba417f1eecab2e961d732e326814dba31db141e4cb24b57dd0354858b",
+      "containers/install_corners.py": "830bc0155a1b389e537d8e5031b91de84031922f667711851d3dc123f037fd93",
+      "containers/requirements.txt": "aedfb960c2b71946fac883f3d542fb5f6ee706e45b6b81fb3318d835163b12e8",
+      "containers/run.sh": "553bfadc97271314110665427976c19d8f2731bf7e384feed181c20289b056c2",
+      "scripts/pd_campaign.py": "2168ec9ededcd2d3301b615543452c9ed0cf3c7e56b458e7d0d5c4dfe67e79f4"
+    }
+  },
+  "started_utc": "2026-12-05T21:49:56.448762+00:00"
+}

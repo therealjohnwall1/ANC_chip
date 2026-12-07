@@ -1,0 +1,18 @@
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+_28383_/Y                               1.48    1.58   -0.09 (VIOLATED)
+ANTENNA_7/DIODE                         1.50    1.58   -0.08 (VIOLATED)
+u_anchor.u_s_hat_fir.xf_line[0][4]$_SDFFCE_PN1P_/D    1.50    1.58   -0.08 (VIOLATED)
+_28368_/Y                               1.48    1.52   -0.04 (VIOLATED)
+u_anchor.u_s_hat_fir.xf_line[0][9]$_SDFFCE_PN1P_/D    1.50    1.52   -0.02 (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+_28383_/Y                               0.05    0.05   -0.00 (VIOLATED)
+
+_28368_/Y                               0.05    0.05   -0.00 (VIOLATED)
+

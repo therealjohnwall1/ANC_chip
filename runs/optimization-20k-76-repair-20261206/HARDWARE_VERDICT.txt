@@ -1,0 +1,15 @@
+run: runs/optimization-20k-76-repair-20261206
+electrical_status: failed
+electrical_violations: 1
+antenna_status: passed
+antenna_violations: 0
+drc_marker_count: 0
+lvs_netlists_match_log: reports/physical/raw/logs/6_lvs.log
+physical_signoff: not-established
+evidence_error: electrical.capacitance: expected zero, got '1'
+evidence_error: electrical report contains 1 violations
+evidence_error: acceptance electrical status is not passed
+evidence_error: acceptance measured failure electrical: 1 slew/capacitance/fanout violations
+evidence_error: base verification measured failure: electrical.status
+HARDWARE_CLEAN: NO
+note: measured-clean only; FEOL DRC, bound LVS, blocked timing/PVT coverage and functional checks remain separate evidence gaps.

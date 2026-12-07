@@ -1,0 +1,17 @@
+run: runs/optimization-16k-80-s2-em10-converge-20261204
+electrical_status: passed
+electrical_violations: 0
+antenna_status: passed
+antenna_violations: 0
+drc_marker_count: unknown
+lvs_netlists_match_log: reports/physical/raw/logs/6_lvs.log
+physical_signoff: not-established
+evidence_error: missing required evidence: reports/physical/raw/reports/6_drc.lyrdb
+evidence_error: reports/physical/raw/reports/6_drc.lyrdb: no element found: line 1, column 0
+evidence_error: DRC marker count is unknown
+evidence_error: acceptance and canonical DRC marker counts differ
+evidence_error: acceptance measured failure drc: 702 actual markers in KLayout database; available deck only
+evidence_error: acceptance measured failure routed_connectivity: unrouted nets or ODB disconnected flags
+evidence_error: base verification measured failure: routed_connectivity.status
+HARDWARE_CLEAN: NO
+note: measured-clean only; FEOL DRC, bound LVS, blocked timing/PVT coverage and functional checks remain separate evidence gaps.

@@ -1,0 +1,3 @@
+2026-12-06T18:38:56Z BEGIN clean-build candidate rate=20000 util=80.0 density=0.65 image=8f6b11316e9a5bda65fea46e7631454f1f3a3f6806204639e04de1ccb95682ad cpus=auto memory=0
+2026-12-06T18:38:56Z START final: python3 scripts/pd_campaign.py --rate 20000 --tap-policy span2ms --run-dir runs/optimization-20k-80-repair-20261206 --utilization 80.0 --density 0.65 --target final
+2026-12-06T18:45:17Z END   final: exit=2

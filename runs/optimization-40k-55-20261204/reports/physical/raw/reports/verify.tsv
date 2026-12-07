@@ -1,0 +1,44 @@
+schema_version	1
+odb_sha256	9bea71dd927b92d7adff28beb6d0755e8812ae4693d2ad3064641ea98823955b
+sdc_sha256	01215727ba8499bb9ae95ae868b527e166a94adaa1d4b6f763d410e022469430
+spef_sha256	2b5677d3006932acc68c1d5d318e53d7e16c1fed4e508a7f67ea3d1f8c48786d
+gds_sha256	e297fa74f0b1dc9f85a3d88c3b29bdd4eedfd8d4e66a9c10bab8a3628f464b44
+cdl_sha256	6593ea45435890ac4c8b46f3dcfbd02912a3c53978c51cf0bbd0ceb31859eb3f
+top	tt_um_anchor
+tool_version	26Q3-1867-g84e3ff1eb2
+timing_scope	ORFS loaded libraries; final extracted SPEF; platform RC rules
+clock_count	1
+clock_period_ns	40.000000
+die_area_um2	849318.912225
+core_area_um2	823299.6096
+instance_count	102786
+signal_pin_shapes	43
+geometry_failures	0
+floorplan.status	passed
+floorplan.reason	positive die/core bounds, cells inside core, placed pins inside die, check_placement completed
+supply_net_count	2
+power_connectivity.status	passed
+power_connectivity.reason	all typed supply nets pass check_power_grid; no null supply ITerms
+disconnected_net_flags	0
+routed_connectivity.status	blocked
+routed_connectivity.reason	wire presence is not geometric routed connectivity proof
+antenna_rule_layers	11
+antenna_violations	0
+antenna.status	passed
+antenna.reason	zero violating nets under loaded LEF antenna rules
+extracted_setup.worst_slack_ns	21.31408176948239
+extracted_setup.violating_endpoints	0
+extracted_setup.status	passed
+extracted_setup.reason	worst slack 21.31408176948239 ns; no violating endpoints; loaded model scope only
+extracted_hold.worst_slack_ns	0.07554546091409771
+extracted_hold.violating_endpoints	0
+extracted_hold.status	passed
+extracted_hold.reason	worst slack 0.07554546091409771 ns; no violating endpoints; loaded model scope only
+unconstrained_paths.status	passed
+unconstrained_paths.reason	all OpenSTA check_setup checks clear
+electrical.slew	2
+electrical.capacitance	1
+electrical.fanout	0
+electrical.status	failed
+electrical.reason	3 slew/capacitance/fanout violations
+complete	1

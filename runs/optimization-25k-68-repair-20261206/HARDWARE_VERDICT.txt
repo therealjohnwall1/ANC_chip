@@ -1,0 +1,14 @@
+run: runs/optimization-25k-68-repair-20261206
+electrical_status: passed
+electrical_violations: 0
+antenna_status: passed
+antenna_violations: 0
+drc_marker_count: 0
+lvs_netlists_match_log: reports/physical/raw/logs/6_lvs.log
+physical_signoff: not-established
+evidence_error: acceptance measured failure pvt_hold_ff: worst slack -0.0017879587205745094 ns; 1 violating endpoints
+evidence_error: acceptance measured failure pvt_hold_ss: worst slack -0.061472384478237906 ns; 1 violating endpoints
+evidence_error: PVT ss measured hold failure: worst slack -0.061472384478237906 ns; 1 violating endpoints
+evidence_error: PVT ff measured hold failure: worst slack -0.0017879587205745094 ns; 1 violating endpoints
+HARDWARE_CLEAN: NO
+note: measured-clean only; FEOL DRC, bound LVS, blocked timing/PVT coverage and functional checks remain separate evidence gaps.

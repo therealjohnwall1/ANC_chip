@@ -1,0 +1,23 @@
+2026-12-06T06:45:43Z BEGIN clean-build candidate rate=40000 util=57.0 density=0.70 image=8f6b11316e9a5bda65fea46e7631454f1f3a3f6806204639e04de1ccb95682ad cpus=auto memory=0
+2026-12-06T06:45:43Z START final: python3 scripts/pd_campaign.py --rate 40000 --tap-policy span2ms --run-dir runs/optimization-40k-57-d70-hook-20261206 --utilization 57.0 --density 0.70 --post-global-route-tcl chip/syn/campaign/post_global_route_repair_40k_57_d70.tcl --target final
+2026-12-06T07:03:12Z END   final: exit=0
+2026-12-06T07:03:12Z START drc: python3 scripts/pd_campaign.py --rate 40000 --tap-policy span2ms --run-dir runs/optimization-40k-57-d70-hook-20261206 --utilization 57.0 --density 0.70 --post-global-route-tcl chip/syn/campaign/post_global_route_repair_40k_57_d70.tcl --resume --target drc
+2026-12-06T07:07:54Z END   drc: exit=0
+2026-12-06T07:07:54Z START lvs: python3 scripts/pd_campaign.py --rate 40000 --tap-policy span2ms --run-dir runs/optimization-40k-57-d70-hook-20261206 --utilization 57.0 --density 0.70 --post-global-route-tcl chip/syn/campaign/post_global_route_repair_40k_57_d70.tcl --resume --target lvs
+2026-12-06T07:12:21Z END   lvs: exit=0
+2026-12-06T07:12:21Z START verify: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-40k-57-d70-hook-20261206/inputs/config.mk WORK_HOME=/work/runs/optimization-40k-57-d70-hook-20261206/work FLOW_VARIANT=base run RUN_SCRIPT=/work/chip/syn/campaign/verify.tcl RUN_LOG_NAME_STEM=verify
+2026-12-06T07:12:46Z END   verify: exit=0
+2026-12-06T07:12:46Z START pvt-tt: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-40k-57-d70-hook-20261206/inputs/config.mk WORK_HOME=/work/runs/optimization-40k-57-d70-hook-20261206/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__tt_025C_1v80.lib PVT_NAME=tt run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-tt
+2026-12-06T07:13:04Z END   pvt-tt: exit=0
+2026-12-06T07:13:04Z START pvt-ss: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-40k-57-d70-hook-20261206/inputs/config.mk WORK_HOME=/work/runs/optimization-40k-57-d70-hook-20261206/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__ss_100C_1v60.lib PVT_NAME=ss run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-ss
+2026-12-06T07:13:23Z END   pvt-ss: exit=0
+2026-12-06T07:13:23Z START pvt-ff: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-40k-57-d70-hook-20261206/inputs/config.mk WORK_HOME=/work/runs/optimization-40k-57-d70-hook-20261206/work FLOW_VARIANT=base LIB_FILES=/opt/anchor-pdk/timing/sky130_fd_sc_hd__ff_n40C_1v95.lib PVT_NAME=ff run RUN_SCRIPT=/work/chip/syn/campaign/pvt.tcl RUN_LOG_NAME_STEM=verify-pvt-ff
+2026-12-06T07:13:42Z END   pvt-ff: exit=0
+2026-12-06T07:13:42Z START generate-abstract: containers/run.sh make -C /OpenROAD-flow-scripts/flow DESIGN_CONFIG=/work/runs/optimization-40k-57-d70-hook-20261206/inputs/config.mk WORK_HOME=/work/runs/optimization-40k-57-d70-hook-20261206/work FLOW_VARIANT=base generate_abstract
+2026-12-06T07:13:55Z END   generate-abstract: exit=0
+2026-12-06T07:13:55Z START package: python3 scripts/physical_reports.py --run-dir runs/optimization-40k-57-d70-hook-20261206
+2026-12-06T07:14:07Z END   package: exit=0
+2026-12-06T07:14:07Z START gate: python3 scripts/check_acceptance.py runs/optimization-40k-57-d70-hook-20261206/acceptance.json
+2026-12-06T07:14:07Z END   gate: exit=1
+2026-12-06T07:14:07Z WARN acceptance not established; inspect failed and blocked checks
+2026-12-06T07:14:07Z DONE run: runs/optimization-40k-57-d70-hook-20261206 electrical_status: passed electrical_violations: 0 antenna_status: passed antenna_violations: 0 drc_marker_count: 0 lvs_netlists_match_log: reports/physical/raw/logs/6_lvs.log physical_signoff: not-established HARDWARE_CLEAN: YES note: measured-clean only; FEOL DRC, bound LVS, blocked timing/PVT coverage and functional checks remain separate evidence gaps. 

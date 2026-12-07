@@ -1,0 +1,10 @@
+run: runs/optimization-20k-70-repair-20261205
+electrical_status: passed
+electrical_violations: 0
+antenna_status: passed
+antenna_violations: 0
+drc_marker_count: 0
+lvs_netlists_match_log: reports/physical/raw/logs/6_lvs.log
+physical_signoff: not-established
+HARDWARE_CLEAN: YES
+note: measured-clean only; FEOL DRC, bound LVS, blocked timing/PVT coverage and functional checks remain separate evidence gaps.

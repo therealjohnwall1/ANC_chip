@@ -1,0 +1,14 @@
+run: runs/optimization-16k-80-s2-em10-xrepair2-20261204
+electrical_status: passed
+electrical_violations: 0
+antenna_status: failed
+antenna_violations: 7
+drc_marker_count: 0
+lvs_netlists_match_log: reports/physical/raw/logs/6_lvs.log
+physical_signoff: not-established
+evidence_error: antenna_violations: expected zero, got 7
+evidence_error: acceptance antenna status is not passed
+evidence_error: acceptance measured failure antenna: 7 violating nets under loaded LEF rules
+evidence_error: base verification measured failure: antenna.status
+HARDWARE_CLEAN: NO
+note: measured-clean only; FEOL DRC, bound LVS, blocked timing/PVT coverage and functional checks remain separate evidence gaps.

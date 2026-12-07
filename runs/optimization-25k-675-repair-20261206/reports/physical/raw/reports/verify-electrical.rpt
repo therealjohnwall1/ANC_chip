@@ -1,0 +1,31 @@
+max slew
+
+Pin                                    Limit    Slew   Slack
+------------------------------------------------------------
+_31201_/Y                               1.50    1.54   -0.04 (VIOLATED)
+_31205_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31203_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31207_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31215_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31223_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31231_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31221_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31227_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31217_/B                               1.50    1.54   -0.04 (VIOLATED)
+ANTENNA_15/DIODE                        1.50    1.54   -0.04 (VIOLATED)
+_31225_/B                               1.50    1.54   -0.04 (VIOLATED)
+ANTENNA_14/DIODE                        1.50    1.54   -0.04 (VIOLATED)
+_31209_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31229_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31671_/B                               1.50    1.54   -0.04 (VIOLATED)
+ANTENNA_16/DIODE                        1.50    1.54   -0.04 (VIOLATED)
+_31219_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31211_/B                               1.50    1.54   -0.04 (VIOLATED)
+_31213_/B                               1.50    1.54   -0.04 (VIOLATED)
+
+max capacitance
+
+Pin                                    Limit     Cap   Slack
+------------------------------------------------------------
+_31201_/Y                               0.14    0.15   -0.01 (VIOLATED)
+
