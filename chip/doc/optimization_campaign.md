@@ -31,7 +31,7 @@ best clean points so far:
 
 | Rate | Best clean floorplan | Packaged die area (µm²) |
 | ---: | --- | ---: |
-| 16 kHz | 80% / 0.60 | 288,814.88 |
+| 16 kHz | 80.5% / 0.60 | 287,060.21 |
 | 20 kHz | 79.5% / 0.65 | 359,784.03 |
 | 25 kHz | 67.75% / 0.65 | 447,795.18 |
 | 30 kHz | 76% / 0.60 | 421,239.94 |

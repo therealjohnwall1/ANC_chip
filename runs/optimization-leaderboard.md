@@ -26,7 +26,7 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 
 | Rate | Taps | Best clean run | Util / density | Die area (µm²) | Baseline die (µm²) | Reduction |
 | ---: | ---: | --- | --- | ---: | ---: | ---: |
-| 16 kHz | 32/32 | `runs/optimization-16k-80-s2-em10-targeted-grt-20261205` | 80% / 0.60 | 288,814.88 | 570,092.95 | 49.3% |
+| 16 kHz | 32/32 | `runs/optimization-16k-805-s2-nohook-20261207` | 80.5% / 0.60 | 287,060.21 | 570,092.95 | 49.6% |
 | 20 kHz | 40/40 | `runs/optimization-20k-795-hook-v5-20261207` | 79.5% / 0.65 | 359,784.03 | 706,776.49 | 49.1% |
 | 25 kHz | 50/50 | `runs/optimization-25k-6775-repair-20261207` | 67.75% / 0.65 | 447,795.18 | 752,174.60 | 40.5% |
 | 30 kHz | 60/60 | `runs/optimization-30k-76-hook-20261207` | 76% / 0.60 | 421,239.94 | 792,251.31 | 46.8% |
@@ -128,6 +128,7 @@ not a lever for recovering points that fail after legalization.
 | `runs/optimization-40k-61-d70-20261207` | 61% / 0.70 | 5 slew + 2 capacitance violations at `_34992_/Y` (incl. `ANTENNA_18/DIODE`) and `_35085_/Y`, both `nor3_1`; antenna/DRC/LVS clean, but SS hold fails at one endpoint (-0.0197 ns), so this point is hold-infeasible (die 766,842 µm²) |
 | `runs/optimization-40k-61-d70-hook-20261207` | 61% / 0.70, two-swap repair | Repair cleared most electrical but left 2 slew + 1 capacitance at `_35862_/Y`; SS hold fails at one endpoint (-0.0339 ns); die 766,842 µm² |
 | `runs/optimization-30k-78-20261207` | 78% / 0.60 | 8 slew + 3 capacitance violations, plus SS setup failure at 15 endpoints (-1.328 ns) in a `buf_4` tap-index fanout chain; antenna/DRC/LVS clean (die 410,637 µm²) |
+| `runs/optimization-40k-605-d70-20261207` | 60.5% / 0.70 | 2 slew + 2 capacitance violations at `_35882_/Y` (`o311ai_0`) and `_40974_/Y` (`nor2_2`); SS hold passes narrowly (+0.0065 ns); antenna/DRC/LVS clean (die 773,089 µm²) |
 | `runs/optimization-35k-65-d70-20261207` | 65% / 0.70 | 2 slew + 1 capacitance violation at `_35959_/Y` (`a211oi_1`); antenna/DRC/LVS/timing clean (die 701,021 µm²) |
 | `runs/optimization-20k-795-hook-v3-20261207` | 79.5% / 0.65, one-swap repair | Aborted after 2.8 h: detailed routing stuck at 4 violations through 60 stubborn-tile iterations. The hook mistakenly kept only the newest swap instead of the cumulative three, so this build is not the intended repair; no layout |
 | `runs/optimization-16k-805-s2-20261207` | 80.5% / 0.60, seed 2 with 80% hook | Hook guard refused at GRT: expected `_26307_=nor2_2`, found `nor2_1` because margin repair chose different drives at this utilization; no layout |
