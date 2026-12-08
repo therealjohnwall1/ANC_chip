@@ -137,6 +137,7 @@ not a lever for recovering points that fail after legalization.
 | `runs/optimization-20k-795-hook-v4-20261207` | 79.5% / 0.65, three-swap cumulative repair | Rebuild moved the cluster to `_29822_/Y` (18 slew + 1 capacitance, incl. `ANTENNA_13/DIODE`) plus a marginal `_29570_/Y`; antenna/DRC/LVS/timing clean (die 359,784 µm²) |
 | `runs/optimization-30k-77-20261208` | 77% / 0.60 | 35 slew + 2 capacitance violations on two shared nets driven by `_32767_/Y` and `_33073_/Y` (both `nor2_2`, ~17 loads) plus `_28957_/B1` driven by `_28956_` (`a221oi_1`); antenna/DRC/LVS/timing clean (die 415,870 µm²) |
 | `runs/optimization-35k-67-d70-hook-20261208` | 67% / 0.70, one-swap repair | Rebuild cleared `_29780_` but moved the cluster: 4 slew + 2 capacitance at `_34773_/Y` (`o21ai_0`), `_29648_/Y` (`mux2i_1`) and `ANTENNA_17/DIODE`; antenna/DRC/LVS/timing clean (die 680,394 µm²) |
+| `runs/optimization-30k-77-hook-20261208` | 77% / 0.60, three-swap repair | Rebuild cleared the first two clusters but moved the same structure to `_32530_/Y` and `_33056_/Y` (both `nor2_2`, ~16 `and2_1` loads): 34 slew + 2 capacitance; antenna/DRC/LVS/timing clean (die 415,870 µm²) |
 
 All area numbers come from packaged `acceptance.json`
 (`geometry.die_area_um2`). No candidate is signoff or a proven optimum.
