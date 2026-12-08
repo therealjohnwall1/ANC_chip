@@ -10,16 +10,17 @@ coverage, and functional adapters remain unresolved.
 Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
 the repository queue (`containers/run.sh`). Current experiment: every rate has
-advanced. Clean bests are 16k 80.5% (287,060), 20k 79.5% (359,784), 25k 67.75%
-(446,825), 30k 76% (421,240), 35k 66% (670,532), and 40k 60.5% (773,089) µm².
+advanced. Clean bests are 16k 80.5% (287,060), 20k 79.5% (359,784), 25k 67.9%
+(446,825), 30k 76% (421,240), 35k 68% (670,532), and 40k 60.5% (773,089) µm².
 The 40k 60.5% repair is clean with SS hold at only +0.0019 ns, so 61% remains a
-proven SS-hold wall. Frontier chain: 30k 77% (415,870 µm²) has two high-fanout
-`nor2_2` clusters plus `_28956_`, all probe-confirmed and rebuilding as a
-three-swap repair; 35k 67% (680,394 µm²) has a probe-confirmed cumulative
-three-swap repair rebuilding; 25k 67.9% is clean at 446,825 µm² with FF hold
-at only +0.0013 ns, so 68% remains the PVT-hold wall; 20k 79.75% was parked
-mid-route to free the queue and is requeued. 16k 81% was rejected at a
-1,182-violation DRT wall.
+proven SS-hold wall. Frontier chain: 30k 77% (415,870 µm² layout) keeps moving
+the same tap-decoder cluster with each cumulative repair rebuild
+(`_32767_`/`_33073_`+`_28956_` → `_32530_`/`_33056_` → `_31216_`, the last
+probe-confirmed for a six-swap v3); 30k 77.5% is in PVT; 35k 67% and 68% are
+clean at 680,394 and 670,532 µm², and 68.5% is queued; 25k 67.9% is clean with
+FF hold at only +0.0013 ns, so 68% remains the PVT-hold wall; 20k 79.75% is in
+DRC; 40k 60.75% is queued; 16k 80.75% failed in global-route marker writing and
+81% was rejected at a 1,182-violation DRT wall.
 Plan: `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
