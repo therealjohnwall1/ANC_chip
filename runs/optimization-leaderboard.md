@@ -11,16 +11,17 @@ Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
 the repository queue (`containers/run.sh`). Current experiment: every rate has
 advanced. Clean bests are 16k 80.5% (287,060), 20k 79.5% (359,784), 25k 67.9%
-(446,825), 30k 76% (421,240), 35k 68% (670,532), and 40k 60.5% (773,089) µm².
-The 40k 60.5% repair is clean with SS hold at only +0.0019 ns, so 61% remains a
-proven SS-hold wall. Frontier chain: 30k 77% (415,870 µm² layout) keeps moving
-the same tap-decoder cluster with each cumulative repair rebuild
-(`_32767_`/`_33073_`+`_28956_` → `_32530_`/`_33056_` → `_31216_`, the last
-probe-confirmed for a six-swap v3); 30k 77.5% is in PVT; 35k 67% and 68% are
-clean at 680,394 and 670,532 µm², and 68.5% is queued; 25k 67.9% is clean with
-FF hold at only +0.0013 ns, so 68% remains the PVT-hold wall; 20k 79.75% is in
-DRC; 40k 60.75% is queued; 16k 80.75% failed in global-route marker writing and
-81% was rejected at a 1,182-violation DRT wall.
+(446,825), 30k 77.5% (413,237), 35k 68% (670,532), and 40k 60.5% (773,089) µm².
+The 30k 77.5% candidate is clean with SS setup +1.53 and FF hold +0.022, so
+77.75%/78% are next; the six-swap 30k 77% v3 rebuild is superseded but retained
+as a repair data point. 35k 68% is clean and 68.5% is in PVT. 25k 67.9% is clean
+with FF hold +0.0013 ns, so 68% remains the PVT-hold wall. 20k 79.75% passed
+DRC/LVS/antenna and all PVT corners (SS setup +4.15, FF hold +0.0047) but has
+154 electrical violations (149 slew + 5 capacitance) on high-fanout enable
+nets, staged for a multi-driver repair. 40k 60.5% is clean with SS hold
++0.0019 ns, so 61% remains a proven SS-hold wall; 40k 60.75% is in DRC. 16k
+80.75% failed in global-route marker writing and 81% was rejected at a
+1,182-violation DRT wall.
 Plan: `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
@@ -31,7 +32,7 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | 16 kHz | 32/32 | `runs/optimization-16k-805-s2-nohook-20261207` | 80.5% / 0.60 | 287,060.21 | 570,092.95 | 49.6% |
 | 20 kHz | 40/40 | `runs/optimization-20k-795-hook-v5-20261207` | 79.5% / 0.65 | 359,784.03 | 706,776.49 | 49.1% |
 | 25 kHz | 50/50 | `runs/optimization-25k-679-20261208` | 67.9% / 0.65 | 446,825.40 | 752,174.60 | 40.6% |
-| 30 kHz | 60/60 | `runs/optimization-30k-76-hook-20261207` | 76% / 0.60 | 421,239.94 | 792,251.31 | 46.8% |
+| 30 kHz | 60/60 | `runs/optimization-30k-775-20261208` | 77.5% / 0.60 | 413,236.84 | 792,251.31 | 47.8% |
 | 35 kHz | 70/70 | `runs/optimization-35k-68-d70-20261208` | 68% / 0.70 | 670,531.70 | 1,132,138.56 | 40.8% |
 | 40 kHz | 80/80 | `runs/optimization-40k-605-d70-hook-20261208` | 60.5% / 0.70 | 773,089.36 | 1,163,345.60 | 33.5% |
 
@@ -141,6 +142,7 @@ not a lever for recovering points that fail after legalization.
 | `runs/optimization-35k-67-d70-hook-20261208` | 67% / 0.70, one-swap repair | Rebuild cleared `_29780_` but moved the cluster: 4 slew + 2 capacitance at `_34773_/Y` (`o21ai_0`), `_29648_/Y` (`mux2i_1`) and `ANTENNA_17/DIODE`; antenna/DRC/LVS/timing clean (die 680,394 µm²) |
 | `runs/optimization-30k-77-hook-20261208` | 77% / 0.60, three-swap repair | Rebuild cleared the first two clusters but moved the same structure to `_32530_/Y` and `_33056_/Y` (both `nor2_2`, ~16 `and2_1` loads): 34 slew + 2 capacitance; antenna/DRC/LVS/timing clean (die 415,870 µm²) |
 | `runs/optimization-16k-8075-s2-nohook-20261208` | 80.75% / 0.60, seed 2, no hook | Global route failed after antenna-diode insertion with `ODB-0269 Unable to open  to write markers` (empty markers filename); no layout. The same flow routed 80.5% cleanly, so 80.75% is parked rather than declared a wall |
+| `runs/optimization-20k-7975b-20261208` | 79.75% / 0.65, no hook | 154 electrical violations (149 slew + 5 capacitance) concentrated in high-fanout enable nets (`_30119_` `nor2_1`, `_30258_` `nor3_1`, `_29822_`/`_29722_` `nor2_2`, `_27621_` `inv_2`, and 12+ `and2_1` `w_new_tap` cells); DRC/antenna/LVS and all PVT corners measured clean (SS setup +4.15, FF hold +0.0047); die 358,675 µm², staged for multi-driver repair |
 
 All area numbers come from packaged `acceptance.json`
 (`geometry.die_area_um2`). No candidate is signoff or a proven optimum.
