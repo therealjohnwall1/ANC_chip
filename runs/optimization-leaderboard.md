@@ -139,6 +139,7 @@ not a lever for recovering points that fail after legalization.
 | `runs/optimization-30k-77-20261208` | 77% / 0.60 | 35 slew + 2 capacitance violations on two shared nets driven by `_32767_/Y` and `_33073_/Y` (both `nor2_2`, ~17 loads) plus `_28957_/B1` driven by `_28956_` (`a221oi_1`); antenna/DRC/LVS/timing clean (die 415,870 µm²) |
 | `runs/optimization-35k-67-d70-hook-20261208` | 67% / 0.70, one-swap repair | Rebuild cleared `_29780_` but moved the cluster: 4 slew + 2 capacitance at `_34773_/Y` (`o21ai_0`), `_29648_/Y` (`mux2i_1`) and `ANTENNA_17/DIODE`; antenna/DRC/LVS/timing clean (die 680,394 µm²) |
 | `runs/optimization-30k-77-hook-20261208` | 77% / 0.60, three-swap repair | Rebuild cleared the first two clusters but moved the same structure to `_32530_/Y` and `_33056_/Y` (both `nor2_2`, ~16 `and2_1` loads): 34 slew + 2 capacitance; antenna/DRC/LVS/timing clean (die 415,870 µm²) |
+| `runs/optimization-16k-8075-s2-nohook-20261208` | 80.75% / 0.60, seed 2, no hook | Global route failed after antenna-diode insertion with `ODB-0269 Unable to open  to write markers` (empty markers filename); no layout. The same flow routed 80.5% cleanly, so 80.75% is parked rather than declared a wall |
 
 All area numbers come from packaged `acceptance.json`
 (`geometry.die_area_um2`). No candidate is signoff or a proven optimum.
