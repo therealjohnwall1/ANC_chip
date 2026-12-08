@@ -35,7 +35,7 @@ best clean points so far:
 | 20 kHz | 79.5% / 0.65 | 359,784.03 |
 | 25 kHz | 67.9% / 0.65 | 446,825.40 |
 | 30 kHz | 76% / 0.60 | 421,239.94 |
-| 35 kHz | 67% / 0.70 | 680,394.02 |
+| 35 kHz | 68% / 0.70 | 670,531.70 |
 | 40 kHz | 60.5% / 0.70 | 773,089.36 |
 
 Rejected points are retained as evidence. In addition to electrical regressions,
