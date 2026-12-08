@@ -11,7 +11,7 @@ Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
 the repository queue (`containers/run.sh`). Current experiment: every rate has
 advanced. Clean bests are 16k 80.5% (287,060), 20k 79.5% (359,784), 25k 67.75%
-(446,825), 30k 76% (421,240), 35k 66% (690,553), and 40k 60.5% (773,089) µm².
+(446,825), 30k 76% (421,240), 35k 66% (680,394), and 40k 60.5% (773,089) µm².
 The 40k 60.5% repair is clean with SS hold at only +0.0019 ns, so 61% remains a
 proven SS-hold wall. Frontier chain: 30k 77% (415,870 µm²) has two high-fanout
 `nor2_2` clusters plus `_28956_`, all probe-confirmed and rebuilding as a
@@ -31,7 +31,7 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | 20 kHz | 40/40 | `runs/optimization-20k-795-hook-v5-20261207` | 79.5% / 0.65 | 359,784.03 | 706,776.49 | 49.1% |
 | 25 kHz | 50/50 | `runs/optimization-25k-679-20261208` | 67.9% / 0.65 | 446,825.40 | 752,174.60 | 40.6% |
 | 30 kHz | 60/60 | `runs/optimization-30k-76-hook-20261207` | 76% / 0.60 | 421,239.94 | 792,251.31 | 46.8% |
-| 35 kHz | 70/70 | `runs/optimization-35k-66-d70-20261207` | 66% / 0.70 | 690,552.69 | 1,132,138.56 | 39.0% |
+| 35 kHz | 70/70 | `runs/optimization-35k-67-d70-hook-v2-20261208` | 67% / 0.70 | 680,394.02 | 1,132,138.56 | 39.9% |
 | 40 kHz | 80/80 | `runs/optimization-40k-605-d70-hook-20261208` | 60.5% / 0.70 | 773,089.36 | 1,163,345.60 | 33.5% |
 
 The 10% electrical margins cleared all five previously dirty points at their
