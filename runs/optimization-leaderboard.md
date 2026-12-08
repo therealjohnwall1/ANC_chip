@@ -33,7 +33,7 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | 20 kHz | 40/40 | `runs/optimization-20k-795-hook-v5-20261207` | 79.5% / 0.65 | 359,784.03 | 706,776.49 | 49.1% |
 | 25 kHz | 50/50 | `runs/optimization-25k-679-20261208` | 67.9% / 0.65 | 446,825.40 | 752,174.60 | 40.6% |
 | 30 kHz | 60/60 | `runs/optimization-30k-775-20261208` | 77.5% / 0.60 | 413,236.84 | 792,251.31 | 47.8% |
-| 35 kHz | 70/70 | `runs/optimization-35k-68-d70-20261208` | 68% / 0.70 | 670,531.70 | 1,132,138.56 | 40.8% |
+| 35 kHz | 70/70 | `runs/optimization-35k-685-d70-20261208` | 68.5% / 0.70 | 665,709.13 | 1,132,138.56 | 41.2% |
 | 40 kHz | 80/80 | `runs/optimization-40k-605-d70-hook-20261208` | 60.5% / 0.70 | 773,089.36 | 1,163,345.60 | 33.5% |
 
 The 10% electrical margins cleared all five previously dirty points at their
