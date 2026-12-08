@@ -16,9 +16,10 @@ The 40k 60.5% repair is clean with SS hold at only +0.0019 ns, so 61% remains a
 proven SS-hold wall. Frontier chain: 30k 77% (415,870 µm²) has two high-fanout
 `nor2_2` clusters plus `_28956_`, all probe-confirmed and rebuilding as a
 three-swap repair; 35k 67% (680,394 µm²) has a probe-confirmed cumulative
-three-swap repair rebuilding; 25k 67.9% is building between the clean 67.75%
-and the 68% PVT-hold wall; 20k 79.75% was parked mid-route to free the queue
-and is requeued. 16k 81% was rejected at a 1,182-violation DRT wall.
+three-swap repair rebuilding; 25k 67.9% is clean at 446,825 µm² with FF hold
+at only +0.0013 ns, so 68% remains the PVT-hold wall; 20k 79.75% was parked
+mid-route to free the queue and is requeued. 16k 81% was rejected at a
+1,182-violation DRT wall.
 Plan: `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
