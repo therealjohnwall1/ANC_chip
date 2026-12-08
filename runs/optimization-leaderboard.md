@@ -11,13 +11,14 @@ Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
 the repository queue (`containers/run.sh`). Current experiment: every rate has
 advanced. Clean bests are 16k 80.5% (287,060), 20k 79.5% (359,784), 25k 67.75%
-(447,795), 30k 76% (421,240), 35k 66% (690,553), and 40k 60% (779,451) µm².
-The 16k 80.5% build and the 20k 79.5% five-swap cumulative repair are clean
-with no repair residual. 40k 60.5% built to 773,089 µm² with SS hold passing
-by only +0.0065 ns and two probe-confirmed drivers, now in its repair rebuild.
-Frontier probes: 16k 81% no-hook seed 2 (seed 2 with the old 80% hook stalled
-in routing, but the no-hook 80.5% pass routed cleanly in 28 min), 35k 67%,
-30k 77% (78% is an SS setup wall in a `buf_4` tap-index chain), and 25k 67.9%.
+(447,795), 30k 76% (421,240), 35k 66% (690,553), and 40k 60.5% (773,089) µm².
+The 40k 60.5% repair is clean with SS hold at only +0.0019 ns, so 61% remains a
+proven SS-hold wall. Frontier chain: 30k 77% (415,870 µm²) has two high-fanout
+`nor2_2` clusters plus `_28956_`, all probe-confirmed and rebuilding as a
+three-swap repair; 35k 67% (680,394 µm²) has a probe-confirmed cumulative
+three-swap repair rebuilding; 25k 67.9% is building between the clean 67.75%
+and the 68% PVT-hold wall; 20k 79.75% was parked mid-route to free the queue
+and is requeued. 16k 81% was rejected at a 1,182-violation DRT wall.
 Plan: `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
