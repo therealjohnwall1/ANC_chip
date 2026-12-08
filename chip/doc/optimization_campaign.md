@@ -36,7 +36,7 @@ best clean points so far:
 | 25 kHz | 67.75% / 0.65 | 447,795.18 |
 | 30 kHz | 76% / 0.60 | 421,239.94 |
 | 35 kHz | 66% / 0.70 | 690,552.69 |
-| 40 kHz | 60% / 0.70 | 779,450.61 |
+| 40 kHz | 60.5% / 0.70 | 773,089.36 |
 
 Rejected points are retained as evidence. In addition to electrical regressions,
 these include measured timing failures: 16 kHz 50% failed FF hold; 20 kHz 50%

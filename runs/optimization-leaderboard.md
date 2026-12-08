@@ -9,17 +9,16 @@ coverage, and functional adapters remain unresolved.
 
 Started 2026-12-04T11:50:26Z; nominal expiry 2026-12-09T11:50:26Z. Work resumed
 2026-12-05 after a provider usage-limit pause. EDA jobs are serialized through
-the repository queue (`containers/run.sh`). Current experiment: 30k 76% and
-35k 65% are clean at **421,240** and **701,021 µm²**, and 25k 67.75% is clean
-at **447,795 µm²**, all new rate bests. 20k 79.5% builds to 359,784 µm²; each
-cumulative repair rebuild moved the single tap-decoder cluster one driver
-over (`_29757_`/`_29722_` → `_29873_` → `_29822_`/`_29570_`), and a five-swap
-v5 is staged. 40k 61% is a proven SS hold wall at one input endpoint
-(60.5% is the next step). Batch 19 probes 30k 78% and 35k 66%; 16k 80.5%
-seed 2 runs in parallel queue order. Effective placement density is clamped
-well above nominal for 16-30 kHz (0.84 at 16k 80%, 0.83 at 20k 78%), so those
-rates are near their routing/legalization ceilings. Plan:
-`chip/doc/optimization_campaign.md`.
+the repository queue (`containers/run.sh`). Current experiment: every rate has
+advanced. Clean bests are 16k 80.5% (287,060), 20k 79.5% (359,784), 25k 67.75%
+(447,795), 30k 76% (421,240), 35k 66% (690,553), and 40k 60% (779,451) µm².
+The 16k 80.5% build and the 20k 79.5% five-swap cumulative repair are clean
+with no repair residual. 40k 60.5% built to 773,089 µm² with SS hold passing
+by only +0.0065 ns and two probe-confirmed drivers, now in its repair rebuild.
+Frontier probes: 16k 81% no-hook seed 2 (seed 2 with the old 80% hook stalled
+in routing, but the no-hook 80.5% pass routed cleanly in 28 min), 35k 67%,
+30k 77% (78% is an SS setup wall in a `buf_4` tap-index chain), and 25k 67.9%.
+Plan: `chip/doc/optimization_campaign.md`.
 
 The table was revalidated with the strict checker on 2026-12-04. "Best" means
 the smallest measured-clean candidate explored so far, not a proven optimum.
@@ -31,7 +30,7 @@ the smallest measured-clean candidate explored so far, not a proven optimum.
 | 25 kHz | 50/50 | `runs/optimization-25k-6775-repair-20261207` | 67.75% / 0.65 | 447,795.18 | 752,174.60 | 40.5% |
 | 30 kHz | 60/60 | `runs/optimization-30k-76-hook-20261207` | 76% / 0.60 | 421,239.94 | 792,251.31 | 46.8% |
 | 35 kHz | 70/70 | `runs/optimization-35k-66-d70-20261207` | 66% / 0.70 | 690,552.69 | 1,132,138.56 | 39.0% |
-| 40 kHz | 80/80 | `runs/optimization-40k-60-d70-hook-v2-20261207` | 60% / 0.70 | 779,450.61 | 1,163,345.60 | 33.0% |
+| 40 kHz | 80/80 | `runs/optimization-40k-605-d70-hook-20261208` | 60.5% / 0.70 | 773,089.36 | 1,163,345.60 | 33.5% |
 
 The 10% electrical margins cleared all five previously dirty points at their
 next utilization step, producing new clean bests for 20/25/30/35/40 kHz. Those
@@ -129,6 +128,7 @@ not a lever for recovering points that fail after legalization.
 | `runs/optimization-40k-61-d70-hook-20261207` | 61% / 0.70, two-swap repair | Repair cleared most electrical but left 2 slew + 1 capacitance at `_35862_/Y`; SS hold fails at one endpoint (-0.0339 ns); die 766,842 µm² |
 | `runs/optimization-30k-78-20261207` | 78% / 0.60 | 8 slew + 3 capacitance violations, plus SS setup failure at 15 endpoints (-1.328 ns) in a `buf_4` tap-index fanout chain; antenna/DRC/LVS clean (die 410,637 µm²) |
 | `runs/optimization-40k-605-d70-20261207` | 60.5% / 0.70 | 2 slew + 2 capacitance violations at `_35882_/Y` (`o311ai_0`) and `_40974_/Y` (`nor2_2`); SS hold passes narrowly (+0.0065 ns); antenna/DRC/LVS clean (die 773,089 µm²) |
+| `runs/optimization-35k-67-d70-20261208` | 67% / 0.70 | 2 slew + 1 capacitance violation at `_29780_/Y` (`mux2i_1`); antenna/DRC/LVS/timing clean (die 680,394 µm²) |
 | `runs/optimization-35k-65-d70-20261207` | 65% / 0.70 | 2 slew + 1 capacitance violation at `_35959_/Y` (`a211oi_1`); antenna/DRC/LVS/timing clean (die 701,021 µm²) |
 | `runs/optimization-20k-795-hook-v3-20261207` | 79.5% / 0.65, one-swap repair | Aborted after 2.8 h: detailed routing stuck at 4 violations through 60 stubborn-tile iterations. The hook mistakenly kept only the newest swap instead of the cumulative three, so this build is not the intended repair; no layout |
 | `runs/optimization-16k-805-s2-20261207` | 80.5% / 0.60, seed 2 with 80% hook | Hook guard refused at GRT: expected `_26307_=nor2_2`, found `nor2_1` because margin repair chose different drives at this utilization; no layout |
